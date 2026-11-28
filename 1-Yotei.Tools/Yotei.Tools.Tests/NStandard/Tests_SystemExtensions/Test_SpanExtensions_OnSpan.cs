@@ -85,7 +85,7 @@ public static partial class Test_SpanExtensions
         // result = source.SequenceCompareTo(values); // Item<> not IEquatable
         result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(0, result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([1, 2, 3]);
         result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(0, result);
 
@@ -95,11 +95,11 @@ public static partial class Test_SpanExtensions
         values = ItemSpan([1, 2, 3, 4]);
         result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 2, 4]);
+        source = ItemSpan([1, 2, 4]);
         values = ItemSpan([1, 2, 3]);
         result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(+1, result);
 
-        source = ItemArray([1, 2, 2]);
+        source = ItemSpan([1, 2, 2]);
         values = ItemSpan([1, 2, 3]);
         result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(-1, result);
     }
@@ -134,7 +134,7 @@ public static partial class Test_SpanExtensions
         // result = source.IndexOf(values); // Item<> not IEquatable
         result = source.IndexOf(values, ItemEquality()); Assert.Equal(0, result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([4, 5]);
         result = source.IndexOf(values, ItemEquality()); Assert.Equal(-1, result);
 
@@ -172,7 +172,7 @@ public static partial class Test_SpanExtensions
         // result = source.LastIndexOf(values); // Item<> not IEquatable
         result = source.LastIndexOf(values, ItemEquality()); Assert.Equal(0, result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([4, 5]);
         result = source.LastIndexOf(values, ItemEquality()); Assert.Equal(-1, result);
 
@@ -210,7 +210,7 @@ public static partial class Test_SpanExtensions
         // result = source.Contains(values); // Item<> not IEquatable
         result = source.Contains(values, ItemEquality()); Assert.True(result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([4, 5]);
         result = source.Contains(values, ItemEquality()); Assert.False(result);
 
@@ -248,7 +248,7 @@ public static partial class Test_SpanExtensions
         // result = source.StartsWith(values); // Item<> not IEquatable
         result = source.StartsWith(values, ItemEquality()); Assert.True(result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([4, 5]);
         result = source.StartsWith(values, ItemEquality()); Assert.False(result);
 
@@ -286,7 +286,7 @@ public static partial class Test_SpanExtensions
         // result = source.EndsWith(values); // Item<> not IEquatable
         result = source.EndsWith(values, ItemEquality()); Assert.True(result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([4, 5]);
         result = source.EndsWith(values, ItemEquality()); Assert.False(result);
 
@@ -325,11 +325,11 @@ public static partial class Test_SpanExtensions
         // result = source.IndexOfAny(values); // Item<> not IEquatable
         result = source.IndexOfAny(values, ItemEquality()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         values = ItemSpan([8, 9]);
         result = source.IndexOfAny(values, ItemEquality()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 9, 2]);
+        source = ItemSpan([1, 9, 2]);
         values = ItemSpan([8, 9]);
         result = source.IndexOfAny(values, ItemEquality()); Assert.Equal(1, result);
     }
@@ -365,11 +365,11 @@ public static partial class Test_SpanExtensions
         // result = source.LastIndexOfAny(values); // Item<> not IEquatable
         result = source.LastIndexOfAny(values, ItemEquality()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         values = ItemSpan([8, 9]);
         result = source.LastIndexOfAny(values, ItemEquality()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 9, 2]);
+        source = ItemSpan([1, 9, 2]);
         values = ItemSpan([8, 9]);
         result = source.LastIndexOfAny(values, ItemEquality()); Assert.Equal(1, result);
     }
@@ -405,11 +405,11 @@ public static partial class Test_SpanExtensions
         // result = source.IndexesOfAny(values); // Item<> not IEquatable
         result = source.IndexesOfAny(values, ItemEquality()); Assert.Empty(result);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         values = ItemSpan([8, 9]);
         result = source.IndexesOfAny(values, ItemEquality()); Assert.Empty(result);
 
-        source = ItemArray([1, 9, 8, 2]);
+        source = ItemSpan([1, 9, 8, 2]);
         values = ItemSpan([8, 9]);
         result = source.IndexesOfAny(values, ItemEquality()); Assert.True(result is [1, 2]);
     }
@@ -445,11 +445,11 @@ public static partial class Test_SpanExtensions
         //result = source.ContainsAny(values); // Item<> not IEquatable
         result = source.ContainsAny(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         values = ItemSpan([8, 9]);
         result = source.ContainsAny(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 9, 2]);
+        source = ItemSpan([1, 9, 2]);
         values = ItemSpan([8, 9]);
         result = source.ContainsAny(values, ItemEquality()); Assert.True(result);
     }
@@ -485,11 +485,11 @@ public static partial class Test_SpanExtensions
         //result = source.StartsWithAny(values); // Item<> not IEquatable
         result = source.StartsWithAny(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         values = ItemSpan([8, 9]);
         result = source.StartsWithAny(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([9, 2]);
+        source = ItemSpan([9, 2]);
         values = ItemSpan([8, 9]);
         result = source.StartsWithAny(values, ItemEquality()); Assert.True(result);
     }
@@ -525,11 +525,11 @@ public static partial class Test_SpanExtensions
         //result = source.EndsWithAny(values); // Item<> not IEquatable
         result = source.EndsWithAny(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         values = ItemSpan([8, 9]);
         result = source.EndsWithAny(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 9]);
+        source = ItemSpan([1, 9]);
         values = ItemSpan([8, 9]);
         result = source.EndsWithAny(values, ItemEquality()); Assert.True(result);
     }
@@ -565,11 +565,11 @@ public static partial class Test_SpanExtensions
         // result = source.IndexOfAnyExcept(values); // Item<> not IEquatable
         result = source.IndexOfAnyExcept(values, ItemEquality()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([8, 9]);
         result = source.IndexOfAnyExcept(values, ItemEquality()); Assert.Equal(0, result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([8, 1, 2]);
         result = source.IndexOfAnyExcept(values, ItemEquality()); Assert.Equal(2, result);
     }
@@ -605,11 +605,11 @@ public static partial class Test_SpanExtensions
         // result = source.LastIndexOfAnyExcept(values); // Item<> not IEquatable
         result = source.LastIndexOfAnyExcept(values, ItemEquality()); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([8, 9]);
         result = source.LastIndexOfAnyExcept(values, ItemEquality()); Assert.Equal(3, result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([8, 3, 4]);
         result = source.LastIndexOfAnyExcept(values, ItemEquality()); Assert.Equal(1, result);
     }
@@ -640,7 +640,7 @@ public static partial class Test_SpanExtensions
         // result = source.IndexesOfAnyExcept(values); // Item<> not IEquatable
         result = source.IndexesOfAnyExcept(values, ItemEquality()); Assert.Empty(result);
 
-        source = ItemArray([1, 2, 3, 4]);
+        source = ItemSpan([1, 2, 3, 4]);
         values = ItemSpan([1, 4]);
         result = source.IndexesOfAnyExcept(values, ItemEquality()); Assert.True(result is [1, 2]);
     }
@@ -676,11 +676,11 @@ public static partial class Test_SpanExtensions
         // result = source.ContainsAnyExcept(values); // Item<> not IEquatable
         result = source.ContainsAnyExcept(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([1, 2, 3]);
         result = source.ContainsAnyExcept(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([1, 2]);
         result = source.ContainsAnyExcept(values, ItemEquality()); Assert.True(result);
     }
@@ -716,11 +716,11 @@ public static partial class Test_SpanExtensions
         // result = source.StartsWithAnyExcept(values); // Item<> not IEquatable
         result = source.StartsWithAnyExcept(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([1, 2, 3]);
         result = source.StartsWithAnyExcept(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([8, 2, 3]);
         result = source.StartsWithAnyExcept(values, ItemEquality()); Assert.True(result);
     }
@@ -756,11 +756,11 @@ public static partial class Test_SpanExtensions
         // result = source.EndsWithAnyExcept(values); // Item<> not IEquatable
         result = source.EndsWithAnyExcept(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([1, 2, 3]);
         result = source.EndsWithAnyExcept(values, ItemEquality()); Assert.False(result);
 
-        source = ItemArray([1, 2, 3]);
+        source = ItemSpan([1, 2, 3]);
         values = ItemSpan([1, 2]);
         result = source.EndsWithAnyExcept(values, ItemEquality()); Assert.True(result);
     }

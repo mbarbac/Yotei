@@ -5,6 +5,4 @@ namespace Yotei.Tools;
 #endif
 
 // ========================================================
-public static partial class SpanExtensions
-{
-}
+public static partial class SpanExtensions { }
