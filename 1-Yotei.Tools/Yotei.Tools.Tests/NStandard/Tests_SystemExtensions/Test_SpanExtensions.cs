@@ -235,20 +235,18 @@ public static partial class Test_SpanExtensions
         result = source.EndsWith(ItemPredicate(9)); Assert.True(result);
     }
 
-    /*
-
     // ----------------------------------------------------
 
     [Fact]
     public static void Test_TrimStart_Default_Int()
     {
-        var source = IntArray();
-        var result = source.TrimStart(); Assert.Empty(result);
+        var source = IntSpan();
+        var result = source.TrimStart(); Assert.True(result.IsEmpty);
 
-        source = IntSpan(1, 2];
+        source = IntSpan([1, 2]);
         result = source.TrimStart(); Assert.True(result is [1, 2]);
 
-        source = IntSpan(0, 0, 1, 2];
+        source = IntSpan([0, 0, 1, 2]);
         result = source.TrimStart(); Assert.True(result is [1, 2]);
     }
 
@@ -256,27 +254,27 @@ public static partial class Test_SpanExtensions
     public static void Test_TrimStart_Default_Item()
     {
         var source = ItemSpan();
-        var result = source.TrimStart(); Assert.Empty(result);
+        var result = source.TrimStart(); Assert.True(result.IsEmpty);
 
         source = ItemSpan([1, 2]);
         result = source.TrimStart(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = IntSpan(null!, null!, Item(1), Item(2)];
+        source = new Item<int>[] { null!, null!, Item(1), Item(2) };
         result = source.TrimStart(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
 
     [Fact]
     public static void Test_TrimStart_Value_Int()
     {
-        var source = IntArray([1, 2]);
+        var source = IntSpan([1, 2]);
         var result = source.TrimStart(9); Assert.True(result is [1, 2]);
         result = source.TrimStart(9, IntEquality()); Assert.True(result is [1, 2]);
 
-        source = IntSpan(1, 2];
+        source = IntSpan([1, 2]);
         result = source.TrimStart(9); Assert.True(result is [1, 2]);
         result = source.TrimStart(9, IntEquality()); Assert.True(result is [1, 2]);
 
-        source = IntSpan(9, 9, 1, 2];
+        source = IntSpan([9, 9, 1, 2]);
         result = source.TrimStart(9); Assert.True(result is [1, 2]);
         result = source.TrimStart(9, IntEquality()); Assert.True(result is [1, 2]);
     }
@@ -284,7 +282,7 @@ public static partial class Test_SpanExtensions
     [Fact]
     public static void Test_TrimStart_Value_Item()
     {
-        Item<int>[] result;
+        var result = ItemSpan();
         var source = ItemSpan([1, 2]);
         // result = source.TrimStart(Item(9)); // Item<> not IEquatable
         result = source.TrimStart(Item(9), ItemEquality());
@@ -304,13 +302,13 @@ public static partial class Test_SpanExtensions
     [Fact]
     public static void Test_TrimEnd_Default_Int()
     {
-        var source = IntArray();
-        var result = source.TrimEnd(); Assert.Empty(result);
+        var source = IntSpan();
+        var result = source.TrimEnd(); Assert.True(result.IsEmpty);
 
-        source = IntSpan(1, 2];
+        source = IntSpan([1, 2]);
         result = source.TrimEnd(); Assert.True(result is [1, 2]);
 
-        source = IntSpan(1, 2, 0, 0];
+        source = IntSpan([1, 2, 0, 0]);
         result = source.TrimEnd(); Assert.True(result is [1, 2]);
     }
 
@@ -318,27 +316,27 @@ public static partial class Test_SpanExtensions
     public static void Test_TrimEnd_Default_Item()
     {
         var source = ItemSpan();
-        var result = source.TrimEnd(); Assert.Empty(result);
+        var result = source.TrimEnd(); Assert.True(result.IsEmpty);
 
         source = ItemSpan([1, 2]);
         result = source.TrimEnd(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = IntSpan(Item(1), Item(2), null!, null!];
+        source = new Item<int>[] { Item(1), Item(2), null!, null! };
         result = source.TrimEnd(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
 
     [Fact]
     public static void Test_TrimEnd_Value_Int()
     {
-        var source = IntArray([1, 2]);
+        var source = IntSpan([1, 2]);
         var result = source.TrimEnd(9); Assert.True(result is [1, 2]);
         result = source.TrimEnd(9, IntEquality()); Assert.True(result is [1, 2]);
 
-        source = IntSpan(1, 2];
+        source = IntSpan([1, 2]);
         result = source.TrimEnd(9); Assert.True(result is [1, 2]);
         result = source.TrimEnd(9, IntEquality()); Assert.True(result is [1, 2]);
 
-        source = IntSpan(1, 2, 9, 9];
+        source = IntSpan([1, 2, 9, 9]);
         result = source.TrimEnd(9); Assert.True(result is [1, 2]);
         result = source.TrimEnd(9, IntEquality()); Assert.True(result is [1, 2]);
     }
@@ -346,7 +344,7 @@ public static partial class Test_SpanExtensions
     [Fact]
     public static void Test_TrimEnd_Value_Item()
     {
-        Item<int>[] result;
+        var result = ItemSpan();
         var source = ItemSpan([1, 2]);
         // result = source.TrimEnd(Item(9)); // Item<> not IEquatable
         result = source.TrimEnd(Item(9), ItemEquality());
@@ -366,13 +364,13 @@ public static partial class Test_SpanExtensions
     [Fact]
     public static void Test_Trim_Default_Int()
     {
-        var source = IntArray();
-        var result = source.Trim(); Assert.Empty(result);
+        var source = IntSpan();
+        var result = source.Trim(); Assert.True(result.IsEmpty);
 
-        source = IntSpan(1, 2];
+        source = IntSpan([1, 2]);
         result = source.Trim(); Assert.True(result is [1, 2]);
 
-        source = IntSpan(0, 0, 1, 2, 0, 0];
+        source = IntSpan([0, 0, 1, 2, 0, 0]);
         result = source.Trim(); Assert.True(result is [1, 2]);
     }
 
@@ -380,27 +378,27 @@ public static partial class Test_SpanExtensions
     public static void Test_Trim_Default_Item()
     {
         var source = ItemSpan();
-        var result = source.Trim(); Assert.Empty(result);
+        var result = source.Trim(); Assert.True(result.IsEmpty);
 
         source = ItemSpan([1, 2]);
         result = source.Trim(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = IntSpan(null!, null!, Item(1), Item(2), null!, null!];
+        source = new Item<int>[] { null!, null!, Item(1), Item(2), null!, null! };
         result = source.Trim(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
 
     [Fact]
     public static void Test_Trim_Value_Int()
     {
-        var source = IntArray([1, 2]);
+        var source = IntSpan([1, 2]);
         var result = source.Trim(9); Assert.True(result is [1, 2]);
         result = source.Trim(9, IntEquality()); Assert.True(result is [1, 2]);
 
-        source = IntSpan(1, 2];
+        source = IntSpan([1, 2]);
         result = source.Trim(9); Assert.True(result is [1, 2]);
         result = source.Trim(9, IntEquality()); Assert.True(result is [1, 2]);
 
-        source = IntSpan(9, 9, 1, 2, 9, 9];
+        source = IntSpan([9, 9, 1, 2, 9, 9]);
         result = source.Trim(9); Assert.True(result is [1, 2]);
         result = source.Trim(9, IntEquality()); Assert.True(result is [1, 2]);
     }
@@ -408,7 +406,7 @@ public static partial class Test_SpanExtensions
     [Fact]
     public static void Test_Trim_Value_Item()
     {
-        Item<int>[] result;
+        var result = ItemSpan();
         var source = ItemSpan([1, 2]);
         // result = source.Trim(Item(9)); // Item<> not IEquatable
         result = source.Trim(Item(9), ItemEquality());
@@ -422,7 +420,6 @@ public static partial class Test_SpanExtensions
         result = source.Trim(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
-     */
 
     // ----------------------------------------------------
 

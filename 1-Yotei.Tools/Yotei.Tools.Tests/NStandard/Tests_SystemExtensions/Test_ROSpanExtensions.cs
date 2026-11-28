@@ -47,7 +47,7 @@ public static partial class Test_ROSpanExtensions
         result = source.IndexOf(Item(9), ItemEquality()); Assert.Equal(-1, result);
         result = source.IndexOf(ItemPredicate(9)); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 9, 3, 4]);
+        source = ItemSpan([1, 9, 3, 4]);
         result = source.IndexOf(Item(9), ItemEquality()); Assert.Equal(1, result);
         result = source.IndexOf(ItemPredicate(9)); Assert.Equal(1, result);
     }
@@ -78,7 +78,7 @@ public static partial class Test_ROSpanExtensions
         result = source.LastIndexOf(Item(9), ItemEquality()); Assert.Equal(-1, result);
         result = source.LastIndexOf(ItemPredicate(9)); Assert.Equal(-1, result);
 
-        source = ItemArray([1, 2, 9, 4]);
+        source = ItemSpan([1, 2, 9, 4]);
         result = source.LastIndexOf(Item(9), ItemEquality()); Assert.Equal(2, result);
         result = source.LastIndexOf(ItemPredicate(9)); Assert.Equal(2, result);
     }
@@ -109,7 +109,7 @@ public static partial class Test_ROSpanExtensions
         result = source.IndexesOf(Item(9), ItemEquality()); Assert.True(result.IsEmpty);
         result = source.IndexesOf(ItemPredicate(9)); Assert.True(result.IsEmpty);
 
-        source = ItemArray([1, 9, 9, 4]);
+        source = ItemSpan([1, 9, 9, 4]);
         result = source.IndexesOf(Item(9), ItemEquality()); Assert.True(result is [1, 2]);
         result = source.IndexesOf(ItemPredicate(9)); Assert.True(result is [1, 2]);
     }
@@ -140,7 +140,7 @@ public static partial class Test_ROSpanExtensions
         result = source.Contains(Item(9), ItemEquality()); Assert.False(result);
         result = source.Contains(ItemPredicate(9)); Assert.False(result);
 
-        source = ItemArray([1, 9, 3]);
+        source = ItemSpan([1, 9, 3]);
         result = source.Contains(Item(9), ItemEquality()); Assert.True(result);
         result = source.Contains(ItemPredicate(9)); Assert.True(result);
     }
@@ -176,11 +176,11 @@ public static partial class Test_ROSpanExtensions
         result = source.StartsWith(Item(9), ItemEquality()); Assert.False(result);
         result = source.StartsWith(ItemPredicate(9)); Assert.False(result);
 
-        source = ItemArray([1, 9]);
+        source = ItemSpan([1, 9]);
         result = source.StartsWith(Item(9), ItemEquality()); Assert.False(result);
         result = source.StartsWith(ItemPredicate(9)); Assert.False(result);
 
-        source = ItemArray([9, 1]);
+        source = ItemSpan([9, 1]);
         result = source.StartsWith(Item(9), ItemEquality()); Assert.True(result);
         result = source.StartsWith(ItemPredicate(9)); Assert.True(result);
     }
@@ -216,18 +216,14 @@ public static partial class Test_ROSpanExtensions
         result = source.EndsWith(Item(9), ItemEquality()); Assert.False(result);
         result = source.EndsWith(ItemPredicate(9)); Assert.False(result);
 
-        source = ItemArray([9, 1]);
+        source = ItemSpan([9, 1]);
         result = source.EndsWith(Item(9), ItemEquality()); Assert.False(result);
         result = source.EndsWith(ItemPredicate(9)); Assert.False(result);
 
-        source = ItemArray([1, 9]);
+        source = ItemSpan([1, 9]);
         result = source.EndsWith(Item(9), ItemEquality()); Assert.True(result);
         result = source.EndsWith(ItemPredicate(9)); Assert.True(result);
     }
-
-    /*
-
-    
 
     // ----------------------------------------------------
 
@@ -250,10 +246,10 @@ public static partial class Test_ROSpanExtensions
         var source = ItemSpan();
         var result = source.TrimStart(); Assert.True(result.IsEmpty);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         result = source.TrimStart(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = [null!, null!, Item(1), Item(2)];
+        source = new Item<int>[] { null!, null!, Item(1), Item(2) };
         result = source.TrimStart(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
 
@@ -276,17 +272,17 @@ public static partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_TrimStart_Value_Item()
     {
-        Item<int>[] result;
+        var result = ItemSpan();
         var source = ItemSpan([1, 2]);
         // result = source.TrimStart(Item(9)); // Item<> not IEquatable
         result = source.TrimStart(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         result = source.TrimStart(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = ItemArray([9, 9, 1, 2]);
+        source = ItemSpan([9, 9, 1, 2]);
         result = source.TrimStart(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
@@ -296,8 +292,8 @@ public static partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_TrimEnd_Default_Int()
     {
-        var source = IntSpan():
-        var result = source.TrimEnd(); Assert.Empty(result);
+        var source = IntSpan();
+        var result = source.TrimEnd(); Assert.True(result.IsEmpty);
 
         source = [1, 2];
         result = source.TrimEnd(); Assert.True(result is [1, 2]);
@@ -310,12 +306,12 @@ public static partial class Test_ROSpanExtensions
     public static void Test_TrimEnd_Default_Item()
     {
         var source = ItemSpan();
-        var result = source.TrimEnd(); Assert.Empty(result);
+        var result = source.TrimEnd(); Assert.True(result.IsEmpty);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         result = source.TrimEnd(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = [Item(1), Item(2), null!, null!];
+        source = new Item<int>[] { Item(1), Item(2), null!, null! };
         result = source.TrimEnd(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
 
@@ -338,17 +334,17 @@ public static partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_TrimEnd_Value_Item()
     {
-        Item<int>[] result;
-        var source = ItemArray([1, 2]);
+        var result = ItemSpan();
+        var source = ItemSpan([1, 2]);
         // result = source.TrimEnd(Item(9)); // Item<> not IEquatable
         result = source.TrimEnd(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         result = source.TrimEnd(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = ItemArray([1, 2, 9, 9]);
+        source = ItemSpan([1, 2, 9, 9]);
         result = source.TrimEnd(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
@@ -358,8 +354,8 @@ public static partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_Trim_Default_Int()
     {
-        var source = IntSpan():
-        var result = source.Trim(); Assert.Empty(result);
+        var source = IntSpan();
+        var result = source.Trim(); Assert.True(result.IsEmpty);
 
         source = [1, 2];
         result = source.Trim(); Assert.True(result is [1, 2]);
@@ -372,12 +368,12 @@ public static partial class Test_ROSpanExtensions
     public static void Test_Trim_Default_Item()
     {
         var source = ItemSpan();
-        var result = source.Trim(); Assert.Empty(result);
+        var result = source.Trim(); Assert.True(result.IsEmpty);
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         result = source.Trim(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = [null!, null!, Item(1), Item(2), null!, null!];
+        source = new Item<int>[] { null!, null!, Item(1), Item(2), null!, null! };
         result = source.Trim(); result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
 
@@ -400,21 +396,20 @@ public static partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_Trim_Value_Item()
     {
-        Item<int>[] result;
-        var source = ItemArray([1, 2]);
+        var result = ItemSpan();
+        var source = ItemSpan([1, 2]);
         // result = source.Trim(Item(9)); // Item<> not IEquatable
         result = source.Trim(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = ItemArray([1, 2]);
+        source = ItemSpan([1, 2]);
         result = source.Trim(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
 
-        source = ItemArray([9, 9, 1, 2, 9, 9]);
+        source = ItemSpan([9, 9, 1, 2, 9, 9]);
         result = source.Trim(Item(9), ItemEquality());
         result.SequenceEqual(ItemArray([1, 2]), ItemEquality());
     }
-     */
 
     // ----------------------------------------------------
 
