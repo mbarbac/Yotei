@@ -35,7 +35,7 @@ public static partial class SpanExtensions
     public static Span<T> TrimStart<T>(this Span<T> source)
     {
         var comparer = EqualityComparerEx.New<T>();
-        return source.TrimStart(default!, comparer);
+        return source.TrimStart(default(T)!, comparer);
     }
 
     /// <summary>

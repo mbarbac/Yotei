@@ -1,8 +1,211 @@
-﻿#if NETSTANDARD2_0
+﻿#pragma warning disable IDE0410
+
+#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20;
 #else
 namespace Yotei.Tools;
 #endif
 
 // ========================================================
-public static partial class SpanExtensions { }
+public static partial class SpanExtensions
+{
+    /// <summary>
+    /// Removes all leading elements that match any of the specified values.
+    /// </summary>
+    /// <typeparam name="T">The type of elements in the span.</typeparam>
+    /// <param name="source">The source span.</param>
+    /// <param name="values">The elements to remove from the start of the source span.</param>
+    /// <returns>A span with all leading matches removed.</returns>
+    public static Span<T> TrimStartAny<T>(
+        this Span<T> source, ReadOnlySpan<T> values) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparerEx.New<T>();
+        return source.TrimStartAny(values, comparer);
+    }
+
+    /// <summary>
+    /// Removes all leading ocurrences of any of the given values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="values"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> TrimStartAny<T>(
+        this Span<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+    LOOP:
+        foreach (var value in values)
+        {
+            if (source.Length == 0) break;
+            if (comparer.Equals(value, source[0])) { source = source[1..]; goto LOOP; }
+        }
+        return source;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all trailing elements that match any of the specified values.
+    /// </summary>
+    /// <typeparam name="T">The type of elements in the span.</typeparam>
+    /// <param name="source">The source span.</param>
+    /// <param name="values">The elements to remove from the start of the source span.</param>
+    /// <returns>A span with all leading matches removed.</returns>
+    public static Span<T> TrimEndAny<T>(
+        this Span<T> source, ReadOnlySpan<T> values) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparerEx.New<T>();
+        return source.TrimEndAny(values, comparer);
+    }
+
+    /// <summary>
+    /// Removes all trailing ocurrences of any of the given values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="values"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> TrimEndAny<T>(
+        this Span<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+    LOOP:
+        foreach (var value in values)
+        {
+            if (source.Length == 0) break;
+            if (comparer.Equals(value, source[^1])) { source = source[..^1]; goto LOOP; }
+        }
+        return source;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all leading and trailing elements that match any of the specified values.
+    /// </summary>
+    /// <typeparam name="T">The type of elements in the span.</typeparam>
+    /// <param name="source">The source span.</param>
+    /// <param name="values">The elements to remove from the start of the source span.</param>
+    /// <returns>A span with all leading matches removed.</returns>
+    public static Span<T> TrimAny<T>(
+        this Span<T> source, ReadOnlySpan<T> values) where T : IEquatable<T>
+        => source.TrimStartAny(values).TrimEndAny(values);
+
+    /// <summary>
+    /// Removes all leading and trailing ocurrences of any of the given values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="values"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> TrimAny<T>(
+        this Span<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
+        => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all leading ocurrences of the given sequence of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> TrimStartRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparerEx.New<T>();
+        return source.TrimStartRange(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes all leading ocurrences of the given sequence of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> TrimStartRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        while (source.Length > 0)
+        {
+            var index = source.IndexOf(range, comparer);
+            if (index == 0) source = source[range.Length..];
+            else break;
+        }
+        return source;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all trailing ocurrences of the given sequence of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> TrimEndRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparerEx.New<T>();
+        return source.TrimEndRange(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes all trailing ocurrences of the given sequence of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> TrimEndRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        while (source.Length > 0)
+        {
+            var index = source.LastIndexOf(range, comparer);
+            if (index == source.Length - range.Length) source = source[..^range.Length];
+            else break;
+        }
+        return source;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all leading and trailing ocurrences of the given sequence of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> TrimRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range) where T : IEquatable<T>
+        => source.TrimStartRange(range).TrimEndRange(range);
+
+    /// <summary>
+    /// Removes all leading and trailing ocurrences of the given sequence of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> TrimRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+        => source.TrimStartRange(range, comparer).TrimEndRange(range, comparer);
+}
