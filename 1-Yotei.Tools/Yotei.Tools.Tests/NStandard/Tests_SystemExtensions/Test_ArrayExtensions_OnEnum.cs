@@ -770,14 +770,233 @@ public static partial class Test_ArrayExtensions
         result = source.EndsWithAnyExcept(values, ItemEquality()); Assert.True(result);
     }
 
+    /*
+
     // ----------------------------------------------------
 
-    // TODO ArrayEx: Test_TrimStart_Enum
-    // TODO ArrayEx: Test_TrimEnd_Enum
-    // TODO ArrayEx: Test_Trim_Enum
-    // TODO ArrayEx: Test_TrimStartAny_Enum
-    // TODO ArrayEx: Test_TrimEndAny_Enum
-    // TODO ArrayEx: Test_TrimAny_Enum
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimStartAny_Enum_Ints()
+    {
+        var source = IntArray();
+        var values = IntEnumerable();
+        var result = source.TrimStartAny(values); Assert.True(result.IsEmpty);
+        result = source.TrimStartAny(values, IntEquality()); Assert.True(result.IsEmpty);
+
+        source = IntArray([1, 2, 3, 4]);
+        values = IntEnumerable([1, 2]);
+        result = source.TrimStartAny(values); Assert.True(result is [3, 4]);
+        result = source.TrimStartAny(values, IntEquality()); Assert.True(result is [3, 4]);
+    }
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimStartAny_Enum_Items()
+    {
+        var source = ItemSpan();
+        var values = ItemEnumerable();
+        // result = source.TrimStartAny(values); // Item<> not IEquatable
+        var result = source.TrimStartAny(values, ItemEquality()); Assert.True(result.IsEmpty);
+
+        source = ItemSpan([1, 2, 3, 4]);
+        values = ItemEnumerable([1, 2]);
+        result = source.TrimStartAny(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([3, 4]), ItemEquality()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimEndAny_Enum_Ints()
+    {
+        var source = IntArray();
+        var values = IntEnumerable();
+        var result = source.TrimEndAny(values); Assert.True(result.IsEmpty);
+        result = source.TrimEndAny(values, IntEquality()); Assert.True(result.IsEmpty);
+
+        source = IntArray([3, 4, 1, 2]);
+        values = IntEnumerable([1, 2]);
+        result = source.TrimEndAny(values); Assert.True(result is [3, 4]);
+        result = source.TrimEndAny(values, IntEquality()); Assert.True(result is [3, 4]);
+    }
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimEndAny_Enum_Items()
+    {
+        var source = ItemSpan();
+        var values = ItemEnumerable();
+        // result = source.TrimEndAny(values); // Item<> not IEquatable
+        var result = source.TrimEndAny(values, ItemEquality()); Assert.True(result.IsEmpty);
+
+        source = ItemSpan([3, 4, 1, 2]);
+        values = ItemEnumerable([1, 2]);
+        result = source.TrimEndAny(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([3, 4]), ItemEquality()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimAny_Enum_Ints()
+    {
+        var source = IntArray();
+        var values = IntEnumerable();
+        var result = source.TrimAny(values); Assert.True(result.IsEmpty);
+        result = source.TrimAny(values, IntEquality()); Assert.True(result.IsEmpty);
+
+        source = IntArray([1, 2, 3, 4, 1, 2]);
+        values = IntEnumerable([1, 2]);
+        result = source.TrimAny(values); Assert.True(result is [3, 4]);
+        result = source.TrimAny(values, IntEquality()); Assert.True(result is [3, 4]);
+    }
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimAny_Enum_Items()
+    {
+        var source = ItemSpan();
+        var values = ItemEnumerable();
+        // result = source.TrimAny(values); // Item<> not IEquatable
+        var result = source.TrimAny(values, ItemEquality()); Assert.True(result.IsEmpty);
+
+        source = ItemSpan([1, 2, 3, 4, 1, 2]);
+        values = ItemEnumerable([1, 2]);
+        result = source.TrimAny(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([3, 4]), ItemEquality()));
+    }
+    */
+
+    /*
+
+    // ----------------------------------------------------
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimStartRange_Span_Ints()
+    {
+        var source = IntArray();
+        var values = IntSpan();
+        var result = source.TrimStartRange(values); Assert.True(result.IsEmpty);
+        result = source.TrimStartRange(values, IntEquality()); Assert.True(result.IsEmpty);
+
+        source = IntArray([1, 9]);
+        values = IntSpan([1, 2]);
+        result = source.TrimStartRange(values); Assert.True(result is [1, 9]);
+        result = source.TrimStartRange(values, IntEquality()); Assert.True(result is [1, 9]);
+
+        source = IntArray([1, 2, 1, 2, 1, 9]);
+        values = IntSpan([1, 2]);
+        result = source.TrimStartRange(values); Assert.True(result is [1, 9]);
+        result = source.TrimStartRange(values, IntEquality()); Assert.True(result is [1, 9]);
+    }
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimStartRange_Span_Items()
+    {
+        var source = ItemArray();
+        var values = ItemSpan();
+        // var result = source.TrimStartRange(values); // Item<> not IEquatable
+        var result = source.TrimStartRange(values, ItemEquality()); Assert.True(result.IsEmpty);
+
+        source = ItemArray([1, 9]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimStartRange(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([1, 9]), ItemEquality()));
+
+        source = ItemArray([1, 2, 1, 2, 1, 9]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimStartRange(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([1, 9]), ItemEquality()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimEndRange_Span_Ints()
+    {
+        var source = IntArray();
+        var values = IntSpan();
+        var result = source.TrimEndRange(values); Assert.True(result.IsEmpty);
+        result = source.TrimEndRange(values, IntEquality()); Assert.True(result.IsEmpty);
+
+        source = IntArray([9, 1]);
+        values = IntSpan([1, 2]);
+        result = source.TrimEndRange(values); Assert.True(result is [9, 1]);
+        result = source.TrimEndRange(values, IntEquality()); Assert.True(result is [9, 1]);
+
+        source = IntArray([9, 1, 1, 2, 1, 2]);
+        values = IntSpan([1, 2]);
+        result = source.TrimEndRange(values); Assert.True(result is [9, 1]);
+        result = source.TrimEndRange(values, IntEquality()); Assert.True(result is [9, 1]);
+
+        source = IntArray([1, 2]);
+        values = IntSpan([1, 2]);
+        result = source.TrimEndRange(values); Assert.True(result.IsEmpty);
+        result = source.TrimEndRange(values, IntEquality()); Assert.True(result.IsEmpty);
+    }
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimEndRange_Span_Items()
+    {
+        var source = ItemArray();
+        var values = ItemSpan();
+        // var result = source.TrimEndRange(values); // Item<> not IEquatable
+        var result = source.TrimEndRange(values, ItemEquality()); Assert.True(result.IsEmpty);
+
+        source = ItemArray([9, 1]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimEndRange(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([9, 1]), ItemEquality()));
+
+        source = ItemArray([9, 1, 1, 2, 1, 2]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimEndRange(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([9, 1]), ItemEquality()));
+
+        source = ItemArray([1, 2]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimEndRange(values, ItemEquality()); Assert.True(result.IsEmpty);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimRange_Span_Ints()
+    {
+        var source = IntArray();
+        var values = IntSpan();
+        var result = source.TrimRange(values); Assert.True(result.IsEmpty);
+        result = source.TrimRange(values, IntEquality()); Assert.True(result.IsEmpty);
+
+        source = IntArray([9, 1]);
+        values = IntSpan([1, 2]);
+        result = source.TrimRange(values); Assert.True(result is [9, 1]);
+        result = source.TrimRange(values, IntEquality()); Assert.True(result is [9, 1]);
+
+        source = IntArray([1, 2, 1, 2, 9, 1, 1, 2, 1, 2]);
+        values = IntSpan([1, 2]);
+        result = source.TrimRange(values); Assert.True(result is [9, 1]);
+        result = source.TrimRange(values, IntEquality()); Assert.True(result is [9, 1]);
+    }
+
+    [Fact]
+    // TODO ArrayEx: public static void Test_TrimRange_Span_Items()
+    {
+        var source = ItemArray();
+        var values = ItemSpan();
+        // var result = source.TrimRange(values); // Item<> not IEquatable
+        var result = source.TrimRange(values, ItemEquality()); Assert.True(result.IsEmpty);
+
+        source = ItemArray([9, 1]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimRange(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([9, 1]), ItemEquality()));
+
+        source = ItemArray([1, 2, 1, 2, 9, 1, 1, 2, 1, 2]);
+        values = ItemSpan([1, 2]);
+        result = source.TrimRange(values, ItemEquality());
+        Assert.True(result.SequenceEqual(ItemSpan([9, 1]), ItemEquality()));
+    }
+     */
+
+    // ----------------------------------------------------
+
     // TODO ArrayEx: Test_AddRange_Enum
     // TODO ArrayEx: Test_InsertRange_Enum
     // TODO ArrayEx: Test_Remove_Enum

@@ -988,7 +988,6 @@ public static partial class Test_SpanExtensions
 
     // ----------------------------------------------------
 
-    // TODO SpanEx: Test_TrimAny_Span
     // TODO SpanEx: Test_AddRange_Span
     // TODO SpanEx: Test_InsertRange_Span
     // TODO SpanEx: Test_Remove_Span

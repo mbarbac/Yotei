@@ -766,13 +766,17 @@ public static partial class Test_SpanExtensions
     }
 
     // ----------------------------------------------------
-
-    // TODO SpanEx: Test_TrimStart_Enum
-    // TODO SpanEx: Test_TrimEnd_Enum
-    // TODO SpanEx: Test_Trim_Enum
     // TODO SpanEx: Test_TrimStartAny_Enum
     // TODO SpanEx: Test_TrimEndAny_Enum
     // TODO SpanEx: Test_TrimAny_Enum
+
+    // ----------------------------------------------------
+
+    // TODO SpanEx: Test_TrimStartRange_Enum
+    // TODO SpanEx: Test_TrimEndRange_Enum
+    // TODO SpanEx: Test_TrimRange_Enum
+
+    // ----------------------------------------------------
     // TODO SpanEx: Test_AddRange_Enum
     // TODO SpanEx: Test_InsertRange_Enum
     // TODO SpanEx: Test_Remove_Enum

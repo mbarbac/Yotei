@@ -174,4 +174,307 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] Trim<T>(this T[] source, T value, IEqualityComparer<T> comparer)
         => source.TrimStart(value, comparer).TrimEnd(value, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array adjusting its length to the requested one adding or removing
+    /// elements at its start.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="len"></param>
+    /// <param name="pad"></param>
+    /// <returns></returns>
+    public static T[] ResizeStart<T>(this T[] source, int len, T pad = default!)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(len);
+
+        if (len == 0) return [];
+        if (len < source.Length) return source.AsSpan(source.Length - len).ToArray();
+
+        var target = new T[len];
+        target.AsSpan().Fill(pad);
+        Array.Copy(source, 0, target, len - source.Length, source.Length);
+        return target;
+    }
+
+    /// <summary>
+    /// Returns a new array adjusting its length to the requested one adding or removing
+    /// elements at its end.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="len"></param>
+    /// <param name="pad"></param>
+    /// <returns></returns>
+    public static T[] ResizeEnd<T>(this T[] source, int len, T pad = default!)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(len);
+
+        if (len == 0) return [];
+        if (len < source.Length) return source.AsSpan(0, len).ToArray();
+
+        var target = new T[len];
+        target.AsSpan().Fill(pad);
+        Array.Copy(source, 0, target, 0, source.Length);
+        return target;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the given value has been added to it.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static T[] Add<T>(this T[] source, T value)
+    {
+        var target = new T[source.Length + 1];
+        Array.Copy(source, target, source.Length);
+        target[source.Length] = value;
+        return target;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the given value has been inserted into it, at the given
+    /// index.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static T[] Insert<T>(this T[] source, int index, T value)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(index, source.Length);
+
+        var target = new T[source.Length + 1];
+        Array.Copy(source, target, index);
+        target[index] = value;
+        Array.Copy(source, index, target, index + 1, source.Length - index);
+        return target;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the element at the given index has been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <returns></returns>
+    public static T[] Insert<T>(this T[] source, int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, source.Length);
+
+        if (source.Length == 1) return [];
+
+        var target = new T[source.Length - 1];
+        Array.Copy(source, target, index);
+        Array.Copy(source, index + 1, target, index, source.Length - index - 1);
+        return target;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where the element at the given index has been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <returns></returns>
+    public static T[] RemoveAt<T>(this T[] source, int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, source.Length);
+
+        if (source.Length == 1) return [];
+
+        var target = new T[source.Length - 1];
+        Array.Copy(source, target, index);
+        Array.Copy(source, index + 1, target, index, source.Length - index - 1);
+        return target;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the given number of elements, starting at the given index,
+    /// have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <param name="count"></param>
+    /// <returns></returns>
+    public static T[] RemoveRange<T>(this T[] source, int index, int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+
+        // Special case 'RemoveRange(0,0)' when source is empty...
+        if (index == 0 && count == 0) return (T[])source.Clone();
+
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(index, source.Length);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan((index + count), source.Length);
+
+        if (count == 0) return (T[])source.Clone();
+        if (index == 0 && count == source.Length) return [];
+
+        var target = new T[source.Length - count];
+        Array.Copy(source, target, index);
+        Array.Copy(source, index + count, target, index, source.Length - index - count);
+        return target;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array the first ocurrence of the given element have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(this T[] source, T value) where T : IEquatable<T>
+        => source.Remove(value, EqualityComparerEx.New<T>());
+
+    /// <summary>
+    /// Returns a new array the first ocurrence of the given element have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(this T[] source, T value, IEqualityComparer<T> comparer)
+    {
+        throw null;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array the last ocurrence of the given element have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(this T[] source, T value) where T : IEquatable<T>
+        => source.RemoveLast(value, EqualityComparerEx.New<T>());
+
+    /// <summary>
+    /// Returns a new array the last ocurrence of the given element have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(this T[] source, T value, IEqualityComparer<T> comparer)
+    {
+        throw null;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all occurrences of a specified value from an array.
+    /// </summary>
+    /// <typeparam name="T">The type of elements in the array.</typeparam>
+    /// <param name="source">The source array.</param>
+    /// <param name="value">The value to remove.</param>
+    /// <returns>An array containing the elements that do not match the specified value.</returns>
+    public static T[] RemoveAll<T>(this T[] source, T value) where T :IEquatable<T>
+        => source.RemoveAll(value, EqualityComparerEx.New<T>());
+
+    /// <summary>
+    /// Returns a new array where all ocurrences of the given element have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] RemoveAll<T>(this T[] source, T value, IEqualityComparer<T> comparer)
+    {
+        comparer.ThrowWhenNull();
+        return source.RemoveAll(x => comparer.Equals(x, value));
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the first element that matches the given predicate has been
+    /// removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(this T[] source, Predicate<T> predicate)
+    {
+        predicate.ThrowWhenNull();
+
+        var index = source.Length == 0 ? -1 : source.IndexOf(predicate);
+        return index >= 0 ? source.RemoveAt(index) : (T[])source.Clone();
+    }
+
+    /// <summary>
+    /// Returns a new array where the last element that matches the given predicate have been
+    /// removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(this T[] source, Predicate<T> predicate)
+    {
+        predicate.ThrowWhenNull();
+
+        var index = source.Length == 0 ? -1 : source.LastIndexOf(predicate);
+        return index >= 0 ? source.RemoveAt(index) : (T[])source.Clone();
+    }
+
+    /// <summary>
+    /// Returns a new array where all elements that match the given predicate have been
+    /// removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static T[] RemoveAll<T>(this T[] source, Predicate<T> predicate)
+    {
+        predicate.ThrowWhenNull();
+
+        throw null;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where all its elements have been cleared by setting them to
+    /// the given one.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static T[] Clear<T>(this T[] source, T value = default!)
+    {
+        var len = source.Length;
+        var target = new T[len]; for (int i = 0; i < len; i++) target[i] = value;
+        return target;
+    }
 }

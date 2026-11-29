@@ -447,6 +447,46 @@ public static partial class Test_ArrayExtensions
 
     // ----------------------------------------------------
 
+    [Fact]
+    public static void Test_ResizeStart()
+    {
+        var source = new int[] { 1, 2, 3, 4 };
+        var target = source.ResizeStart(3);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(2, target[0]);
+        Assert.Equal(3, target[1]);
+        Assert.Equal(4, target[2]);
+
+        target = source.ResizeStart(5, 99);
+        Assert.Equal(5, target.Length);
+        Assert.Equal(99, target[0]);
+        Assert.Equal(1, target[1]);
+        Assert.Equal(2, target[2]);
+        Assert.Equal(3, target[3]);
+        Assert.Equal(4, target[4]);
+    }
+
+    [Fact]
+    public static void Test_ResizeEnd()
+    {
+        var source = new int[] { 1, 2, 3, 4 };
+        var target = source.ResizeEnd(3);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+        Assert.Equal(3, target[2]);
+
+        target = source.ResizeEnd(5, 99);
+        Assert.Equal(5, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+        Assert.Equal(3, target[2]);
+        Assert.Equal(4, target[3]);
+        Assert.Equal(99, target[4]);
+    }
+
+    // ----------------------------------------------------
+
     // TODO ArrayEx: Test_Add value
     // TODO ArrayEx: Test_Insert value
     // TODO ArrayEx: Test_RemoveAt

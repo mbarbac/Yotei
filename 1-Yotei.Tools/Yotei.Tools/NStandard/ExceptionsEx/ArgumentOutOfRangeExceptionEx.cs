@@ -111,7 +111,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfNegative<T>(
+        public static void ThrowIfNegative(
             short value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -125,7 +125,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfNegative<T>(
+        public static void ThrowIfNegative(
             int value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -139,7 +139,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfNegative<T>(
+        public static void ThrowIfNegative(
             long value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -155,7 +155,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfNegativeOrZero<T>(
+        public static void ThrowIfNegativeOrZero(
             short value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -169,7 +169,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfNegativeOrZero<T>(
+        public static void ThrowIfNegativeOrZero(
             int value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -183,7 +183,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfNegativeOrZero<T>(
+        public static void ThrowIfNegativeOrZero(
             long value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -199,7 +199,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfZero<T>(
+        public static void ThrowIfZero(
             short value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -213,7 +213,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfZero<T>(
+        public static void ThrowIfZero(
             int value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {
@@ -227,7 +227,7 @@ public static class ArgumentOutOfRangeExceptionExtensions
         /// <param name=nameof(value)></param>
         /// <param name="name"></param>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static void ThrowIfZero<T>(
+        public static void ThrowIfZero(
             long value,
             [CallerArgumentExpression(nameof(value))] string? name = null)
         {

@@ -766,13 +766,17 @@ public static partial class Test_ROSpanExtensions
     }
 
     // ----------------------------------------------------
-
-    // TODO ROSpanEx: Test_TrimStart_Enum
-    // TODO ROSpanEx: Test_TrimEnd_Enum
-    // TODO ROSpanEx: Test_Trim_Enum
     // TODO ROSpanEx: Test_TrimStartAny_Enum
     // TODO ROSpanEx: Test_TrimEndAny_Enum
     // TODO ROSpanEx: Test_TrimAny_Enum
+
+    // ----------------------------------------------------
+
+    // TODO ROSpanEx: Test_TrimStartRange_Enum
+    // TODO ROSpanEx: Test_TrimEndRange_Enum
+    // TODO ROSpanEx: Test_TrimRange_Enum
+
+    // ----------------------------------------------------
     // TODO ROSpanEx: Test_AddRange_Enum
     // TODO ROSpanEx: Test_InsertRange_Enum
     // TODO ROSpanEx: Test_Remove_Enum
