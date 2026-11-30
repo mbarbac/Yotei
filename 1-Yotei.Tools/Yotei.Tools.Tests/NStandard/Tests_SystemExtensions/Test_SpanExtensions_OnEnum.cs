@@ -985,9 +985,63 @@ public static partial class Test_SpanExtensions
     }
 
     // ----------------------------------------------------
-    // TODO SpanEx: Test_AddRange_Enum
-    // TODO SpanEx: Test_InsertRange_Enum
-    // TODO SpanEx: Test_Remove_Enum
-    // TODO SpanEx: Test_RemoveLast_Enum
-    // TODO SpanEx: Test_RemoveAll_Enum
+
+    [Fact]
+    public static void Test_AddRange_Enum()
+    {
+        var source = IntSpan();
+        var values = IntEnumerable();
+        var result = source.AddRange(values);
+        Assert.True(result.IsEmpty);
+
+        source = IntArray([1, 2]);
+        values = IntArray([3, 4]);
+        result = source.AddRange(values);
+        Assert.True(result is [1, 2, 3, 4]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_InsertRange_Enum()
+    {
+        var source = IntSpan();
+        var values = IntEnumerable();
+        var result = source.InsertRange(0, values);
+        Assert.True(result.IsEmpty);
+
+        source = IntArray([1, 2]);
+        values = IntArray([3, 4]);
+        result = source.InsertRange(0, values);
+        Assert.True(result is [3, 4, 1, 2]);
+
+        result = source.InsertRange(1, values);
+        Assert.True(result is [1, 3, 4, 2]);
+
+        result = source.InsertRange(2, values);
+        Assert.True(result is [1, 2, 3, 4]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Enum()
+    {
+        var source = IntSpan();
+        var values = IntEnumerable();
+        var result = source.Remove(values);
+        Assert.True(result.IsEmpty);
+
+        source = IntArray([1, 2, 3, 4, 1, 2]);
+        values = IntEnumerable([1, 2]);
+
+        result = source.Remove(values);
+        Assert.True(result is [3, 4, 1, 2]);
+
+        result = source.RemoveLast(values);
+        Assert.True(result is [1, 2, 3, 4]);
+
+        result = source.RemoveAll(values);
+        Assert.True(result is [3, 4]);
+    }
 }

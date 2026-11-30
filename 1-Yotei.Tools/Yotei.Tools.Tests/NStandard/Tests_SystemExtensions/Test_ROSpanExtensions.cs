@@ -415,15 +415,156 @@ public static partial class Test_ROSpanExtensions
 
     // ----------------------------------------------------
 
-    // TODO ROSpanEx: Test_Add_Value
-    // TODO ROSpanEx: Test_Insert_Value
-    // TODO ROSpanEx: Test_RemoveAt
-    // TODO ROSpanEx: Test_RemoveRange
-    // TODO ROSpanEx: Test_Remove_Value
-    // TODO ROSpanEx: Test_RemoveLast_Value
-    // TODO ROSpanEx: Test_RemoveAll_Value
-    // TODO ROSpanEx: Test_Remove_Predicate
-    // TODO ROSpanEx: Test_RemoveLast_Predicate
-    // TODO ROSpanEx: Test_RemoveAll_Predicate
-    // TODO ROSpanEx: Test_Clear
+    [Fact]
+    public static void Test_Add_Value()
+    {
+        var source = IntSpan();
+        var target = source.Add(1);
+        Assert.Equal(1, target.Length);
+        Assert.Equal(1, target[0]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Insert_Value()
+    {
+        var source = IntSpan();
+        var target = source.Insert(0, 1);
+        Assert.Equal(1, target.Length);
+        Assert.Equal(1, target[0]);
+
+        source = target;
+        target = source.Insert(1, 2);
+        Assert.Equal(2, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+
+        try { source.Insert(-1, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.Insert(3, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveAt()
+    {
+        var source = IntSpan();
+        var target = IntSpan();
+        try { source.RemoveAt(0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+
+        source = [1];
+        target = source.RemoveAt(0);
+        Assert.True(target.IsEmpty);
+
+        source = [1, 2, 3];
+        target = source.RemoveAt(1);
+        Assert.Equal(2, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(3, target[1]);
+
+        try { source.RemoveAt(-1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveAt(3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveRange()
+    {
+        var source = IntSpan();
+        var target = source.RemoveRange(0, 0);
+        Assert.True(target.IsEmpty);
+
+        source = [1, 2, 3, 4];
+        target = source.RemoveRange(0, 2);
+        Assert.Equal(2, target.Length);
+        Assert.Equal(3, target[0]);
+        Assert.Equal(4, target[1]);
+
+        target = source.RemoveRange(0, 4);
+        Assert.True(target.IsEmpty);
+
+        try { source.RemoveRange(-1, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(0, -1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(0, 5); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(1, 4); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(2, 3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(3, 2); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(4, 1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(5, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Value()
+    {
+        var source = IntSpan();
+        var target = source.Remove(9);
+        Assert.True(target.IsEmpty);
+
+        source = [1, 2, 3, 1];
+        target = source.Remove(1);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(2, target[0]);
+        Assert.Equal(3, target[1]);
+        Assert.Equal(1, target[2]);
+
+        target = source.RemoveLast(1);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+        Assert.Equal(3, target[2]);
+
+        target = source.RemoveAll(1);
+        Assert.Equal(2, target.Length);
+        Assert.Equal(2, target[0]);
+        Assert.Equal(3, target[1]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Predicate()
+    {
+        var source = IntSpan();
+        var target = source.Remove(9);
+        Assert.True(target.IsEmpty);
+
+        source = [1, 2, 3, 1];
+        target = source.Remove(x => x == 1);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(2, target[0]);
+        Assert.Equal(3, target[1]);
+        Assert.Equal(1, target[2]);
+
+        target = source.RemoveLast(x => x == 1);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+        Assert.Equal(3, target[2]);
+
+        target = source.RemoveAll(x => x == 1);
+        Assert.Equal(2, target.Length);
+        Assert.Equal(2, target[0]);
+        Assert.Equal(3, target[1]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Clear()
+    {
+        var source = IntSpan();
+        var target = source.Clear();
+        Assert.True(target.IsEmpty);
+
+        source = [1, 2, 3];
+        target = source.Clear();
+        Assert.Equal(3, target.Length);
+        Assert.Equal(0, target[0]);
+        Assert.Equal(0, target[1]);
+        Assert.Equal(0, target[2]);
+    }
 }
