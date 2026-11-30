@@ -32,6 +32,7 @@ public static partial class SpanExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="source"></param>
     /// <returns></returns>
+    [SuppressMessage("", "IDE0034")]
     public static Span<T> TrimStart<T>(this Span<T> source)
     {
         var comparer = EqualityComparerEx.New<T>();

@@ -1,4 +1,5 @@
-﻿#pragma warning disable IDE0410
+﻿#pragma warning disable IDE0079
+#pragma warning disable IDE0410
 
 #if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20;

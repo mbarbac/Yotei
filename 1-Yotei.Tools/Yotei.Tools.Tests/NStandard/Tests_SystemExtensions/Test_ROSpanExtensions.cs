@@ -1,4 +1,6 @@
-﻿#if NETSTANDARD2_0
+﻿#pragma warning disable IDE0059
+
+#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20.Tests;
 #else
 namespace Yotei.Tools.Tests;
