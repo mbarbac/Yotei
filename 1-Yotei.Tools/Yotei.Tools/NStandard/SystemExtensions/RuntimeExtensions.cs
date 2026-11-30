@@ -29,20 +29,23 @@ public static class RuntimeExtensions
         {
             ArgumentNullException.ThrowIfNull(type);
 
-            if (_IsReferenceOrContainsReferences.TryGetValue(type, out var value)) return value;
-
-            if (!type.IsValueType) value = true;
-            else if (type.IsPrimitive || type.IsEnum) value = false;
-            else
+            lock (_IsReferenceOrContainsReferences)
             {
-                var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                if (_IsReferenceOrContainsReferences.TryGetValue(type, out var value)) return value;
 
-                value = false;
-                foreach (var field in type.GetFields(flags))
-                    if (IsReferenceOrContainsReferences(field.FieldType)) value = true;
+                if (!type.IsValueType) value = true;
+                else if (type.IsPrimitive || type.IsEnum) value = false;
+                else
+                {
+                    var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+                    value = false;
+                    foreach (var field in type.GetFields(flags))
+                        if (IsReferenceOrContainsReferences(field.FieldType)) value = true;
+                }
+                _IsReferenceOrContainsReferences[type] = value;
+                return value;
             }
-            _IsReferenceOrContainsReferences[type] = value;
-            return value;
         }
 #endif
     }
