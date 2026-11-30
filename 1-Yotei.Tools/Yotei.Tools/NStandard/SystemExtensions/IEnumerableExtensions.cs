@@ -84,14 +84,14 @@ public static class IEnumerableExtensions
         /// <param name="array"></param>
         /// <param name="sizehint"></param>
         /// <returns></returns>
-        public ReadOnlySpan<T> ToSpan(out T[]? array, int sizehint = 8)
+        public Span<T> ToSpan(out T[]? array, int sizehint = 8)
         {
             array = null; // Nothing to return to the pool unless later allocated...
 
             // Easiest cases...
             if (source is T[] items) return items;
             if (source is ArraySegment<T> segment)
-                return new ReadOnlySpan<T>(segment.Array, segment.Offset, segment.Count);
+                return new Span<T>(segment.Array, segment.Offset, segment.Count);
 
             // List<T> case, but only available in modern versions...
             if (source is List<T> list)
@@ -109,7 +109,7 @@ public static class IEnumerableExtensions
 
                 array = ArrayPool<T>.Shared.Rent(count);
                 collection.CopyTo(array, 0);
-                return new ReadOnlySpan<T>(array, 0, count);
+                return new Span<T>(array, 0, count);
             }
 
             // Allocating an ad-hoc array of an arbitrary size...
@@ -130,7 +130,7 @@ public static class IEnumerableExtensions
                     }
                     array[index++] = item;
                 }
-                return new ReadOnlySpan<T>(array, 0, index);
+                return new Span<T>(array, 0, index);
             }
         }
     }
