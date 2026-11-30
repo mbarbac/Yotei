@@ -1,4 +1,5 @@
 ﻿#if NETSTANDARD2_0
+using System.Buffers;
 namespace Yotei.Tools.NStd20;
 #else
 namespace Yotei.Tools;
@@ -264,28 +265,6 @@ public static partial class ArrayExtension
     // ----------------------------------------------------
 
     /// <summary>
-    /// Returns a new array where the element at the given index has been removed.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="index"></param>
-    /// <returns></returns>
-    public static T[] Insert<T>(this T[] source, int index)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegative(index);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, source.Length);
-
-        if (source.Length == 1) return [];
-
-        var target = new T[source.Length - 1];
-        Array.Copy(source, target, index);
-        Array.Copy(source, index + 1, target, index, source.Length - index - 1);
-        return target;
-    }
-
-    // ----------------------------------------------------
-
-    /// <summary>
     /// Returns a new instance where the element at the given index has been removed.
     /// </summary>
     /// <typeparam name="T"></typeparam>
@@ -358,7 +337,15 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] Remove<T>(this T[] source, T value, IEqualityComparer<T> comparer)
     {
-        throw null;
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        var index = source.IndexOf(value, comparer);
+        if (index < 0) return (T[])source.Clone();
+
+        T[] result = new T[source.Length - 1];
+        Array.Copy(source, 0, result, 0, index);
+        Array.Copy(source, index + 1, result, index, source.Length - index - 1);
+        return result;
     }
 
     // ----------------------------------------------------
@@ -383,7 +370,15 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] RemoveLast<T>(this T[] source, T value, IEqualityComparer<T> comparer)
     {
-        throw null;
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        var index = source.LastIndexOf(value, comparer);
+        if (index < 0) return (T[])source.Clone();
+
+        T[] result = new T[source.Length - 1];
+        Array.Copy(source, 0, result, 0, index);
+        Array.Copy(source, index + 1, result, index, source.Length - index - 1);
+        return result;
     }
 
     // ----------------------------------------------------
@@ -408,7 +403,7 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] RemoveAll<T>(this T[] source, T value, IEqualityComparer<T> comparer)
     {
-        comparer.ThrowWhenNull();
+        ArgumentNullException.ThrowIfNull(comparer);
         return source.RemoveAll(x => comparer.Equals(x, value));
     }
 
@@ -424,7 +419,7 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] Remove<T>(this T[] source, Predicate<T> predicate)
     {
-        predicate.ThrowWhenNull();
+        ArgumentNullException.ThrowIfNull(predicate);
 
         var index = source.Length == 0 ? -1 : source.IndexOf(predicate);
         return index >= 0 ? source.RemoveAt(index) : (T[])source.Clone();
@@ -440,7 +435,7 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] RemoveLast<T>(this T[] source, Predicate<T> predicate)
     {
-        predicate.ThrowWhenNull();
+        ArgumentNullException.ThrowIfNull(predicate);
 
         var index = source.Length == 0 ? -1 : source.LastIndexOf(predicate);
         return index >= 0 ? source.RemoveAt(index) : (T[])source.Clone();
@@ -456,9 +451,34 @@ public static partial class ArrayExtension
     /// <returns></returns>
     public static T[] RemoveAll<T>(this T[] source, Predicate<T> predicate)
     {
-        predicate.ThrowWhenNull();
+        ArgumentNullException.ThrowIfNull(predicate);
 
-        throw null;
+        if (source.Length == 0) return (T[])source.Clone();
+
+        var count = 0;
+        var array = ArrayPool<T>.Shared.Rent(source.Length);
+        try
+        {
+            // Keeping suitable elements only...
+            for (int i = 0; i < source.Length; i++)
+            {
+                var item = source[i];
+                if (!predicate(item)) array[count++] = item;
+            }
+
+            // Nothing to remove...
+            if (count == source.Length) return (T[])source.Clone();
+            if (count == 0) return [];
+
+            // Allocating once...
+            var result = new T[count]; Array.Copy(array, result, count);
+            return result;
+        }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            ArrayPool<T>.Shared.Return(array, clear);
+        }
     }
 
     // ----------------------------------------------------

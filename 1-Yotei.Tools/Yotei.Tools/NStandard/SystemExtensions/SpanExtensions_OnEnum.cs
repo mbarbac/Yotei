@@ -147,7 +147,11 @@ public static partial class SpanExtensions
             }
             return source;
         }
-        finally { if (array != null) ArrayPool<T>.Shared.Return(array, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -190,7 +194,11 @@ public static partial class SpanExtensions
             }
             return source;
         }
-        finally { if (array != null) ArrayPool<T>.Shared.Return(array, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
     }
 
     // ----------------------------------------------------

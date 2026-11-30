@@ -79,7 +79,7 @@ public static class IEnumerableExtensions
         /// is what is returned) is not modified.
         /// <para>
         /// Example:
-        /// <br/><c></c>ArrayPool{T}.Shared.Return(array, clear: true);</para>
+        /// <br/><c></c>ArrayPool{T}.Shared.Return(array, clear: typeof&lt;T&gt;.IsClass);</para>
         /// </summary>
         /// <param name="array"></param>
         /// <param name="sizehint"></param>
@@ -118,6 +118,7 @@ public static class IEnumerableExtensions
                 if (sizehint <= 0) sizehint = 8;
                 array = ArrayPool<T>.Shared.Rent(sizehint);
                 int index = 0;
+                var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
 
                 foreach (T item in source)
                 {
@@ -125,7 +126,7 @@ public static class IEnumerableExtensions
                     {
                         var exp = ArrayPool<T>.Shared.Rent(array.Length * 2);
                         Array.Copy(array, 0, exp, 0, index);
-                        ArrayPool<T>.Shared.Return(array, true);
+                        ArrayPool<T>.Shared.Return(array, clear);
                         array = exp;
                     }
                     array[index++] = item;

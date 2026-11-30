@@ -137,7 +137,11 @@ public static partial class ReadOnlySpanExtensions
 
         var span = values.ToSpan(out var buffer);
         try { return source.IndexOf(span, comparer); }
-        finally { if (buffer != null) ArrayPool<T>.Shared.Return(buffer, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -173,7 +177,11 @@ public static partial class ReadOnlySpanExtensions
 
         var span = values.ToSpan(out var buffer);
         try { return source.LastIndexOf(span, comparer); }
-        finally { if (buffer != null) ArrayPool<T>.Shared.Return(buffer, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -253,10 +261,6 @@ public static partial class ReadOnlySpanExtensions
     public static bool EndsWith<T>(
         this ReadOnlySpan<T> source, IEnumerable<T> values, IEqualityComparer<T> comparer)
     {
-        // Because we need 'values.Length' to compare against, we need to capture the temporal
-        // buffer in the method instead of relying in the standard logic, which would have been
-        // the 'return' portion below.
-
         ArgumentNullException.ThrowIfNull(values);
         ArgumentNullException.ThrowIfNull(comparer);
 
@@ -267,7 +271,11 @@ public static partial class ReadOnlySpanExtensions
                 source.Length > 0 &&
                 source.IndexOf(span, comparer) == source.Length - span.Length;
         }
-        finally { if (buffer != null) ArrayPool<T>.Shared.Return(buffer, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -495,7 +503,11 @@ public static partial class ReadOnlySpanExtensions
 
         var span = values.ToSpan(out var buffer);
         try { return source.IndexOfAnyExcept(span, comparer); }
-        finally { if (buffer != null) ArrayPool<T>.Shared.Return(buffer, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -530,7 +542,11 @@ public static partial class ReadOnlySpanExtensions
 
         var span = values.ToSpan(out var buffer);
         try { return source.LastIndexOfAnyExcept(span, comparer); }
-        finally { if (buffer != null) ArrayPool<T>.Shared.Return(buffer, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -566,7 +582,11 @@ public static partial class ReadOnlySpanExtensions
 
         var span = values.ToSpan(out var buffer);
         try { return source.IndexesOfAnyExcept(span, comparer); }
-        finally { if (buffer != null) ArrayPool<T>.Shared.Return(buffer, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -787,7 +807,11 @@ public static partial class ReadOnlySpanExtensions
             }
             return source;
         }
-        finally { if (array != null) ArrayPool<T>.Shared.Return(array, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
     }
 
     // ----------------------------------------------------
@@ -830,7 +854,11 @@ public static partial class ReadOnlySpanExtensions
             }
             return source;
         }
-        finally { if (array != null) ArrayPool<T>.Shared.Return(array, true); }
+        finally
+        {
+            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
     }
 
     // ----------------------------------------------------
