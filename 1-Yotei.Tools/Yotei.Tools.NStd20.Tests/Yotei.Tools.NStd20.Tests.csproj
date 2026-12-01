@@ -12,6 +12,13 @@
 	<!--IDE0130: Namespace does not match folder structure-->
 
 	<!--Latest version compatible with a NET Standard 2.0 -alike envirnment.-->
+	<!--DO NOT consolidate-->
+	<!--References:
+			Include="Microsoft.NET.Test.Sdk" Version="17.4.0"
+			Include="xunit" Version="2.4.2"
+			Include="xunit.runner.visualstudio" Version="2.4.5"
+			Include="coverlet.collector" Version="6.0.2"
+	-->
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.4.0" />
 		<PackageReference Include="xunit" Version="2.4.2" />
