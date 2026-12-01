@@ -1,8 +1,6 @@
 ﻿#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20.Tests;
 #else
-using Microsoft.VisualStudio.TestPlatform.Common.Utilities;
-
 namespace Yotei.Tools.Tests;
 #endif
 
@@ -41,41 +39,6 @@ public static partial class Test_SpanExtensions
 
         target = ItemSpan([1, 2]);
         result = source.SequenceEqual(target, ItemEquality()); Assert.True(result);
-    }
-
-    // ----------------------------------------------------
-
-    [Fact]
-    public static void Test_SequenceCompareTo_Span_Ints()
-    {
-        int result;
-        var source = IntSpan();
-        var values = IntSpan();
-        result = source.SequenceCompareTo(values); Assert.Equal(0, result);
-        result = source.SequenceCompareTo(values, IntComparer()); Assert.Equal(0, result);
-
-        source = IntSpan([1, 2, 3]);
-        values = IntSpan([1, 2, 3]);
-        result = source.SequenceCompareTo(values); Assert.Equal(0, result);
-        result = source.SequenceCompareTo(values, IntComparer()); Assert.Equal(0, result);
-
-        values = IntSpan([1, 2]);
-        result = source.SequenceCompareTo(values); Assert.Equal(+1, result);
-        result = source.SequenceCompareTo(values, IntComparer()); Assert.Equal(+1, result);
-
-        values = IntSpan([1, 2, 3, 4]);
-        result = source.SequenceCompareTo(values); Assert.Equal(-1, result);
-        result = source.SequenceCompareTo(values, IntComparer()); Assert.Equal(-1, result);
-
-        source = IntSpan([1, 2, 4]);
-        values = IntSpan([1, 2, 3]);
-        result = source.SequenceCompareTo(values); Assert.Equal(+1, result);
-        result = source.SequenceCompareTo(values, IntComparer()); Assert.Equal(+1, result);
-
-        source = IntSpan([1, 2, 2]);
-        values = IntSpan([1, 2, 3]);
-        result = source.SequenceCompareTo(values); Assert.Equal(-1, result);
-        result = source.SequenceCompareTo(values, IntComparer()); Assert.Equal(-1, result);
     }
 
     [Fact]

@@ -25,6 +25,8 @@ public static partial class StringExtensions
             return sb.ToString();
         }
 
+        // ------------------------------------------------
+
         /// <summary>
         /// Returns a new string builder based upon the contents of this one.
         /// </summary>
@@ -34,6 +36,8 @@ public static partial class StringExtensions
 
     extension(string? source)
     {
+        // ------------------------------------------------
+
         /// <summary>
         /// Returns null if this instance is null or empty, after having been trimmed, if such
         /// was requested. Otherwise returns the trimmed or the original one.
@@ -59,6 +63,8 @@ public static partial class StringExtensions
             bool trim,
             [CallerArgumentExpression(nameof(source))] string? name = null)
         {
+            ArgumentNullException.ThrowIfNull(source);
+
             source = source.NullWhenEmpty(trim);
             return source is null ? throw new EmptyException(name!) : source;
         }
@@ -115,7 +121,7 @@ public static partial class StringExtensions
         /// <param name="trim"></param>
         /// <returns></returns>
         public string? Wrap(
-            char head, char tail, bool trim) => source.Wrap(head, tail, trim, char.CharComparer());
+            char head, char tail, bool trim) => source.Wrap(head, tail, trim, char.CharEquality());
 
         /// <summary>
         /// Wraps this string, provided it is not null and not empty (after trimming it if such
@@ -139,7 +145,7 @@ public static partial class StringExtensions
         /// <returns></returns>
         public string? UnWrap(
             char head, char tail, bool trim, bool recursive = true)
-            => source.UnWrap(head, tail, trim, char.CharComparer(), recursive);
+            => source.UnWrap(head, tail, trim, char.CharEquality(), recursive);
 
         /// <summary>
         /// Removes from this string, after trimming it if such is requested, the given head and
@@ -187,7 +193,7 @@ public static partial class StringExtensions
         /// <returns></returns>
         public string? UnWrap(
             char c, bool trim, bool recursive = true)
-            => source.UnWrap(c, c, trim, Char.CharComparer(), recursive);
+            => source.UnWrap(c, c, trim, Char.CharEquality(), recursive);
 
         /// <summary>
         /// Removes from this string, after trimming it if such is requested, the given character

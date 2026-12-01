@@ -1,5 +1,9 @@
 ﻿#  Yotei.Tools
 
+## Usar extensiones XUnit
+
+Revisar Span-alike tests para usar las extensiones definidas para XUnit
+
 ## StringSpan.IndexOfAny(string-alike values)
 
 Para `ReadOnlySpan<char>` no puedo definir métodos de extensión tipo
