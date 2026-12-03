@@ -2,9 +2,9 @@
 using StringSpan = System.ReadOnlySpan<char>;
 
 #if NETSTANDARD2_0
-namespace Yotei.Tools.NStd20.Tests;
+namespace Yotei.Tools.NStd20;
 #else
-namespace Yotei.Tools.Tests;
+namespace Yotei.Tools;
 #endif
 
 // ========================================================
@@ -58,7 +58,7 @@ public static class XUnitExtensions
         public static void SameSequence<T>(
             ReadOnlySpan<T> expected, ReadOnlySpan<T> value) where T : IEquatable<T>
         {
-            var comparer = EqualityComparerEx.New<T>();
+            var comparer = EqualityComparer<T>.Default;
             SameSequence(expected, value, comparer);
         }
 
@@ -67,13 +67,22 @@ public static class XUnitExtensions
         /// </summary>
         /// <typeparam name="T">The type of elements in the sequences.</typeparam>
         /// <param name="expected">The sequence expected to match.</param>
-        /// <param name="value">The sequence to compare with the expected sequence.</param>
+        /// <param name="range">The sequence to compare with the expected sequence.</param>
         /// <param name="comparer">The comparer used to compare elements.</param>
         /// <exception cref="ArgumentException">Thrown when the sequences do not contain the same elements.</exception>
         public static void SameSequence<T>(
-            ReadOnlySpan<T> expected, ReadOnlySpan<T> value, IEqualityComparer<T> comparer)
+            ReadOnlySpan<T> expected, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
         {
-            var same = expected.SequenceEqual(value, comparer);
+            var same = expected.Length == range.Length;
+            if (same) for (int i = 0; i < expected.Length; i++)
+            {
+                if (!comparer.Equals(expected[i], range[i]))
+                {
+                    same = false;
+                    break;
+                }
+            }
+
             if (!same) throw new ArgumentException("Sequences have not the same contents.");
         }
 
@@ -88,7 +97,7 @@ public static class XUnitExtensions
         public static void SameSequence<T>(
             IEnumerable<T> expected, IEnumerable<T> value) where T : IEquatable<T>
         {
-            var comparer = EqualityComparerEx.New<T>();
+            var comparer = EqualityComparer<T>.Default;
             SameSequence(expected, value, comparer);
         }
 
@@ -97,13 +106,13 @@ public static class XUnitExtensions
         /// </summary>
         /// <typeparam name="T">The type of elements in the sequences.</typeparam>
         /// <param name="expected">The sequence expected to match.</param>
-        /// <param name="value">The sequence to compare with the expected sequence.</param>
+        /// <param name="range">The sequence to compare with the expected sequence.</param>
         /// <param name="comparer">The comparer used to compare elements.</param>
         /// <exception cref="ArgumentException">Thrown when the sequences do not contain the same elements.</exception>
         public static void SameSequence<T>(
-            IEnumerable<T> expected, IEnumerable<T> value, IEqualityComparer<T> comparer)
+            IEnumerable<T> expected, IEnumerable<T> range, IEqualityComparer<T> comparer)
         {
-            var same = expected.SequenceEqual(value, comparer);
+            var same = expected.SequenceEqual(range, comparer);
             if (!same) throw new ArgumentException("Sequences have not the same contents.");
         }
     }
