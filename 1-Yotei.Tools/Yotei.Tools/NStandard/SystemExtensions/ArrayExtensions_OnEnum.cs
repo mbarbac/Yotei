@@ -27,7 +27,7 @@ public static partial class ArrayExtension
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (temp != null) ArrayPool<T>.Shared.Return(temp, clear);
         }
     }
@@ -55,7 +55,7 @@ public static partial class ArrayExtension
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (temp != null) ArrayPool<T>.Shared.Return(temp, clear);
         }
     }
@@ -96,7 +96,7 @@ public static partial class ArrayExtension
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (temp != null) ArrayPool<T>.Shared.Return(temp, clear);
         }
     }
@@ -137,7 +137,7 @@ public static partial class ArrayExtension
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (temp != null) ArrayPool<T>.Shared.Return(temp, clear);
         }
     }
@@ -178,7 +178,7 @@ public static partial class ArrayExtension
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (temp != null) ArrayPool<T>.Shared.Return(temp, clear);
         }
     }

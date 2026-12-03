@@ -476,7 +476,7 @@ public static partial class ArrayExtension
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             ArrayPool<T>.Shared.Return(array, clear);
         }
     }

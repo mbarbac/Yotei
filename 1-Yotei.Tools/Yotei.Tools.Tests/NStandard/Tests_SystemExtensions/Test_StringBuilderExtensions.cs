@@ -30,7 +30,51 @@ public static partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    // TODO: StringBuilderEx Equals StringBuilder
+    [SuppressMessage("", "IDE0079")]
+    [SuppressMessage("", "CA1834")]
+    [Fact]
+    public static void Test_Equals()
+    {
+        var source = new StringBuilder();
+        var target = new StringBuilder();
+        Assert.True(source.Equals(target)); // specific overriden
+        Assert.False(((object)source).Equals(target)); // base overriden
+        Assert.False(source == target); // operator not overriden
+
+        source = new StringBuilder(100);
+        target = new StringBuilder(1000);
+        Assert.True(source.Equals(target));
+        Assert.False(source == target);
+
+        source.Append("abc");
+        target.Append("ab");
+        Assert.False(source.Equals(target));
+        Assert.False(source == target);
+
+        target.Append("c");
+        Assert.True(source.Equals(target));
+        Assert.False(source == target);
+    }
+
+    [Fact]
+    public static void Test_Equals_Custom()
+    {
+        var source = new StringBuilder();
+        var target = new StringBuilder();
+        Assert.True(source.Equals(target));
+        Assert.True(source.Equals(target, ignoreCase: true));
+        Assert.True(source.Equals(target, char.CharEquality()));
+        Assert.True(source.Equals(target, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Equals(target, StringComparison.OrdinalIgnoreCase));
+
+        source <<= "abc";
+        target <<= "ABC";
+        Assert.False(source.Equals(target));
+        Assert.True(source.Equals(target, ignoreCase: true));
+        Assert.False(source.Equals(target, char.CharEquality()));
+        Assert.True(source.Equals(target, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Equals(target, StringComparison.OrdinalIgnoreCase));
+    }
 
     // ----------------------------------------------------
 

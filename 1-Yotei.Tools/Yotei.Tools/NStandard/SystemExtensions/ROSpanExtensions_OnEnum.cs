@@ -139,7 +139,7 @@ public static partial class ReadOnlySpanExtensions
         try { return source.IndexOf(span, comparer); }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
         }
     }
@@ -179,7 +179,7 @@ public static partial class ReadOnlySpanExtensions
         try { return source.LastIndexOf(span, comparer); }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
         }
     }
@@ -195,7 +195,10 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool Contains<T>(
         this ReadOnlySpan<T> source, IEnumerable<T> values) where T : IEquatable<T>
-        => source.IndexOf(values) >= 0;
+    {
+        var comparer = EqualityComparerEx.New<T>();
+        return source.Contains(values, comparer);
+    }
 
     /// <summary>
     /// Determines if the array contains the given sequence of values.
@@ -207,7 +210,21 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool Contains<T>(
         this ReadOnlySpan<T> source, IEnumerable<T> values, IEqualityComparer<T> comparer)
-        => source.IndexOf(values, comparer) >= 0;
+    {
+        var span = values.ToSpan(out var array);
+        try
+        {
+            return
+                source.Length > 0 &&
+                span.Length > 0 &&
+                source.IndexOf(values, comparer) >= 0;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
 
     // ----------------------------------------------------
 
@@ -273,7 +290,7 @@ public static partial class ReadOnlySpanExtensions
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
         }
     }
@@ -419,7 +436,21 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool ContainsAny<T>(
         this ReadOnlySpan<T> source, IEnumerable<T> values, IEqualityComparer<T> comparer)
-        => source.IndexOfAny(values, comparer) >= 0;
+    {
+        var span = values.ToSpan(out var array);
+        try
+        {
+            return 
+                source.Length > 0 &&
+                span.Length > 0 &&
+                source.IndexOfAny(values, comparer) >= 0;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
 
     // ----------------------------------------------------
 
@@ -505,7 +536,7 @@ public static partial class ReadOnlySpanExtensions
         try { return source.IndexOfAnyExcept(span, comparer); }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
         }
     }
@@ -544,7 +575,7 @@ public static partial class ReadOnlySpanExtensions
         try { return source.LastIndexOfAnyExcept(span, comparer); }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
         }
     }
@@ -584,7 +615,7 @@ public static partial class ReadOnlySpanExtensions
         try { return source.IndexesOfAnyExcept(span, comparer); }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (buffer != null) ArrayPool<T>.Shared.Return(buffer, clear);
         }
     }
@@ -612,7 +643,23 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool ContainsAnyExcept<T>(
         this ReadOnlySpan<T> source, IEnumerable<T> values, IEqualityComparer<T> comparer)
-        => source.IndexOfAnyExcept(values, comparer) >= 0;
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        var span = values.ToSpan(out var array);
+        try
+        {
+            return
+                source.Length > 0 &&
+                span.Length > 0 &&
+                source.IndexOfAnyExcept(values, comparer) >= 0;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
 
     // ----------------------------------------------------
 
@@ -809,7 +856,7 @@ public static partial class ReadOnlySpanExtensions
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (array != null) ArrayPool<T>.Shared.Return(array, clear);
         }
     }
@@ -856,7 +903,7 @@ public static partial class ReadOnlySpanExtensions
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (array != null) ArrayPool<T>.Shared.Return(array, clear);
         }
     }

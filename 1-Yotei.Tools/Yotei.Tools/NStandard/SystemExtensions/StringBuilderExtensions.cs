@@ -44,6 +44,56 @@ public static partial class StringBuilderExtensions
         // ------------------------------------------------
 
         /// <summary>
+        /// Determines if the contents of this instance are the same as the target ones.
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool Equals(
+            StringBuilder target, bool ignoreCase)
+            => source.Equals(target, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if the contents of this instance are the same as the target ones.
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Equals(StringBuilder target, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(target);
+
+            if (source.Length != target.Length) return false;
+
+            for (int i = 0; i < source.Length; i++)
+                if (!comparer.Equals(source[i], target[i])) return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// Determines if the contents of this instance are the same as the target ones.
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Equals(
+            StringBuilder target, IEqualityComparer<string> comparer)
+            => source.Equals(target, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Determines if the contents of this instance are the same as the target ones.
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool Equals(
+            StringBuilder target, StringComparison comparison)
+            => source.Equals(target, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
         /// Determines if this builder is an empty one.
         /// </summary>
         public bool IsEmpty => source.Length == 0;
@@ -227,7 +277,9 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public bool Contains(char value) => source.IndexOf(value) >= 0;
+        public bool Contains(char value)
+            => source.Length > 0
+            && source.IndexOf(value) >= 0;
 
         /// <summary>
         /// Determines if this instance contains the given value.
@@ -236,7 +288,9 @@ public static partial class StringBuilderExtensions
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool Contains(
-            char value, bool ignoreCase) => source.IndexOf(value, ignoreCase) >= 0;
+            char value, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOf(value, ignoreCase) >= 0;
 
         /// <summary>
         /// Determines if this instance contains the given value.
@@ -245,7 +299,9 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public bool Contains(
-            char value, IEqualityComparer<char> comparer) => source.IndexOf(value, comparer) >= 0;
+            char value, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.IndexOf(value, comparer) >= 0;
 
         /// <summary>
         /// Determines if this instance contains the given value.
@@ -254,7 +310,9 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public bool Contains(
-            char value, IEqualityComparer<string> comparer) => source.IndexOf(value, comparer) >= 0;
+            char value, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOf(value, comparer) >= 0;
 
         /// <summary>
         /// Determines if this instance contains the given value.
@@ -263,7 +321,9 @@ public static partial class StringBuilderExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public bool Contains(
-            char value, StringComparison comparison) => source.IndexOf(value, comparison) >= 0;
+            char value, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOf(value, comparison) >= 0;
 
         // ------------------------------------------------
 
@@ -554,6 +614,15 @@ public static partial class StringBuilderExtensions
         public StringBuilder Trim(
             char value, StringComparison comparison)
             => source.TrimStart(value, comparison).TrimEnd(value, comparison);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the character at the given position.
+        /// </summary>
+        /// <param name="index"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAt(int index) => source.Remove(index, 1);
 
         // ------------------------------------------------
 

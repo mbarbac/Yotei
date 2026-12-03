@@ -144,7 +144,8 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool Contains<T>(
         this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
-        => source.IndexOf(value, comparer) >= 0;
+        => source.Length > 0
+        && source.IndexOf(value, comparer) >= 0;
 
     /// <summary>
     /// Determines if the array contains a value that matches the given predicate.
@@ -154,7 +155,9 @@ public static partial class ReadOnlySpanExtensions
     /// <param name="predicate"></param>
     /// <returns></returns>
     public static bool Contains<T>(
-        this ReadOnlySpan<T> source, Predicate<T> predicate) => source.IndexOf(predicate) >= 0;
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+        => source.Length > 0
+        && source.IndexOf(predicate) >= 0;
 
     // ----------------------------------------------------
 

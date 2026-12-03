@@ -7,150 +7,97 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public static partial class Test_StringBuilderExtensions
 {
-    //[Fact]
-    //public static void Test()
-    //{
-    //}
+    [Fact]
+    public static void Test_Equals_Span()
+    {
+        var source = new StringBuilder();
+        var range = "".AsSpan();
+        Assert.True(source.Equals(range));
+        Assert.True(source.Equals(range, ignoreCase: true));
+        Assert.True(source.Equals(range, char.CharEquality()));
+        Assert.True(source.Equals(range, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Equals(range, StringComparison.OrdinalIgnoreCase));
+
+        source <<= "abc";
+        range = "ABC".AsSpan();
+        Assert.False(source.Equals(range));
+        Assert.True(source.Equals(range, ignoreCase: true));
+        Assert.False(source.Equals(range, char.CharEquality()));
+        Assert.True(source.Equals(range, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Equals(range, StringComparison.OrdinalIgnoreCase));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_IndexOf_Span()
+    {
+        var source = new StringBuilder();
+        var range = "".AsSpan();
+        Assert.Equal(0, source.IndexOf(range));
+        Assert.Equal(0, source.IndexOf(range, ignoreCase: true));
+        Assert.Equal(0, source.IndexOf(range, char.CharEquality()));
+        Assert.Equal(0, source.IndexOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(0, source.IndexOf(range, StringComparison.OrdinalIgnoreCase));
+
+        source <<= "axybc";
+        range = "XY".AsSpan();
+        Assert.Equal(-1, source.IndexOf(range));
+        Assert.Equal(1, source.IndexOf(range, ignoreCase: true));
+        Assert.Equal(-1, source.IndexOf(range, char.CharEquality()));
+        Assert.Equal(1, source.IndexOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(1, source.IndexOf(range, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_LastIndexOf_Span()
+    {
+        var source = new StringBuilder();
+        var range = "".AsSpan();
+        Assert.Equal(0, source.LastIndexOf(range));
+        Assert.Equal(0, source.LastIndexOf(range, ignoreCase: true));
+        Assert.Equal(0, source.LastIndexOf(range, char.CharEquality()));
+        Assert.Equal(0, source.LastIndexOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(0, source.LastIndexOf(range, StringComparison.OrdinalIgnoreCase));
+
+        source <<= "axybc";
+        range = "XY".AsSpan();
+        Assert.Equal(-1, source.LastIndexOf(range));
+        Assert.Equal(1, source.LastIndexOf(range, ignoreCase: true));
+        Assert.Equal(-1, source.LastIndexOf(range, char.CharEquality()));
+        Assert.Equal(1, source.LastIndexOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(1, source.LastIndexOf(range, StringComparison.OrdinalIgnoreCase));
+
+        source <<= "abcx";
+        range = "XY".AsSpan();
+        Assert.Equal(-1, source.LastIndexOf(range));
+        Assert.Equal(-1, source.LastIndexOf(range, ignoreCase: true));
+        Assert.Equal(-1, source.LastIndexOf(range, char.CharEquality()));
+        Assert.Equal(-1, source.LastIndexOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(-1, source.LastIndexOf(range, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_IndexesOf_Span()
+    {
+        var source = new StringBuilder();
+        var range = "".AsSpan();
+        Assert.SameSequence([], source.IndexesOf(range));
+        Assert.SameSequence([], source.IndexesOf(range, ignoreCase: true));
+        Assert.SameSequence([], source.IndexesOf(range, char.CharEquality()));
+        Assert.SameSequence([], source.IndexesOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([], source.IndexesOf(range, StringComparison.OrdinalIgnoreCase));
+
+        source <<= "axxxxbc";
+        range = "XX".AsSpan();
+        Assert.SameSequence([], source.IndexesOf(range));
+        Assert.SameSequence([1, 3], source.IndexesOf(range, ignoreCase: true));
+        Assert.SameSequence([], source.IndexesOf(range, char.CharEquality()));
+        Assert.SameSequence([1, 3], source.IndexesOf(range, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([1, 3], source.IndexesOf(range, StringComparison.OrdinalIgnoreCase));
+    }
 
     /*
-     
-     [Fact]
-    public static void Test_SequenceEqual_Span_Ints()
-    {
-        bool result;
-        var source = IntSpan();
-        var target = IntSpan();
-        result = source.SequenceEqual(target); Assert.True(result);
-        result = source.SequenceEqual(target, IntEquality()); Assert.True(result);
-
-        source = IntSpan([1, 2]);
-        result = source.SequenceEqual(target); Assert.False(result);
-        result = source.SequenceEqual(target, IntEquality()); Assert.False(result);
-
-        target = IntSpan([1, 2]);
-        result = source.SequenceEqual(target); Assert.True(result);
-        result = source.SequenceEqual(target, IntEquality()); Assert.True(result);
-    }
-
-    [Fact]
-    public static void Test_SequenceEqual_Span_Items()
-    {
-        bool result;
-        var source = ItemSpan();
-        var target = ItemSpan();
-        // result = source.SequenceEqual(target); // Item<> not IEquatable
-        result = source.SequenceEqual(target, ItemEquality()); Assert.True(result);
-
-        source = ItemSpan([1, 2]);
-        result = source.SequenceEqual(target, ItemEquality()); Assert.False(result);
-
-        target = ItemSpan([1, 2]);
-        result = source.SequenceEqual(target, ItemEquality()); Assert.True(result);
-    }
-
-    [Fact]
-    public static void Test_SequenceCompareTo_Span_Items()
-    {
-        int result;
-        var source = ItemSpan();
-        var values = ItemSpan();
-        // result = source.SequenceCompareTo(values); // Item<> not IEquatable
-        result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(0, result);
-
-        source = ItemSpan([1, 2, 3]);
-        values = ItemSpan([1, 2, 3]);
-        result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(0, result);
-
-        values = ItemSpan([1, 2]);
-        result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(+1, result);
-
-        values = ItemSpan([1, 2, 3, 4]);
-        result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(-1, result);
-
-        source = ItemSpan([1, 2, 4]);
-        values = ItemSpan([1, 2, 3]);
-        result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(+1, result);
-
-        source = ItemSpan([1, 2, 2]);
-        values = ItemSpan([1, 2, 3]);
-        result = source.SequenceCompareTo(values, ItemComparer()); Assert.Equal(-1, result);
-    }
-
-    // ----------------------------------------------------
-
-    [Fact]
-    public static void Test_IndexOf_Span_Ints()
-    {
-        int result;
-        var source = IntSpan();
-        var values = IntSpan();
-        result = source.IndexOf(values); Assert.Equal(0, result);
-        result = source.IndexOf(values, IntEquality()); Assert.Equal(0, result);
-
-        source = IntSpan([1, 2, 3, 4]);
-        values = IntSpan([4, 5]);
-        result = source.IndexOf(values); Assert.Equal(-1, result);
-        result = source.IndexOf(values, IntEquality()); Assert.Equal(-1, result);
-
-        values = IntSpan([2, 3]);
-        result = source.IndexOf(values); Assert.Equal(1, result);
-        result = source.IndexOf(values, IntEquality()); Assert.Equal(1, result);
-    }
-
-    [Fact]
-    public static void Test_IndexOf_Span_Items()
-    {
-        int result;
-        var source = ItemSpan();
-        var values = ItemSpan();
-        // result = source.IndexOf(values); // Item<> not IEquatable
-        result = source.IndexOf(values, ItemEquality()); Assert.Equal(0, result);
-
-        source = ItemSpan([1, 2, 3, 4]);
-        values = ItemSpan([4, 5]);
-        result = source.IndexOf(values, ItemEquality()); Assert.Equal(-1, result);
-
-        values = ItemSpan([2, 3]);
-        result = source.IndexOf(values, ItemEquality()); Assert.Equal(1, result);
-    }
-
-    // ----------------------------------------------------
-
-    [Fact]
-    public static void Test_LastIndexOf_Span_Ints()
-    {
-        int result;
-        var source = IntSpan();
-        var values = IntSpan();
-        result = source.LastIndexOf(values); Assert.Equal(0, result);
-        result = source.LastIndexOf(values, IntEquality()); Assert.Equal(0, result);
-
-        source = IntSpan([1, 2, 3, 4]);
-        values = IntSpan([4, 5]);
-        result = source.LastIndexOf(values); Assert.Equal(-1, result);
-        result = source.LastIndexOf(values, IntEquality()); Assert.Equal(-1, result);
-
-        values = IntSpan([2, 3]);
-        result = source.LastIndexOf(values); Assert.Equal(1, result);
-        result = source.LastIndexOf(values, IntEquality()); Assert.Equal(1, result);
-    }
-
-    [Fact]
-    public static void Test_LastIndexOf_Span_Items()
-    {
-        int result;
-        var source = ItemSpan();
-        var values = ItemSpan();
-        // result = source.LastIndexOf(values); // Item<> not IEquatable
-        result = source.LastIndexOf(values, ItemEquality()); Assert.Equal(0, result);
-
-        source = ItemSpan([1, 2, 3, 4]);
-        values = ItemSpan([4, 5]);
-        result = source.LastIndexOf(values, ItemEquality()); Assert.Equal(-1, result);
-
-        values = ItemSpan([2, 3]);
-        result = source.LastIndexOf(values, ItemEquality()); Assert.Equal(1, result);
-    }
 
     // ----------------------------------------------------
 

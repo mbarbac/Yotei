@@ -176,7 +176,9 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool Contains<T>(
         this ReadOnlySpan<T> source, ReadOnlySpan<T> values) where T : IEquatable<T>
-        => source.IndexOf(values) >= 0;
+        => source.Length > 0
+        && values.Length > 0
+        && source.IndexOf(values) >= 0;
 
     /// <summary>
     /// Determines if the array contains the given sequence of values.
@@ -188,7 +190,9 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool Contains<T>(
         this ReadOnlySpan<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-        => source.IndexOf(values, comparer) >= 0;
+        => source.Length > 0
+        && values.Length > 0
+        && source.IndexOf(values, comparer) >= 0;
 
     // ----------------------------------------------------
 
@@ -345,7 +349,9 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool ContainsAny<T>(
         this ReadOnlySpan<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-        => source.IndexOfAny(values, comparer) >= 0;
+        => source.Length > 0
+        && values.Length > 0
+        && source.IndexOfAny(values, comparer) >= 0;
 #endif
 
     // ----------------------------------------------------
@@ -653,7 +659,9 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool ContainsAnyExcept<T>(
         this ReadOnlySpan<T> source, ReadOnlySpan<T> values) where T : IEquatable<T>
-        => source.IndexOfAnyExcept(values) >= 0;
+        => source.Length > 0
+        && values.Length > 0
+        && source.IndexOfAnyExcept(values) >= 0;
 #endif
 
 #if NETSTANDARD2_0
@@ -667,7 +675,9 @@ public static partial class ReadOnlySpanExtensions
     /// <returns></returns>
     public static bool ContainsAnyExcept<T>(
         this ReadOnlySpan<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-        => source.IndexOfAnyExcept(values, comparer) >= 0;
+        => source.Length > 0
+        && values.Length > 0
+        && source.IndexOfAnyExcept(values, comparer) >= 0;
 #endif
 
     // ----------------------------------------------------

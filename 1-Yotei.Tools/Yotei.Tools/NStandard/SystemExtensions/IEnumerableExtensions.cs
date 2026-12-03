@@ -1,10 +1,9 @@
 ﻿#if NETSTANDARD2_0
+using System.Buffers;
 namespace Yotei.Tools.NStd20;
 #else
 namespace Yotei.Tools;
 #endif
-
-using System.Buffers;
 
 // ========================================================
 public static class IEnumerableExtensions
@@ -118,7 +117,7 @@ public static class IEnumerableExtensions
                 if (sizehint <= 0) sizehint = 8;
                 array = ArrayPool<T>.Shared.Rent(sizehint);
                 int index = 0;
-                var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+                var clear = typeof(T).IsReferenceOrContainsReferences;
 
                 foreach (T item in source)
                 {

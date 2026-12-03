@@ -149,7 +149,7 @@ public static partial class SpanExtensions
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (array != null) ArrayPool<T>.Shared.Return(array, clear);
         }
     }
@@ -196,7 +196,7 @@ public static partial class SpanExtensions
         }
         finally
         {
-            var clear = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            var clear = typeof(T).IsReferenceOrContainsReferences;
             if (array != null) ArrayPool<T>.Shared.Return(array, clear);
         }
     }
