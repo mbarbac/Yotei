@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_ClockTime
+public class Test_ClockTime
 
 {
     [Fact]

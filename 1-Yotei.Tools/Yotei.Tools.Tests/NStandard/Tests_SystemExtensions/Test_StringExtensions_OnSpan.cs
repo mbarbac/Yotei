@@ -21,7 +21,7 @@ public static partial class Test_StringExtensions
 }
 
 // ========================================================
-public static partial class Test_StringExtensions
+public partial class Test_StringExtensions
 {
     // TODO StringEx:  public static void Test_AddRange_Span() { }
     // TODO StringEx:  public static void Test_InsertRange_Span() { }
@@ -45,7 +45,7 @@ public static partial class Test_StringExtensions
 }
 
 // ========================================================
-public static partial class Test_StringExtensions
+public partial class Test_StringExtensions
 {
     // TODO StringEx:  public static void Test_IndexOfAnyExcept_Span() { }
     // TODO StringEx:  public static void Test_LastIndexOfAnyExcept_Span() { }

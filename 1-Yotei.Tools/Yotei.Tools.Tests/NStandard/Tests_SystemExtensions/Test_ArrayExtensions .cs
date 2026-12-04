@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_IsEmpty() { }
     // TODO ArrayEx:  public static void Test_Clone() { }
@@ -14,7 +14,7 @@ public static partial class Test_ArrayExtensions
 }
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_IndexOf_Value() { }
     // TODO ArrayEx:  public static void Test_LastIndexOf_Value() { }
@@ -28,7 +28,7 @@ public static partial class Test_ArrayExtensions
 }
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_Add_Value() { }
     // TODO ArrayEx:  public static void Test_Insert_Value() { }

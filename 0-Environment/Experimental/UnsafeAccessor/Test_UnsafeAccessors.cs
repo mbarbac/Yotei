@@ -2,7 +2,7 @@
 namespace Experimental.UnsafeAccessors;
 
 // ========================================================
-public static class Test_UnsafeAccessors
+public class Test_UnsafeAccessors
 {
     // Test type.
     public class Persona

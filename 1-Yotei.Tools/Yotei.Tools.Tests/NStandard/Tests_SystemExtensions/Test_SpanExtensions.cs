@@ -14,7 +14,7 @@ public static partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_IndexOf_Value() { }
     // TODO SpanEx:  public static void Test_LastIndexOf_Value() { }

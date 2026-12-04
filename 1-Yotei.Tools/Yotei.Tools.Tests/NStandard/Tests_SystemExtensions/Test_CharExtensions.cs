@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_CharExtensions
+public class Test_CharExtensions
 {
     [Fact]
     public static void Test_EqualsEx()

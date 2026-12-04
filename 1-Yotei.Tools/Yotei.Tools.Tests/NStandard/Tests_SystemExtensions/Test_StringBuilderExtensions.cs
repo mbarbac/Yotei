@@ -14,7 +14,7 @@ public static partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_IndexOf_Value() { }
     // TODO StringBuilderEx:  public static void Test_LastIndexOf_Value() { }

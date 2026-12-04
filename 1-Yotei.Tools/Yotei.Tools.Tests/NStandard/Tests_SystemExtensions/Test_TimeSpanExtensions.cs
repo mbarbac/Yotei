@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_TimeSpanExtensions
+public class Test_TimeSpanExtensions
 {
     [Fact]
     public static void Test_ValidateTimeout_Cero()

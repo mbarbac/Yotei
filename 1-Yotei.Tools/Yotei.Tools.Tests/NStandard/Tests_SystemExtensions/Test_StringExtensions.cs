@@ -96,7 +96,7 @@ public static partial class Test_StringExtensions
 }
 
 // ========================================================
-public static partial class Test_StringExtensions
+public partial class Test_StringExtensions
 {
     // TODO StringEx:  public static void Test_IsEmpty() { }
     // TODO StringEx:  public static void Test_Clone() { }
@@ -119,7 +119,7 @@ public static partial class Test_StringExtensions
 }
 
 // ========================================================
-public static partial class Test_StringExtensions
+public partial class Test_StringExtensions
 {
     // TODO StringEx:  public static void Test_Add_Value() { }
     // TODO StringEx:  public static void Test_Insert_Value() { }

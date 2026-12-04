@@ -1,7 +1,7 @@
 ﻿namespace Experimental.ExtendedProperties;
 
 // ========================================================
-public static class Test_ExtendedAge
+public class Test_ExtendedAge
 {
     [Fact]
     public static void Test_Default_Value()

@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_DayDate
+public class Test_DayDate
 {
     [Fact]
     public static void Test_Create()

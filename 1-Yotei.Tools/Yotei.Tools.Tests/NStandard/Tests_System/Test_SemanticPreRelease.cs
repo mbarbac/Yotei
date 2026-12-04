@@ -7,7 +7,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_SemanticPreRelease
+public class Test_SemanticPreRelease
 {
     [Fact]
     public static void Test_Create_Empty()

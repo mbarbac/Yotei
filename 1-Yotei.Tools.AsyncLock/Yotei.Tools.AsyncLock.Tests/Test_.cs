@@ -1,7 +1,7 @@
 ﻿namespace Yotei.Tools.AsyncLock.Tests;
 
 // ========================================================
-//public static class Test_
+//public class Test_
 //{
 //    [Fact]
 //    public static void Test()

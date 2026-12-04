@@ -21,7 +21,7 @@ public static partial class Test_ROSpanExtensions
 }
 
 // ========================================================
-public static partial class Test_ROSpanExtensions
+public partial class Test_ROSpanExtensions
 {
     // TODO ROSpanEx:  public static void Test_AddRange_Span() { }
     // TODO ROSpanEx:  public static void Test_InsertRange_Span() { }
@@ -45,7 +45,7 @@ public static partial class Test_ROSpanExtensions
 }
 
 // ========================================================
-public static partial class Test_ROSpanExtensions
+public partial class Test_ROSpanExtensions
 {
     // TODO ROSpanEx:  public static void Test_IndexOfAnyExcept_Span() { }
     // TODO ROSpanEx:  public static void Test_LastIndexOfAnyExcept_Span() { }

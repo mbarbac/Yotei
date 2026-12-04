@@ -21,7 +21,7 @@ public static partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_AddRange_Enum() { }
     // TODO SpanEx:  public static void Test_InsertRange_Enum() { }
@@ -45,7 +45,7 @@ public static partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_IndexOfAnyExcept_Enum() { }
     // TODO SpanEx:  public static void Test_LastIndexOfAnyExcept_Enum() { }

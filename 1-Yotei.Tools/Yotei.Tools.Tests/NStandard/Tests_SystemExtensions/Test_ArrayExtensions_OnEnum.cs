@@ -21,7 +21,7 @@ public static partial class Test_ArrayExtensions
 }
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_AddRange_Enum() { }
     // TODO ArrayEx:  public static void Test_InsertRange_Enum() { }
@@ -45,7 +45,7 @@ public static partial class Test_ArrayExtensions
 }
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_IndexOfAnyExcept_Enum() { }
     // TODO ArrayEx:  public static void Test_LastIndexOfAnyExcept_Enum() { }

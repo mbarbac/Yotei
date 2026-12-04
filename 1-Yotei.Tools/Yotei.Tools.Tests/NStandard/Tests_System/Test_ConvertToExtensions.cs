@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_ConvertToExtensions
+public class Test_ConvertToExtensions
 {
     [Fact]
     public static void Test_Conversion_From_Null()

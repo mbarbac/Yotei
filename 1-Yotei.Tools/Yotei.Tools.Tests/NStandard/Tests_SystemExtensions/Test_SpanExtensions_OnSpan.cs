@@ -21,7 +21,7 @@ public static partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_AddRange_Span() { }
     // TODO SpanEx:  public static void Test_InsertRange_Span() { }
@@ -45,7 +45,7 @@ public static partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_IndexOfAnyExcept_Span() { }
     // TODO SpanEx:  public static void Test_LastIndexOfAnyExcept_Span() { }

@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_CloneExtensions
+public class Test_CloneExtensions
 {
     [Fact]
     public static void Test_Clone_Nulls()

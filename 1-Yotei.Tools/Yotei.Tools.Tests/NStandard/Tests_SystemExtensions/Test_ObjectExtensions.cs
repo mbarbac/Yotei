@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_ObjectExtensions
+public class Test_ObjectExtensions
 {
     [Fact]
     public static void Test_ThrowWhenNull()

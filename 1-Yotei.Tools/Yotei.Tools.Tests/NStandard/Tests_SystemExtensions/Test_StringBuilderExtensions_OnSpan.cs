@@ -21,7 +21,7 @@ public static partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_AddRange_Span() { }
     // TODO StringBuilderEx:  public static void Test_InsertRange_Span() { }
@@ -45,7 +45,7 @@ public static partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_IndexOfAnyExcept_Span() { }
     // TODO StringBuilderEx:  public static void Test_LastIndexOfAnyExcept_Span() { }

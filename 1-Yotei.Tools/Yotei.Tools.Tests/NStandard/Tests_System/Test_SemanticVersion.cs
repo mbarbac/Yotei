@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_SemanticVersion
+public class Test_SemanticVersion
 {
     [Fact]
     public static void Test_Create_Empty()

@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_TypeExtensions
+public class Test_TypeExtensions
 {
     [Fact]
     public static void Test_IsStatic()

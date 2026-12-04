@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static class Test_ExceptionExtensions
+public class Test_ExceptionExtensions
 {
     [Fact]
     public static void Test_WithData()

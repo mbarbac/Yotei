@@ -21,7 +21,7 @@ public static partial class Test_ArrayExtensions
 }
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_AddRange_Span() { }
     // TODO ArrayEx:  public static void Test_InsertRange_Span() { }
@@ -45,7 +45,7 @@ public static partial class Test_ArrayExtensions
 }
 
 // ========================================================
-public static partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions
 {
     // TODO ArrayEx:  public static void Test_IndexOfAnyExcept_Span() { }
     // TODO ArrayEx:  public static void Test_LastIndexOfAnyExcept_Span() { }

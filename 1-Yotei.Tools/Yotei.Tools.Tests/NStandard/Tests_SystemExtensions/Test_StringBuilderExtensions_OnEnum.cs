@@ -21,7 +21,7 @@ public static partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_AddRange_Enum() { }
     // TODO StringBuilderEx:  public static void Test_InsertRange_Enum() { }
@@ -45,7 +45,7 @@ public static partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_IndexOfAnyExcept_Enum() { }
     // TODO StringBuilderEx:  public static void Test_LastIndexOfAnyExcept_Enum() { }

@@ -1,7 +1,7 @@
 ﻿namespace Experimental;
 
 // ========================================================
-public static class Test_StringBuilderExtensions
+public class Test_StringBuilderExtensions
 {
     [Fact]
     public static void Test_Features()

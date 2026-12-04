@@ -14,7 +14,7 @@ public static partial class Test_ROSpanExtensions
 }
 
 // ========================================================
-public static partial class Test_ROSpanExtensions
+public partial class Test_ROSpanExtensions
 {
     // TODO ROSpanEx:  public static void Test_IndexOf_Value() { }
     // TODO ROSpanEx:  public static void Test_LastIndexOf_Value() { }

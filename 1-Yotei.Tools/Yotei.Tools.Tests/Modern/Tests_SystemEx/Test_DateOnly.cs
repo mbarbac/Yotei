@@ -1,7 +1,7 @@
 ﻿namespace Yotei.Tools.Tests;
 
 // ========================================================
-public static class Test_DateOnlyExtensions
+public class Test_DateOnlyExtensions
 {
     [Fact]
     public static void Test_ToIsoString()
