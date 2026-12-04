@@ -46,6 +46,9 @@
 		<Compile Include="$(TestsPath)\NStandard\**\*.cs" Exclude="$(TestsPath)\NStandard\**\obj\**;(ToolsPath)\NStandard\**\bin\**">
 			<Link>Yotei.Tools.Tests\%(RecursiveDir)%(FileName)%(Extension)</Link>
 		</Compile>
+		<Compile Include="$(TestsPath)\Diagnostics\**\*.cs" Exclude="$(TestsPath)\NStandard\**\obj\**;(ToolsPath)\NStandard\**\bin\**">
+			<Link>Yotei.Tools.Diagnostics\%(RecursiveDir)%(FileName)%(Extension)</Link>
+		</Compile>
 	</ItemGroup>
 
 	<ItemGroup>

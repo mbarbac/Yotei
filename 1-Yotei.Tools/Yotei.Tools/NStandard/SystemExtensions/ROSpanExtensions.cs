@@ -21,4 +21,369 @@ public static partial class ROSpanExtensions
         if (deep) for (int i = 0; i < source.Length; i++) span[i] = source[i].TryClone()!;
         return span;
     }
+
+    // ----------------------------------------------------
+
+#if NETSTANDARD2_0
+    /// <summary>
+    /// Returns the index of the first ocurrence of the given value, or -1 if any.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static int IndexOf<T>(this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.IndexOf(x => comparer.Equals(x, value));
+    }
+#endif
+
+    /// <summary>
+    /// Returns the index of the first value that matches the given predicate, or -1 if any.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static int IndexOf<T>(this ReadOnlySpan<T> source, Predicate<T> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        for (int i = 0; i < source.Length; i++) if (predicate(source[i])) return i;
+        return -1;
+    }
+
+    // ----------------------------------------------------
+
+#if NETSTANDARD2_0
+    /// <summary>
+    /// Returns the index of the last ocurrence of the given value, or -1 if any.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static int LastIndexOf<T>(this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.LastIndexOf(x => comparer.Equals(x, value));
+    }
+#endif
+
+    /// <summary>
+    /// Returns the index of the last value that matches the given predicate, or -1 if any.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static int LastIndexOf<T>(this ReadOnlySpan<T> source, Predicate<T> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        for (int i = source.Length - 1; i >= 0; i--) if (predicate(source[i])) return i;
+        return -1;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns the indexes of the ocurrences of the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static List<int> IndexesOf<T>(this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.IndexesOf(value, comparer);
+    }
+
+    /// <summary>
+    /// Returns the indexes of the ocurrences of the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static List<int> IndexesOf<T>(this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.IndexesOf(x => comparer.Equals(x, value));
+    }
+
+    /// <summary>
+    /// Returns the indexes of the ocurrences of the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static List<int> IndexesOf<T>(this ReadOnlySpan<T> source, Predicate<T> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        List<int> nums = [];
+        for (int i = 0; i < source.Length; i++) if (predicate(source[i])) nums.Add(i);
+        return nums;
+    }
+
+    // ----------------------------------------------------
+
+#if NETSTANDARD2_0
+    /// <summary>
+    /// Determines if this instance contains the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static bool Contains<T>(
+        this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+        => source.Length > 0
+        && source.IndexOf(value, comparer) >= 0;
+#endif
+
+    /// <summary>
+    /// Determines if this instance contains a value that matches the given predicate.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static bool Contains<T>(
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+        => source.Length > 0
+        && source.IndexOf(predicate) >= 0;
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Determines if this instance starts with the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static bool StartsWith<T>(
+        this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
+        => source.Length > 0
+        && source.IndexOf(value) == 0;
+
+#if NETSTANDARD2_0
+    /// <summary>
+    /// Determines if this instance starts with the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static bool StartsWith<T>(
+        this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+        => source.Length > 0
+        && source.IndexOf(value, comparer) == 0;
+#endif
+
+    /// <summary>
+    /// Determines if this instance starts with the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static bool StartsWith<T>(
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+        => source.Length > 0
+        && source.IndexOf(predicate) == 0;
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Determines if this instance ends with the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static bool EndsWith<T>(
+        this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
+        => source.Length > 0
+        && source.IndexOf(value) == source.Length - 1;
+
+#if NETSTANDARD2_0
+    /// <summary>
+    /// Determines if this instance ends with the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static bool EndsWith<T>(
+        this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+        => source.Length > 0
+        && source.IndexOf(value, comparer) == source.Length - 1;
+#endif
+
+    /// <summary>
+    /// Determines if this instance ends with the given value.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static bool EndsWith<T>(
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+        => source.Length > 0
+        && source.IndexOf(predicate) == source.Length - 1;
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where all leading ocurrences of the given value have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> TrimStart<T>(
+        this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.TrimStart(value, comparer);
+    }
+
+    /// <summary>
+    /// Returns a new instance where all leading ocurrences of the given value have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> TrimStart<T>(
+        this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.TrimStart(x => comparer.Equals(x, value));
+    }
+
+    /// <summary>
+    /// Returns a new instance where all leading ocurrences of the values that match the given
+    /// predicate have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> TrimStart<T>(
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        var done = false; while (source.Length > 0)
+        {
+            if (predicate(source[0])) { done = true; source = source[1..]; }
+            else break;
+        }
+        return done ? source : source.Clone();
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where all trailing ocurrences of the given value have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> TrimEnd<T>(
+        this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.TrimEnd(value, comparer);
+    }
+
+    /// <summary>
+    /// Returns a new instance where all trailing ocurrences of the given value have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> TrimEnd<T>(
+        this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.TrimEnd(x => comparer.Equals(x, value));
+    }
+
+    /// <summary>
+    /// Returns a new instance where all trailing ocurrences of the values that match the given
+    /// predicate have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> TrimEnd<T>(
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        var done = false; while (source.Length > 0)
+        {
+            if (predicate(source[^1])) { done = true; source = source[..^1]; }
+            else break;
+        }
+        return done ? source : source.Clone();
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where all leading and trailing ocurrences of the given value have
+    /// been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> Trim<T>(
+        this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
+        => source.TrimStart(value).TrimEnd(value);
+
+    /// <summary>
+    /// Returns a new instance where all leading and trailing ocurrences of the given value have
+    /// been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="value"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> Trim<T>(
+        this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
+        => source.TrimStart(value, comparer).TrimEnd(value, comparer);
+
+    /// <summary>
+    /// Returns a new instance where all leading and trailing ocurrences of the values that match
+    /// the given predicate have been removed.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="predicate"></param>
+    /// <returns></returns>
+    public static ReadOnlySpan<T> Trim<T>(
+        this ReadOnlySpan<T> source, Predicate<T> predicate)
+        => source.TrimStart(predicate).TrimEnd(predicate);
 }

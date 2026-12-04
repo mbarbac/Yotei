@@ -98,38 +98,38 @@ public partial class Test_StringExtensions : Item_TestHelpers
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  public static void Test_IsEmpty() { }
-    // TODO StringEx:  public static void Test_Clone() { }
-    // TODO StringEx:  public static void Test_Enumerator() { }
-    // TODO StringEx:  public static void Test_Indexer() { }
+    // TODO StringEx:  [Fact] public static void Test_IsEmpty() { }
+    // TODO StringEx:  [Fact] public static void Test_Clone() { }
+    // TODO StringEx:  [Fact] public static void Test_Enumerator() { }
+    // TODO StringEx:  [Fact] public static void Test_Indexer() { }
 }
 
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  public static void Test_IndexOf_Value() { }
-    // TODO StringEx:  public static void Test_LastIndexOf_Value() { }
-    // TODO StringEx:  public static void Test_IndexesOf_Value() { }
-    // TODO StringEx:  public static void Test_Contains_Value() { }
-    // TODO StringEx:  public static void Test_StartsWith_Value() { }
-    // TODO StringEx:  public static void Test_EndsWith_Value() { }    
-    // TODO StringEx:  public static void Test_TrimStart_Value() { }
-    // TODO StringEx:  public static void Test_TrimEnd_Value() { }
-    // TODO StringEx:  public static void Test_Trim_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_IndexOf_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_LastIndexOf_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_IndexesOf_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_Contains_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_StartsWith_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_EndsWith_Value() { }    
+    // TODO StringEx:  [Fact] public static void Test_TrimStart_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_TrimEnd_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_Trim_Value() { }
 }
 
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  public static void Test_Add_Value() { }
-    // TODO StringEx:  public static void Test_Insert_Value() { }
-    // TODO StringEx:  public static void Test_RemoveAt() { }
-    // TODO StringEx:  public static void Test_RemoveRange() { }
-    // TODO StringEx:  public static void Test_Remove_Value() { }
-    // TODO StringEx:  public static void Test_RemoveLast_Value() { }
-    // TODO StringEx:  public static void Test_RemoveAll_Value() { }
-    // TODO StringEx:  public static void Test_Remove_Predicate_Value() { }
-    // TODO StringEx:  public static void Test_RemoveLast_Predicate_Value() { }
-    // TODO StringEx:  public static void Test_RemoveAll_Predicate_Value() { }
-    // TODO StringEx:  public static void Test_Clear() { }
+    // TODO StringEx:  [Fact] public static void Test_Add_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_Insert_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveAt() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveRange() { }
+    // TODO StringEx:  [Fact] public static void Test_Remove_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveLast_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveAll_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_Remove_Predicate_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveLast_Predicate_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveAll_Predicate_Value() { }
+    // TODO StringEx:  [Fact] public static void Test_Clear() { }
 }

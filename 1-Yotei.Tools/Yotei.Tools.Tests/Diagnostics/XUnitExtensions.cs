@@ -2,9 +2,9 @@
 using StringSpan = System.ReadOnlySpan<char>;
 
 #if NETSTANDARD2_0
-namespace Yotei.Tools.NStd20;
+namespace Yotei.Tools.NStd20.Tests;
 #else
-namespace Yotei.Tools;
+namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
@@ -56,9 +56,9 @@ public static class XUnitExtensions
         /// <param name="expected"></param>
         /// <param name="value"></param>
         public static void SameSequence<T>(
-            ReadOnlySpan<T> expected, ReadOnlySpan<T> value) where T : IEquatable<T>
+            ReadOnlySpan<T> expected, ReadOnlySpan<T> value)
         {
-            var comparer = EqualityComparer<T>.Default;
+            var comparer = EqualityComparerEx.New<T>();
             SameSequence(expected, value, comparer);
         }
 
@@ -95,9 +95,9 @@ public static class XUnitExtensions
         /// <param name="expected"></param>
         /// <param name="value"></param>
         public static void SameSequence<T>(
-            IEnumerable<T> expected, IEnumerable<T> value) where T : IEquatable<T>
+            IEnumerable<T> expected, IEnumerable<T> value)
         {
-            var comparer = EqualityComparer<T>.Default;
+            var comparer = EqualityComparerEx.New<T>();
             SameSequence(expected, value, comparer);
         }
 
