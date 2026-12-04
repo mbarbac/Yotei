@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions : Item_TestHelpers
 {
     // TODO StringBuilderEx:  public static void Test_IsEmpty() { }
     // TODO StringBuilderEx:  public static void Test_Clone() { }
@@ -28,7 +28,7 @@ public partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_Add_Value() { }
     // TODO StringBuilderEx:  public static void Test_Insert_Value() { }

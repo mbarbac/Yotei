@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_StringExtensions
+public partial class Test_StringExtensions : Item_TestHelpers
 {
     [Fact]
     public static void Test_RemoveDiacritics()
@@ -105,7 +105,7 @@ public partial class Test_StringExtensions
 }
 
 // ========================================================
-public static partial class Test_StringExtensions
+public partial class Test_StringExtensions
 {
     // TODO StringEx:  public static void Test_IndexOf_Value() { }
     // TODO StringEx:  public static void Test_LastIndexOf_Value() { }

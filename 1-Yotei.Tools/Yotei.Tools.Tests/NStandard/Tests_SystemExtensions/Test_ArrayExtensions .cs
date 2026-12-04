@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public partial class Test_ArrayExtensions
+public partial class Test_ArrayExtensions : Item_TestHelpers
 {
     // TODO ArrayEx:  public static void Test_IsEmpty() { }
     // TODO ArrayEx:  public static void Test_Clone() { }

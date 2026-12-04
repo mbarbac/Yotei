@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public class Item_Test
+public class Item_TestHelpers
 {
     public static T[] TArray<T>() => [];
     public static T[] TArray<T>(IEnumerable<T> values) => [.. values];

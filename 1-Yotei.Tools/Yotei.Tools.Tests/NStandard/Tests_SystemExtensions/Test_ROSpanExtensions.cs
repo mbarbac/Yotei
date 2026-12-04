@@ -5,17 +5,27 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_ROSpanExtensions
+public partial class Test_ROSpanExtensions : Item_TestHelpers
 {
-    // TODO ROSpanEx:  public static void Test_IsEmpty() { }
-    // TODO ROSpanEx:  public static void Test_Clone() { }
-    // TODO ROSpanEx:  public static void Test_Enumerator() { }
-    // TODO ROSpanEx:  public static void Test_Indexer() { }
+    public static void Test_IsEmpty()
+    {
+        var source = TSpan<int>(); Assert.True(source.IsEmpty);
+        source = TSpan([1, 2, 3]); Assert.False(source.IsEmpty);
+    }
+
+    public static void Test_Clone()
+    {
+        var source = TSpan<int>();
+        var target = source.Clone();
+    }
 }
 
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
+
+    // ----------------------------------------------------
+
     // TODO ROSpanEx:  public static void Test_IndexOf_Value() { }
     // TODO ROSpanEx:  public static void Test_LastIndexOf_Value() { }
     // TODO ROSpanEx:  public static void Test_IndexesOf_Value() { }
@@ -28,7 +38,7 @@ public partial class Test_ROSpanExtensions
 }
 
 // ========================================================
-public static partial class Test_ROSpanExtensions
+public partial class Test_ROSpanExtensions
 {
     // TODO ROSpanEx:  public static void Test_Add_Value() { }
     // TODO ROSpanEx:  public static void Test_Insert_Value() { }

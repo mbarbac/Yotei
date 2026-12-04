@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions : Item_TestHelpers
 {
     // TODO SpanEx:  public static void Test_IsEmpty() { }
     // TODO SpanEx:  public static void Test_Clone() { }
@@ -28,7 +28,7 @@ public partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_Add_Value() { }
     // TODO SpanEx:  public static void Test_Insert_Value() { }

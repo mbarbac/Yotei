@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_SequenceEquals_Range_Span() { }
     // TODO StringBuilderEx:  public static void Test_CompareTo_Range_Span() { }
@@ -31,7 +31,7 @@ public partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public static partial class Test_StringBuilderExtensions
+public partial class Test_StringBuilderExtensions
 {
     // TODO StringBuilderEx:  public static void Test_IndexOfAny_Span() { }
     // TODO StringBuilderEx:  public static void Test_LastIndexOfAny_Span() { }

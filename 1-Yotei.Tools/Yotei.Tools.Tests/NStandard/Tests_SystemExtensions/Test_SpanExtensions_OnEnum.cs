@@ -5,7 +5,7 @@ namespace Yotei.Tools.Tests;
 #endif
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_SequenceEquals_Range_Enum() { }
     // TODO SpanEx:  public static void Test_CompareTo_Range_Enum() { }
@@ -31,7 +31,7 @@ public partial class Test_SpanExtensions
 }
 
 // ========================================================
-public static partial class Test_SpanExtensions
+public partial class Test_SpanExtensions
 {
     // TODO SpanEx:  public static void Test_IndexOfAny_Enum() { }
     // TODO SpanEx:  public static void Test_LastIndexOfAny_Enum() { }
