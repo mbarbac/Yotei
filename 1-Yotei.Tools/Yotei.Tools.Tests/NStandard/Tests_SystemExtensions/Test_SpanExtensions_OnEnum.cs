@@ -7,27 +7,17 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    // TODO SpanEx:  [Fact] public static void Test_SequenceEquals_Range_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_CompareTo_Range_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_SequenceEqual_Range_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_SequenceCompareTo_Range_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_IndexOf_Range_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_LastIndexOf_Range_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_IndexesOf_Range_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_Contains_Range_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_StartsWith_Range_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_EndsWith_Range_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_TrimStart_Range_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_TrimEnd_Range_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_Trim_Range_Enum() { }
-}
-
-// ========================================================
-public partial class Test_SpanExtensions
-{
-    // TODO SpanEx:  [Fact] public static void Test_AddRange_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_InsertRange_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_Remove_Range_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_RemoveLast_Range_Enum() { }
-    // TODO SpanEx:  [Fact] public static void Test_RemoveAll_Range_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_TrimRangeStart_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_TrimRangeEnd_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_TrimRange_Enum() { }
 }
 
 // ========================================================
@@ -56,4 +46,14 @@ public partial class Test_SpanExtensions
     // TODO SpanEx:  [Fact] public static void Test_TrimStartAnyExcept_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_TrimEndAnyExcept_Enum() { }
     // TODO SpanEx:  [Fact] public static void Test_TrimAnyExcept_Enum() { }
+}
+
+// ========================================================
+public partial class Test_SpanExtensions
+{
+    // TODO SpanEx:  [Fact] public static void Test_AddRange_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_InsertRange_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_Remove_Range_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_RemoveLast_Range_Enum() { }
+    // TODO SpanEx:  [Fact] public static void Test_RemoveAll_Range_Enum() { }
 }

@@ -7,55 +7,45 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public class Item_TestHelpers
 {
-    public static T[] TArray<T>() => [];
-    public static T[] TArray<T>(IEnumerable<T> values) => [.. values];
+    public static int[] IntArray() => [];
+    public static int[] IntArray(params int[] values) => [.. values];
 
-    public static ReadOnlySpan<T> TSpan<T>() => [];
-    public static ReadOnlySpan<T> TSpan<T>(IEnumerable<T> values) => values.ToArray();
+    public static ReadOnlySpan<int> IntSpan() => [];
+    public static ReadOnlySpan<int> IntSpan(params int[] values) => values.ToArray();
 
-    public static IEnumerable<T> TEnumerable<T>() => [];
-    public static IEnumerable<T> TEnumerable<T>(IEnumerable<T> values) => values;
+    public static IEnumerable<int> IntEnumerable() => [];
+    public static IEnumerable<int> IntEnumerable(params int[] values) => values;
 
-    public static Predicate<T> TPredicate<T>(T value)
-    {
-        var comparer = EqualityComparerEx.New<T>();
-        return (x) => comparer.Equals(x, value);
-    }
-    public static IEqualityComparer<T> TEquality<T>() => EqualityComparerEx.New<T>();
-    public static IComparer<T> TComparer<T>() => ComparerEx.New<T>();
+    public static Predicate<int> IntPredicate(int value) => (x) => x == value;
+    public static IEqualityComparer<int> IntEquality() => EqualityComparer<int>.Default;
+    public static IComparer<int> IntComparer() => Comparer<int>.Default;
 
     // ----------------------------------------------------
 
-    public static Item<T> Item<T>(T value) => new(value);
-    public static Item<T>[] ItemArray<T>() => [];
-    public static Item<T>[] ItemArray<T>(IEnumerable<T> values) => [..values.Select(x => Item(x))];
+    public static Item<int> Item(int value) => new(value);
+    public static Item<int>[] ItemArray() => [];
+    public static Item<int>[] ItemArray(params int[] values) => [..values.Select(x => Item(x))];
 
-    public static ReadOnlySpan<Item<T>> ItemSpan<T>() => [];
-    public static ReadOnlySpan<Item<T>> ItemSpan<T>(IEnumerable<T> values) => ItemArray(values);
+    public static ReadOnlySpan<Item<int>> ItemSpan() => [];
+    public static ReadOnlySpan<Item<int>> ItemSpan(params int[] values) => ItemArray(values);
 
-    public static IEnumerable<Item<T>> ItemEnumerable<T>() => [];
-    public static IEnumerable<Item<T>> ItemEnumerable<T>(IEnumerable<T> values) => ItemArray(values);
+    public static IEnumerable<Item<int>> ItemEnumerable() => [];
+    public static IEnumerable<Item<int>> ItemEnumerable(params int[] values) => ItemArray(values);
 
-    public static Predicate<Item<T>> ItemPredicate<T>(T value)
+    public static Predicate<Item<int>> ItemPredicate(int value) => (x) => x.Value == value;
+    public static IEqualityComparer<Item<int>> ItemEquality() => EqualityComparerEx.New<Item<int>>((x, y) =>
     {
-        var comparer = EqualityComparerEx.New<T>();
-        return (x) => comparer.Equals(x.Value, value);
-    }
-    public static IEqualityComparer<Item<T>> ItemEquality<T>() => EqualityComparerEx.New<Item<T>>((x, y) =>
-    {
+        if (ReferenceEquals(x, y)) return true;
         if (x is null && y is null) return true;
         if (x is null || y is null) return false;
-
-        var comparer = EqualityComparerEx.New<T>();
-        return comparer.Equals(x.Value, y.Value);
+        return x.Value == y.Value;
     });
-    public static IComparer<Item<T>> ItemComparer<T>() => ComparerEx.New<Item<T>>((x, y) =>
+    public static IComparer<Item<int>> ItemComparer() => ComparerEx.New<Item<int>>((x, y) =>
     {
+        if (ReferenceEquals(x, y)) return 0;
         if (x is null && y is null) return 0;
         if (x is null) return -1;
         if (y is null) return +1;
-
-        var comparer = ComparerEx.New<T>();
-        return comparer.Compare(x.Value, y.Value);
+        return x.Value.CompareTo(y.Value);
     });
 }

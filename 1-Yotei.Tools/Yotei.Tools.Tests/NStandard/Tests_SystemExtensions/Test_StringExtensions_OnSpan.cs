@@ -7,27 +7,17 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  [Fact] public static void Test_SequenceEquals_Range_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_CompareTo_Range_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_SequenceEqual_Range_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_SequenceCompareTo_Range_Span() { }
     // TODO StringEx:  [Fact] public static void Test_IndexOf_Range_Span() { }
     // TODO StringEx:  [Fact] public static void Test_LastIndexOf_Range_Span() { }
     // TODO StringEx:  [Fact] public static void Test_IndexesOf_Range_Span() { }
     // TODO StringEx:  [Fact] public static void Test_Contains_Range_Span() { }
     // TODO StringEx:  [Fact] public static void Test_StartsWith_Range_Span() { }
     // TODO StringEx:  [Fact] public static void Test_EndsWith_Range_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimStart_Range_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimEnd_Range_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_Trim_Range_Span() { }
-}
-
-// ========================================================
-public partial class Test_StringExtensions
-{
-    // TODO StringEx:  [Fact] public static void Test_AddRange_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_InsertRange_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_Remove_Range_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveLast_Range_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveAll_Range_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_TrimRangeStart_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_TrimRangeEnd_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_TrimRange_Span() { }
 }
 
 // ========================================================
@@ -56,4 +46,14 @@ public partial class Test_StringExtensions
     // TODO StringEx:  [Fact] public static void Test_TrimStartAnyExcept_Span() { }
     // TODO StringEx:  [Fact] public static void Test_TrimEndAnyExcept_Span() { }
     // TODO StringEx:  [Fact] public static void Test_TrimAnyExcept_Span() { }
+}
+
+// ========================================================
+public partial class Test_StringExtensions
+{
+    // TODO StringEx:  [Fact] public static void Test_AddRange_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_InsertRange_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_Remove_Range_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveLast_Range_Span() { }
+    // TODO StringEx:  [Fact] public static void Test_RemoveAll_Range_Span() { }
 }
