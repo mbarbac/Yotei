@@ -7,40 +7,46 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public class Item_TestHelpers
 {
-    public static int[] IntArray() => [];
-    public static int[] IntArray(params int[] values) => [.. values];
+    public static int[] ArrayInt() => [];
+    public static int[] ArrayInt(params int[] values) => [.. values];
 
-    public static ReadOnlySpan<int> IntSpan() => [];
-    public static ReadOnlySpan<int> IntSpan(params int[] values) => values.ToArray();
+    public static ReadOnlySpan<int> ROSpanInt() => [];
+    public static ReadOnlySpan<int> ROSpanInt(params int[] values) => values;
 
-    public static IEnumerable<int> IntEnumerable() => [];
-    public static IEnumerable<int> IntEnumerable(params int[] values) => values;
+    public static Span<int> SpanInt() => [];
+    public static Span<int> SpanInt(params int[] values) => values;
 
-    public static Predicate<int> IntPredicate(int value) => (x) => x == value;
-    public static IEqualityComparer<int> IntEquality() => EqualityComparer<int>.Default;
-    public static IComparer<int> IntComparer() => Comparer<int>.Default;
+    public static IEnumerable<int> EnumerableInt() => [];
+    public static IEnumerable<int> EnumerableInt(params int[] values) => values;
+
+    public static Predicate<int> PredicateInt(int value) => (x) => x == value;
+    public static IEqualityComparer<int> EqualityInt() => EqualityComparer<int>.Default;
+    public static IComparer<int> ComparerInt() => Comparer<int>.Default;
 
     // ----------------------------------------------------
 
     public static Item<int> Item(int value) => new(value);
-    public static Item<int>[] ItemArray() => [];
-    public static Item<int>[] ItemArray(params int[] values) => [..values.Select(x => Item(x))];
+    public static Item<int>[] ArrayItem() => [];
+    public static Item<int>[] ArrayItem(params int[] values) => [..values.Select(x => Item(x))];
 
-    public static ReadOnlySpan<Item<int>> ItemSpan() => [];
-    public static ReadOnlySpan<Item<int>> ItemSpan(params int[] values) => ItemArray(values);
+    public static ReadOnlySpan<Item<int>> ROSpanItem() => [];
+    public static ReadOnlySpan<Item<int>> ROSpanItem(params int[] values) => ArrayItem(values);
 
-    public static IEnumerable<Item<int>> ItemEnumerable() => [];
-    public static IEnumerable<Item<int>> ItemEnumerable(params int[] values) => ItemArray(values);
+    public static Span<Item<int>> SpanItem() => [];
+    public static Span<Item<int>> SpanItem(params int[] values) => ArrayItem(values);
 
-    public static Predicate<Item<int>> ItemPredicate(int value) => (x) => x.Value == value;
-    public static IEqualityComparer<Item<int>> ItemEquality() => EqualityComparerEx.New<Item<int>>((x, y) =>
+    public static IEnumerable<Item<int>> EnumerableItem() => [];
+    public static IEnumerable<Item<int>> EnumerableItem(params int[] values) => ArrayItem(values);
+
+    public static Predicate<Item<int>> PredicateItem(int value) => (x) => x.Value == value;
+    public static IEqualityComparer<Item<int>> EqualityItem() => EqualityComparerEx.New<Item<int>>((x, y) =>
     {
         if (ReferenceEquals(x, y)) return true;
         if (x is null && y is null) return true;
         if (x is null || y is null) return false;
         return x.Value == y.Value;
     });
-    public static IComparer<Item<int>> ItemComparer() => ComparerEx.New<Item<int>>((x, y) =>
+    public static IComparer<Item<int>> ComparerItem() => ComparerEx.New<Item<int>>((x, y) =>
     {
         if (ReferenceEquals(x, y)) return 0;
         if (x is null && y is null) return 0;

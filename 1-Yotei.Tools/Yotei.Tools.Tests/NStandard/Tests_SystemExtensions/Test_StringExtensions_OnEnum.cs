@@ -43,9 +43,6 @@ public partial class Test_StringExtensions
     // TODO StringEx:  [Fact] public static void Test_ContainsAnyExcept_Enum() { }
     // TODO StringEx:  [Fact] public static void Test_StartsWithAnyExcept_Enum() { }
     // TODO StringEx:  [Fact] public static void Test_EndsWithAnyExcept_Enum() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimStartAnyExcept_Enum() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimEndAnyExcept_Enum() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimAnyExcept_Enum() { }
 }
 
 // ========================================================

@@ -43,9 +43,6 @@ public partial class Test_ArrayExtensions
     // TODO ArrayEx:  [Fact] public static void Test_ContainsAnyExcept_Enum() { }
     // TODO ArrayEx:  [Fact] public static void Test_StartsWithAnyExcept_Enum() { }
     // TODO ArrayEx:  [Fact] public static void Test_EndsWithAnyExcept_Enum() { }
-    // TODO ArrayEx:  [Fact] public static void Test_TrimStartAnyExcept_Enum() { }
-    // TODO ArrayEx:  [Fact] public static void Test_TrimEndAnyExcept_Enum() { }
-    // TODO ArrayEx:  [Fact] public static void Test_TrimAnyExcept_Enum() { }
 }
 
 // ========================================================

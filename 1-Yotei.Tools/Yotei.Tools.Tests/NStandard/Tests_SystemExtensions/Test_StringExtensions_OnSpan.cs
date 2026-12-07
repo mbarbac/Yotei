@@ -43,9 +43,6 @@ public partial class Test_StringExtensions
     // TODO StringEx:  [Fact] public static void Test_ContainsAnyExcept_Span() { }
     // TODO StringEx:  [Fact] public static void Test_StartsWithAnyExcept_Span() { }
     // TODO StringEx:  [Fact] public static void Test_EndsWithAnyExcept_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimStartAnyExcept_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimEndAnyExcept_Span() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimAnyExcept_Span() { }
 }
 
 // ========================================================

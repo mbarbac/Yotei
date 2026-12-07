@@ -10,37 +10,37 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_SequenceEqual_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.True(source.SequenceEqual(other));
-        Assert.True(source.SequenceEqual(other, IntEquality()));
+        Assert.True(source.SequenceEqual(other, EqualityInt()));
 
-        source = IntSpan(1, 2);
-        other = IntSpan(1, 3);
+        source = ROSpanInt(1, 2);
+        other = ROSpanInt(1, 3);
         Assert.False(source.SequenceEqual(other));
-        Assert.False(source.SequenceEqual(other, IntEquality()));
+        Assert.False(source.SequenceEqual(other, EqualityInt()));
 
-        source = IntSpan(1, 2);
-        other = IntSpan(1, 2);
+        source = ROSpanInt(1, 2);
+        other = ROSpanInt(1, 2);
         Assert.True(source.SequenceEqual(other));
-        Assert.True(source.SequenceEqual(other, IntEquality()));
+        Assert.True(source.SequenceEqual(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_SequenceEqual_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.True(source.SequenceEqual(target));
-        Assert.True(source.SequenceEqual(other, ItemEquality()));
+        Assert.True(source.SequenceEqual(other, EqualityItem()));
 
-        source = ItemSpan(1, 2);
-        other = ItemSpan(1, 3);
-        Assert.False(source.SequenceEqual(other, ItemEquality()));
+        source = ROSpanItem(1, 2);
+        other = ROSpanItem(1, 3);
+        Assert.False(source.SequenceEqual(other, EqualityItem()));
 
-        source = ItemSpan(1, 2);
-        other = ItemSpan(1, 2);
-        Assert.True(source.SequenceEqual(other, ItemEquality()));
+        source = ROSpanItem(1, 2);
+        other = ROSpanItem(1, 2);
+        Assert.True(source.SequenceEqual(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
@@ -48,101 +48,101 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_SequenceCompareTo_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.IsZero(source.SequenceCompareTo(other));
-        Assert.IsZero(source.SequenceCompareTo(other, IntComparer()));
+        Assert.IsZero(source.SequenceCompareTo(other, ComparerInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(1, 2, 3);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(1, 2, 3);
         Assert.IsZero(source.SequenceCompareTo(other));
-        Assert.IsZero(source.SequenceCompareTo(other, IntComparer()));
+        Assert.IsZero(source.SequenceCompareTo(other, ComparerInt()));
 
-        source = IntSpan(1, 2);
-        other = IntSpan(1, 2, 3);
+        source = ROSpanInt(1, 2);
+        other = ROSpanInt(1, 2, 3);
         Assert.IsNegative(source.SequenceCompareTo(other));
-        Assert.IsNegative(source.SequenceCompareTo(other, IntComparer()));
+        Assert.IsNegative(source.SequenceCompareTo(other, ComparerInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(1, 2);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(1, 2);
         Assert.IsPositive(source.SequenceCompareTo(other));
-        Assert.IsPositive(source.SequenceCompareTo(other, IntComparer()));
+        Assert.IsPositive(source.SequenceCompareTo(other, ComparerInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(1, 2, 4);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(1, 2, 4);
         Assert.IsNegative(source.SequenceCompareTo(other));
-        Assert.IsNegative(source.SequenceCompareTo(other, IntComparer()));
+        Assert.IsNegative(source.SequenceCompareTo(other, ComparerInt()));
 
-        source = IntSpan(1, 2, 4);
-        other = IntSpan(1, 2, 3);
+        source = ROSpanInt(1, 2, 4);
+        other = ROSpanInt(1, 2, 3);
         Assert.IsPositive(source.SequenceCompareTo(other));
-        Assert.IsPositive(source.SequenceCompareTo(other, IntComparer()));
+        Assert.IsPositive(source.SequenceCompareTo(other, ComparerInt()));
     }
 
     [Fact]
     public static void Test_CompareTo_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.IsZero(source.SequenceCompareTo(other));
-        Assert.IsZero(source.SequenceCompareTo(other, ItemComparer()));
+        Assert.IsZero(source.SequenceCompareTo(other, ComparerItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(1, 2, 3);
-        Assert.IsZero(source.SequenceCompareTo(other, ItemComparer()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(1, 2, 3);
+        Assert.IsZero(source.SequenceCompareTo(other, ComparerItem()));
 
-        source = ItemSpan(1, 2);
-        other = ItemSpan(1, 2, 3);
-        Assert.IsNegative(source.SequenceCompareTo(other, ItemComparer()));
+        source = ROSpanItem(1, 2);
+        other = ROSpanItem(1, 2, 3);
+        Assert.IsNegative(source.SequenceCompareTo(other, ComparerItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(1, 2);
-        Assert.IsPositive(source.SequenceCompareTo(other, ItemComparer()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(1, 2);
+        Assert.IsPositive(source.SequenceCompareTo(other, ComparerItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(1, 2, 4);
-        Assert.IsNegative(source.SequenceCompareTo(other, ItemComparer()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(1, 2, 4);
+        Assert.IsNegative(source.SequenceCompareTo(other, ComparerItem()));
 
-        source = ItemSpan(1, 2, 4);
-        other = ItemSpan(1, 2, 3);
-        Assert.IsPositive(source.SequenceCompareTo(other, ItemComparer()));
+        source = ROSpanItem(1, 2, 4);
+        other = ROSpanItem(1, 2, 3);
+        Assert.IsPositive(source.SequenceCompareTo(other, ComparerItem()));
     }
 
     // ----------------------------------------------------
     [Fact]
     public static void Test_IndexOf_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.Equal(0, source.IndexOf(other));
-        Assert.Equal(0, source.IndexOf(other, IntEquality()));
+        Assert.Equal(0, source.IndexOf(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3, 4);
-        other = IntSpan(4, 5);
+        source = ROSpanInt(1, 2, 3, 4);
+        other = ROSpanInt(4, 5);
         Assert.Equal(-1, source.IndexOf(other));
-        Assert.Equal(-1, source.IndexOf(other, IntEquality()));
+        Assert.Equal(-1, source.IndexOf(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3, 4);
-        other = IntSpan(2, 3);
+        source = ROSpanInt(1, 2, 3, 4);
+        other = ROSpanInt(2, 3);
         Assert.Equal(1, source.IndexOf(other));
-        Assert.Equal(1, source.IndexOf(other, IntEquality()));
+        Assert.Equal(1, source.IndexOf(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_IndexOf_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.Equal(0, source.IndexOf(other));
-        Assert.Equal(0, source.IndexOf(other, ItemEquality()));
+        Assert.Equal(0, source.IndexOf(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3, 4);
-        other = ItemSpan(4, 5);
-        Assert.Equal(-1, source.IndexOf(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3, 4);
+        other = ROSpanItem(4, 5);
+        Assert.Equal(-1, source.IndexOf(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3, 4);
-        other = ItemSpan(2, 3);
-        Assert.Equal(1, source.IndexOf(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3, 4);
+        other = ROSpanItem(2, 3);
+        Assert.Equal(1, source.IndexOf(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
@@ -150,37 +150,37 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_LastIndexOf_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.Equal(0, source.LastIndexOf(other));
-        Assert.Equal(0, source.LastIndexOf(other, IntEquality()));
+        Assert.Equal(0, source.LastIndexOf(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3, 4);
-        other = IntSpan(4, 5);
+        source = ROSpanInt(1, 2, 3, 4);
+        other = ROSpanInt(4, 5);
         Assert.Equal(-1, source.LastIndexOf(other));
-        Assert.Equal(-1, source.LastIndexOf(other, IntEquality()));
+        Assert.Equal(-1, source.LastIndexOf(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3, 4, 5);
-        other = IntSpan(3, 4);
+        source = ROSpanInt(1, 2, 3, 4, 5);
+        other = ROSpanInt(3, 4);
         Assert.Equal(2, source.LastIndexOf(other));
-        Assert.Equal(2, source.LastIndexOf(other, IntEquality()));
+        Assert.Equal(2, source.LastIndexOf(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_LastIndexOf_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.Equal(0, source.LastIndexOf(other));
-        Assert.Equal(0, source.LastIndexOf(other, ItemEquality()));
+        Assert.Equal(0, source.LastIndexOf(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3, 4);
-        other = ItemSpan(4, 5);
-        Assert.Equal(-1, source.LastIndexOf(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3, 4);
+        other = ROSpanItem(4, 5);
+        Assert.Equal(-1, source.LastIndexOf(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3, 4, 5);
-        other = ItemSpan(3, 4);
-        Assert.Equal(2, source.LastIndexOf(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3, 4, 5);
+        other = ROSpanItem(3, 4);
+        Assert.Equal(2, source.LastIndexOf(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
@@ -188,80 +188,80 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_IndexesOf_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         int[] result = [];
         Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, IntEquality()));
+        Assert.SameSequence(result, source.IndexesOf(other, EqualityInt()));
 
-        source = IntSpan(1, 2);
-        other = IntSpan(9, 9);
+        source = ROSpanInt(1, 2);
+        other = ROSpanInt(9, 9);
         result = [];
         Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, IntEquality()));
+        Assert.SameSequence(result, source.IndexesOf(other, EqualityInt()));
 
-        source = IntSpan(1, 9, 9, 9, 9, 9, 2);
-        other = IntSpan(9, 9);
+        source = ROSpanInt(1, 9, 9, 9, 9, 9, 2);
+        other = ROSpanInt(9, 9);
         result = [1, 3];
         Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, IntEquality()));
+        Assert.SameSequence(result, source.IndexesOf(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_IndexesOf_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         int[] result = [];
         //Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, ItemEquality()));
+        Assert.SameSequence(result, source.IndexesOf(other, EqualityItem()));
 
-        source = ItemSpan(1, 2);
-        other = ItemSpan(9, 9);
+        source = ROSpanItem(1, 2);
+        other = ROSpanItem(9, 9);
         result = [];
-        Assert.SameSequence(result, source.IndexesOf(other, ItemEquality()));
+        Assert.SameSequence(result, source.IndexesOf(other, EqualityItem()));
 
-        source = ItemSpan(1, 9, 9, 9, 9, 9, 2);
-        other = ItemSpan(9, 9);
+        source = ROSpanItem(1, 9, 9, 9, 9, 9, 2);
+        other = ROSpanItem(9, 9);
         result = [1, 3];
-        Assert.SameSequence(result, source.IndexesOf(other, ItemEquality()));
+        Assert.SameSequence(result, source.IndexesOf(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
     [Fact]
     public static void Test_Contains_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.False(source.Contains(other));
-        Assert.False(source.Contains(other, IntEquality()));
+        Assert.False(source.Contains(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(4, 5);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(4, 5);
         Assert.False(source.Contains(other));
-        Assert.False(source.Contains(other, IntEquality()));
+        Assert.False(source.Contains(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3, 4);
-        other = IntSpan(2, 3);
+        source = ROSpanInt(1, 2, 3, 4);
+        other = ROSpanInt(2, 3);
         Assert.True(source.Contains(other));
-        Assert.True(source.Contains(other, IntEquality()));
+        Assert.True(source.Contains(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_Contains_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.False(source.Contains(other));
-        Assert.False(source.Contains(other, ItemEquality()));
+        Assert.False(source.Contains(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(4, 5);
-        Assert.False(source.Contains(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(4, 5);
+        Assert.False(source.Contains(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3, 4);
-        other = ItemSpan(2, 3);
-        Assert.True(source.Contains(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3, 4);
+        other = ROSpanItem(2, 3);
+        Assert.True(source.Contains(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
@@ -269,37 +269,37 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_StartsWith_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.True(source.StartsWith(other));
-        Assert.True(source.StartsWith(other, IntEquality()));
+        Assert.True(source.StartsWith(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(2, 3);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(2, 3);
         Assert.False(source.StartsWith(other));
-        Assert.False(source.StartsWith(other, IntEquality()));
+        Assert.False(source.StartsWith(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(1, 2);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(1, 2);
         Assert.True(source.StartsWith(other));
-        Assert.True(source.StartsWith(other, IntEquality()));
+        Assert.True(source.StartsWith(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_StartsWith_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.True(source.StartsWith(other));
-        Assert.True(source.StartsWith(other, ItemEquality()));
+        Assert.True(source.StartsWith(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(2, 3);
-        Assert.False(source.StartsWith(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(2, 3);
+        Assert.False(source.StartsWith(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(1, 2);
-        Assert.True(source.StartsWith(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(1, 2);
+        Assert.True(source.StartsWith(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
@@ -307,37 +307,37 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_EndsWith_Range_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
+        var source = ROSpanInt();
+        var other = ROSpanInt();
         Assert.True(source.EndsWith(other));
-        Assert.True(source.EndsWith(other, IntEquality()));
+        Assert.True(source.EndsWith(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(1, 2);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(1, 2);
         Assert.False(source.EndsWith(other));
-        Assert.False(source.EndsWith(other, IntEquality()));
+        Assert.False(source.EndsWith(other, EqualityInt()));
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(2, 3);
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(2, 3);
         Assert.True(source.EndsWith(other));
-        Assert.True(source.EndsWith(other, IntEquality()));
+        Assert.True(source.EndsWith(other, EqualityInt()));
     }
 
     [Fact]
     public static void Test_EndsWith_Range_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
         //Assert.True(source.EndsWith(other));
-        Assert.True(source.EndsWith(other, ItemEquality()));
+        Assert.True(source.EndsWith(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(1, 2);
-        Assert.False(source.EndsWith(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(1, 2);
+        Assert.False(source.EndsWith(other, EqualityItem()));
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(2, 3);
-        Assert.True(source.EndsWith(other, ItemEquality()));
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(2, 3);
+        Assert.True(source.EndsWith(other, EqualityItem()));
     }
 
     // ----------------------------------------------------
@@ -345,43 +345,43 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_TrimRangeStart_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
-        var result = IntArray();
-        Assert.SameSequence(result, source.TrimRangeStart(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRangeStart(other, IntEquality()), IntEquality());
+        var source = ROSpanInt();
+        var other = ROSpanInt();
+        var result = ArrayInt();
+        Assert.SameSequence(result, source.TrimRangeStart(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(1, 9);
-        result = IntArray(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeStart(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRangeStart(other, IntEquality()), IntEquality());
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(1, 9);
+        result = ArrayInt(1, 2, 3);
+        Assert.SameSequence(result, source.TrimRangeStart(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
 
-        source = IntSpan(9, 9, 9, 9, 9, 1);
-        other = IntSpan(9, 9);
-        result = IntArray(9, 1);
-        Assert.SameSequence(result, source.TrimRangeStart(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRangeStart(other, IntEquality()), IntEquality());
+        source = ROSpanInt(9, 9, 9, 9, 9, 1);
+        other = ROSpanInt(9, 9);
+        result = ArrayInt(9, 1);
+        Assert.SameSequence(result, source.TrimRangeStart(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
     }
 
     [Fact]
     public static void Test_TrimRangeStart_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
-        var result = ItemArray();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
+        var result = ArrayItem();
         //Assert.SameSequence(result, source.TrimRangeStart(other), ItemEquality());
-        Assert.SameSequence(result, source.TrimRangeStart(other, ItemEquality()), ItemEquality());
+        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(1, 9);
-        result = ItemArray(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeStart(other, ItemEquality()), ItemEquality());
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(1, 9);
+        result = ArrayItem(1, 2, 3);
+        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
 
-        source = ItemSpan(9, 9, 9, 9, 9, 1);
-        other = ItemSpan(9, 9);
-        result = ItemArray(9, 1);
-        Assert.SameSequence(result, source.TrimRangeStart(other, ItemEquality()), ItemEquality());
+        source = ROSpanItem(9, 9, 9, 9, 9, 1);
+        other = ROSpanItem(9, 9);
+        result = ArrayItem(9, 1);
+        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
     }
 
     // ----------------------------------------------------
@@ -389,43 +389,43 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_TrimRangeEnd_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
-        var result = IntArray();
-        Assert.SameSequence(result, source.TrimRangeEnd(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, IntEquality()), IntEquality());
+        var source = ROSpanInt();
+        var other = ROSpanInt();
+        var result = ArrayInt();
+        Assert.SameSequence(result, source.TrimRangeEnd(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(3, 4);
-        result = IntArray(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeEnd(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, IntEquality()), IntEquality());
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(3, 4);
+        result = ArrayInt(1, 2, 3);
+        Assert.SameSequence(result, source.TrimRangeEnd(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
 
-        source = IntSpan(1, 9, 9, 9, 9, 9);
-        other = IntSpan(9, 9);
-        result = IntArray(1, 9);
-        Assert.SameSequence(result, source.TrimRangeEnd(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, IntEquality()), IntEquality());
+        source = ROSpanInt(1, 9, 9, 9, 9, 9);
+        other = ROSpanInt(9, 9);
+        result = ArrayInt(1, 9);
+        Assert.SameSequence(result, source.TrimRangeEnd(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
     }
 
     [Fact]
     public static void Test_TrimRangeEnd_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
-        var result = ItemArray();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
+        var result = ArrayItem();
         //Assert.SameSequence(result, source.TrimRangeEnd(other), ItemEquality());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, ItemEquality()), ItemEquality());
+        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(3, 4);
-        result = ItemArray(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeEnd(other, ItemEquality()), ItemEquality());
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(3, 4);
+        result = ArrayItem(1, 2, 3);
+        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
 
-        source = ItemSpan(1, 9, 9, 9, 9, 9);
-        other = ItemSpan(9, 9);
-        result = ItemArray(1, 9);
-        Assert.SameSequence(result, source.TrimRangeEnd(other, ItemEquality()), ItemEquality());
+        source = ROSpanItem(1, 9, 9, 9, 9, 9);
+        other = ROSpanItem(9, 9);
+        result = ArrayItem(1, 9);
+        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
     }
 
     // ----------------------------------------------------
@@ -433,76 +433,675 @@ public partial class Test_ROSpanExtensions
     [Fact]
     public static void Test_TrimRange_Span_Int()
     {
-        var source = IntSpan();
-        var other = IntSpan();
-        var result = IntArray();
-        Assert.SameSequence(result, source.TrimRange(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRange(other, IntEquality()), IntEquality());
+        var source = ROSpanInt();
+        var other = ROSpanInt();
+        var result = ArrayInt();
+        Assert.SameSequence(result, source.TrimRange(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRange(other, EqualityInt()), EqualityInt());
 
-        source = IntSpan(1, 2, 3);
-        other = IntSpan(3, 4);
-        result = IntArray(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRange(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRange(other, IntEquality()), IntEquality());
+        source = ROSpanInt(1, 2, 3);
+        other = ROSpanInt(3, 4);
+        result = ArrayInt(1, 2, 3);
+        Assert.SameSequence(result, source.TrimRange(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRange(other, EqualityInt()), EqualityInt());
 
-        source = IntSpan(9, 9, 9, 9, 1, 9, 9, 9, 9, 9);
-        other = IntSpan(9, 9);
-        result = IntArray(1, 9);
-        Assert.SameSequence(result, source.TrimRange(other), IntEquality());
-        Assert.SameSequence(result, source.TrimRange(other, IntEquality()), IntEquality());
+        source = ROSpanInt(9, 9, 9, 9, 1, 9, 9, 9, 9, 9);
+        other = ROSpanInt(9, 9);
+        result = ArrayInt(1, 9);
+        Assert.SameSequence(result, source.TrimRange(other), EqualityInt());
+        Assert.SameSequence(result, source.TrimRange(other, EqualityInt()), EqualityInt());
     }
 
     [Fact]
     public static void Test_TrimRange_Span_Item()
     {
-        var source = ItemSpan();
-        var other = ItemSpan();
-        var result = ItemArray();
+        var source = ROSpanItem();
+        var other = ROSpanItem();
+        var result = ArrayItem();
         //Assert.SameSequence(result, source.TrimRange(other), ItemEquality());
-        Assert.SameSequence(result, source.TrimRange(other, ItemEquality()), ItemEquality());
+        Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
 
-        source = ItemSpan(1, 2, 3);
-        other = ItemSpan(3, 4);
-        result = ItemArray(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRange(other, ItemEquality()), ItemEquality());
+        source = ROSpanItem(1, 2, 3);
+        other = ROSpanItem(3, 4);
+        result = ArrayItem(1, 2, 3);
+        Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
 
-        source = ItemSpan(9, 9, 9, 9, 1, 9, 9, 9, 9, 9);
-        other = ItemSpan(9, 9);
-        result = ItemArray(1, 9);
-        Assert.SameSequence(result, source.TrimRange(other, ItemEquality()), ItemEquality());
+        source = ROSpanItem(9, 9, 9, 9, 1, 9, 9, 9, 9, 9);
+        other = ROSpanItem(9, 9);
+        result = ArrayItem(1, 9);
+        Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
     }
 }
 
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-    // TODO ROSpanEx:  [Fact] public static void Test_IndexOfAny_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_LastIndexOfAny_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_IndexesOfAny_Span() { }
+    [Fact]
+    public static void Test_IndexOfAny_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.Equal(-1, source.IndexOfAny(values));
+        Assert.Equal(-1, source.IndexOfAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2);
+        values = ROSpanInt(3, 4);
+        Assert.Equal(-1, source.IndexOfAny(values));
+        Assert.Equal(-1, source.IndexOfAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 9, 2);
+        values = ROSpanInt(8, 9);
+        Assert.Equal(1, source.IndexOfAny(values));
+        Assert.Equal(1, source.IndexOfAny(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_IndexOfAny_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.Equal(-1, source.IndexOfAny(values));
+        Assert.Equal(-1, source.IndexOfAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2);
+        values = ROSpanItem(3, 4);
+        Assert.Equal(-1, source.IndexOfAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 9, 2);
+        values = ROSpanItem(8, 9);
+        Assert.Equal(1, source.IndexOfAny(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_LastIndexOfAny_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.Equal(-1, source.LastIndexOfAny(values));
+        Assert.Equal(-1, source.LastIndexOfAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2);
+        values = ROSpanInt(3, 4);
+        Assert.Equal(-1, source.LastIndexOfAny(values));
+        Assert.Equal(-1, source.LastIndexOfAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 9, 2);
+        values = ROSpanInt(8, 9);
+        Assert.Equal(1, source.LastIndexOfAny(values));
+        Assert.Equal(1, source.LastIndexOfAny(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_LastIndexOfAny_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.Equal(-1, source.LastIndexOfAny(values));
+        Assert.Equal(-1, source.LastIndexOfAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2);
+        values = ROSpanItem(3, 4);
+        Assert.Equal(-1, source.LastIndexOfAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 9, 2);
+        values = ROSpanItem(8, 9);
+        Assert.Equal(1, source.LastIndexOfAny(values, EqualityItem()));
+    }
     
-    // TODO ROSpanEx:  [Fact] public static void Test_ContainsAny_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_StartsWithAny_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_EndsWithAny_Span() { }
-    
-    // TODO ROSpanEx:  [Fact] public static void Test_TrimStartAny_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_TrimEndAny_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_TrimAny_Span() { }
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_IndexesOfAny_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        int[] result = [];
+        Assert.SameSequence(result, source.IndexesOfAny(values));
+        Assert.SameSequence(result, source.IndexesOfAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2);
+        values = ROSpanInt(3, 4);
+        result = [];
+        Assert.SameSequence(result, source.IndexesOfAny(values));
+        Assert.SameSequence(result, source.IndexesOfAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 9, 8, 2);
+        values = ROSpanInt(8, 9);
+        result = [1, 2];
+        Assert.SameSequence(result, source.IndexesOfAny(values));
+        Assert.SameSequence(result, source.IndexesOfAny(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_IndexesOfAny_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        int[] result = [];
+        //Assert.SameSequence(result, source.IndexesOfAny(values));
+        Assert.SameSequence(result, source.IndexesOfAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2);
+        values = ROSpanItem(3, 4);
+        result = [];
+        Assert.SameSequence(result, source.IndexesOfAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 9, 8, 2);
+        values = ROSpanItem(8, 9);
+        result = [1, 2];
+        Assert.SameSequence(result, source.IndexesOfAny(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_ContainsAny_Range_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.False(source.ContainsAny(values));
+        Assert.False(source.ContainsAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(4, 5);
+        Assert.False(source.ContainsAny(values));
+        Assert.False(source.ContainsAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3, 4);
+        values = ROSpanInt(2, 8);
+        Assert.True(source.ContainsAny(values));
+        Assert.True(source.ContainsAny(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_ContainsAny_Range_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.False(source.ContainsAny(values));
+        Assert.False(source.ContainsAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(4, 5);
+        Assert.False(source.ContainsAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3, 4);
+        values = ROSpanItem(2, 8);
+        Assert.True(source.ContainsAny(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_StartsWithAny_Range_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.False(source.StartsWithAny(values));
+        Assert.False(source.StartsWithAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(4, 5);
+        Assert.False(source.StartsWithAny(values));
+        Assert.False(source.StartsWithAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(8, 1);
+        Assert.True(source.StartsWithAny(values));
+        Assert.True(source.StartsWithAny(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_StartsWithAny_Range_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.False(source.StartsWithAny(values));
+        Assert.False(source.StartsWithAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(4, 5);
+        Assert.False(source.StartsWithAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(8, 1);
+        Assert.True(source.StartsWithAny(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_EndsWithAny_Range_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.False(source.EndsWithAny(values));
+        Assert.False(source.EndsWithAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(4, 5);
+        Assert.False(source.EndsWithAny(values));
+        Assert.False(source.EndsWithAny(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(8, 3);
+        Assert.True(source.EndsWithAny(values));
+        Assert.True(source.EndsWithAny(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_EndsWithAny_Range_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.False(source.EndsWithAny(values));
+        Assert.False(source.EndsWithAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(4, 5);
+        Assert.False(source.EndsWithAny(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(8, 3);
+        Assert.True(source.EndsWithAny(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_TrimStartAny_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        var result = ArrayInt();
+        Assert.SameSequence(result, source.TrimStartAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimStartAny(values, EqualityInt()), EqualityInt());
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(8, 9);
+        result = ArrayInt(1, 2, 3);
+        Assert.SameSequence(result, source.TrimStartAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimStartAny(values, EqualityInt()), EqualityInt());
+
+        source = ROSpanInt(1, 2, 3, 4, 5);
+        values = ROSpanInt(1, 3, 2);
+        result = ArrayInt(4, 5);
+        Assert.SameSequence(result, source.TrimStartAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimStartAny(values, EqualityInt()), EqualityInt());
+    }
+
+    [Fact]
+    public static void Test_TrimStartAny_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        var result = ArrayItem();
+        //Assert.SameSequence(result, source.TrimStartAny(values), EqualityItem());
+        Assert.SameSequence(result, source.TrimStartAny(values, EqualityItem()), EqualityItem());
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(8, 9);
+        result = ArrayItem(1, 2, 3);
+        Assert.SameSequence(result, source.TrimStartAny(values, EqualityItem()), EqualityItem());
+
+        source = ROSpanItem(1, 2, 3, 4, 5);
+        values = ROSpanItem(1, 3, 2);
+        result = ArrayItem(4, 5);
+        Assert.SameSequence(result, source.TrimStartAny(values, EqualityItem()), EqualityItem());
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_TrimEndAny_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        var result = ArrayInt();
+        Assert.SameSequence(result, source.TrimEndAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimEndAny(values, EqualityInt()), EqualityInt());
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(8, 9);
+        result = ArrayInt(1, 2, 3);
+        Assert.SameSequence(result, source.TrimEndAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimEndAny(values, EqualityInt()), EqualityInt());
+
+        source = ROSpanInt(1, 2, 3, 4, 5);
+        values = ROSpanInt(4, 5, 3);
+        result = ArrayInt(1, 2);
+        Assert.SameSequence(result, source.TrimEndAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimEndAny(values, EqualityInt()), EqualityInt());
+    }
+
+    [Fact]
+    public static void Test_TrimEndAny_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        var result = ArrayItem();
+        //Assert.SameSequence(result, source.TrimEndAny(values), EqualityItem());
+        Assert.SameSequence(result, source.TrimEndAny(values, EqualityItem()), EqualityItem());
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(8, 9);
+        result = ArrayItem(1, 2, 3);
+        Assert.SameSequence(result, source.TrimEndAny(values, EqualityItem()), EqualityItem());
+
+        source = ROSpanItem(1, 2, 3, 4, 5);
+        values = ROSpanItem(4, 5, 3);
+        result = ArrayItem(1, 2);
+        Assert.SameSequence(result, source.TrimEndAny(values, EqualityItem()), EqualityItem());
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_TrimAny_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        var result = ArrayInt();
+        Assert.SameSequence(result, source.TrimAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimAny(values, EqualityInt()), EqualityInt());
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(8, 9);
+        result = ArrayInt(1, 2, 3);
+        Assert.SameSequence(result, source.TrimAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimAny(values, EqualityInt()), EqualityInt());
+
+        source = ROSpanInt(9, 8, 7, 1, 2, 8, 9, 7);
+        values = ROSpanInt(7, 8, 9);
+        result = ArrayInt(1, 2);
+        Assert.SameSequence(result, source.TrimAny(values), EqualityInt());
+        Assert.SameSequence(result, source.TrimAny(values, EqualityInt()), EqualityInt());
+    }
+
+    [Fact]
+    public static void Test_TrimAny_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        var result = ArrayItem();
+        //Assert.SameSequence(result, source.TrimAny(values), EqualityItem());
+        Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(8, 9);
+        result = ArrayItem(1, 2, 3);
+        Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
+
+        source = ROSpanItem(9, 8, 7, 1, 2, 8, 9, 7);
+        values = ROSpanItem(7, 8, 9);
+        result = ArrayItem(1, 2);
+        Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
+    }
 }
 
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-    // TODO ROSpanEx:  [Fact] public static void Test_IndexOfAnyExcept_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_LastIndexOfAnyExcept_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_IndexesOfAnyExcept_Span() { }
+    [Fact]
+    public static void Test_IndexOfAnyExcept_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.Equal(-1, source.IndexOfAnyExcept(values));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, EqualityInt()));
 
-    // TODO ROSpanEx:  [Fact] public static void Test_ContainsAnyExcept_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_StartsWithAnyExcept_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_EndsWithAnyExcept_Span() { }
+        source = ROSpanInt(1, 2);
+        values = ROSpanInt(2, 1);
+        Assert.Equal(-1, source.IndexOfAnyExcept(values));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, EqualityInt()));
 
-    // TODO ROSpanEx:  [Fact] public static void Test_TrimStartAnyExcept_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_TrimEndAnyExcept_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_TrimAnyExcept_Span() { }
+        source = ROSpanInt(9, 2, 3);
+        values = ROSpanInt(8, 9);
+        Assert.Equal(1, source.IndexOfAnyExcept(values));
+        Assert.Equal(1, source.IndexOfAnyExcept(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_IndexOfAnyExcept_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.Equal(-1, source.IndexOfAnyExcept(values));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2);
+        values = ROSpanItem(2, 1);
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(9, 2, 3);
+        values = ROSpanItem(8, 9);
+        Assert.Equal(1, source.IndexOfAnyExcept(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_LastIndexOfAnyExcept_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2);
+        values = ROSpanInt(2, 1);
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3, 9);
+        values = ROSpanInt(8, 9);
+        Assert.Equal(2, source.LastIndexOfAnyExcept(values));
+        Assert.Equal(2, source.LastIndexOfAnyExcept(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_LastIndexOfAnyExcept_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.Equal(-1, source.LastIndexOfAnyExcept(values));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2);
+        values = ROSpanItem(2, 1);
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3, 9);
+        values = ROSpanItem(8, 9);
+        Assert.Equal(2, source.LastIndexOfAnyExcept(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_IndexesOfAnyExcept_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        int[] result = [];
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values));
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2);
+        values = ROSpanInt(2, 1);
+        result = [];
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values));
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3, 4);
+        values = ROSpanInt(4, 1);
+        result = [1, 2];
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values));
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_IndexesOfAnyExcept_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        int[] result = [];
+        //Assert.SameSequence(result, source.IndexesOfAnyExcept(values));
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2);
+        values = ROSpanItem(2, 1);
+        result = [];
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3, 4);
+        values = ROSpanItem(4, 1);
+        result = [1, 2];
+        Assert.SameSequence(result, source.IndexesOfAnyExcept(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_ContainsAnyExcept_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.False(source.ContainsAnyExcept(values));
+        Assert.False(source.ContainsAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt();
+        Assert.True(source.ContainsAnyExcept(values));
+        Assert.True(source.ContainsAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 2, 1);
+        values = ROSpanInt(1, 2);
+        Assert.False(source.ContainsAnyExcept(values));
+        Assert.False(source.ContainsAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3, 2, 1);
+        values = ROSpanInt(1, 2);
+        Assert.True(source.ContainsAnyExcept(values));
+        Assert.True(source.ContainsAnyExcept(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_ContainsAnyExcept_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.False(source.ContainsAnyExcept(values));
+        Assert.False(source.ContainsAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem();
+        Assert.True(source.ContainsAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 2, 1);
+        values = ROSpanItem(1, 2);
+        Assert.False(source.ContainsAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3, 2, 1);
+        values = ROSpanItem(1, 2);
+        Assert.True(source.ContainsAnyExcept(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_StartsWithAnyExcept_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.False(source.StartsWithAnyExcept(values));
+        Assert.False(source.StartsWithAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt();
+        Assert.True(source.StartsWithAnyExcept(values));
+        Assert.True(source.StartsWithAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1);
+        values = ROSpanInt(1, 2);
+        Assert.False(source.StartsWithAnyExcept(values));
+        Assert.False(source.StartsWithAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(3);
+        values = ROSpanInt(1, 2);
+        Assert.True(source.StartsWithAnyExcept(values));
+        Assert.True(source.StartsWithAnyExcept(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_StartsWithAnyExcept_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.False(source.StartsWithAnyExcept(values));
+        Assert.False(source.StartsWithAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem();
+        Assert.True(source.StartsWithAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1);
+        values = ROSpanItem(1, 2);
+        Assert.False(source.StartsWithAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(3);
+        values = ROSpanItem(1, 2);
+        Assert.True(source.StartsWithAnyExcept(values, EqualityItem()));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_EndsWithAnyExcept_Span_Int()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        Assert.False(source.EndsWithAnyExcept(values));
+        Assert.False(source.EndsWithAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt();
+        Assert.True(source.EndsWithAnyExcept(values));
+        Assert.True(source.EndsWithAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(2, 1);
+        values = ROSpanInt(1, 2);
+        Assert.False(source.EndsWithAnyExcept(values));
+        Assert.False(source.EndsWithAnyExcept(values, EqualityInt()));
+
+        source = ROSpanInt(1, 2, 3);
+        values = ROSpanInt(1, 2);
+        Assert.True(source.EndsWithAnyExcept(values));
+        Assert.True(source.EndsWithAnyExcept(values, EqualityInt()));
+    }
+
+    [Fact]
+    public static void Test_EndsWithAnyExcept_Span_Item()
+    {
+        var source = ROSpanItem();
+        var values = ROSpanItem();
+        //Assert.False(source.EndsWithAnyExcept(values));
+        Assert.False(source.EndsWithAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem();
+        Assert.True(source.EndsWithAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(2, 1);
+        values = ROSpanItem(1, 2);
+        Assert.False(source.EndsWithAnyExcept(values, EqualityItem()));
+
+        source = ROSpanItem(1, 2, 3);
+        values = ROSpanItem(1, 2);
+        Assert.True(source.EndsWithAnyExcept(values, EqualityItem()));
+    }
 }
 
 // ========================================================

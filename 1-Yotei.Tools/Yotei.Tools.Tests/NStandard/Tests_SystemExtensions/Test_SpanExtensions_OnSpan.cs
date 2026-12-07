@@ -43,9 +43,6 @@ public partial class Test_SpanExtensions
     // TODO SpanEx:  [Fact] public static void Test_ContainsAnyExcept_Span() { }
     // TODO SpanEx:  [Fact] public static void Test_StartsWithAnyExcept_Span() { }
     // TODO SpanEx:  [Fact] public static void Test_EndsWithAnyExcept_Span() { }
-    // TODO SpanEx:  [Fact] public static void Test_TrimStartAnyExcept_Span() { }
-    // TODO SpanEx:  [Fact] public static void Test_TrimEndAnyExcept_Span() { }
-    // TODO SpanEx:  [Fact] public static void Test_TrimAnyExcept_Span() { }
 }
 
 // ========================================================

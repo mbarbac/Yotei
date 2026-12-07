@@ -100,7 +100,7 @@ public static partial class ROSpanExtensions
     public static List<int> IndexesOf<T>(this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
     {
         var comparer = EqualityComparer<T>.Default;
-        return source.IndexesOf(value, comparer);
+        return source.IndexesOf(x => comparer.Equals(x, value));
     }
 
     /// <summary>
@@ -146,8 +146,10 @@ public static partial class ROSpanExtensions
     /// <returns></returns>
     public static bool Contains<T>(
         this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
-        => source.Length > 0
-        && source.IndexOf(value, comparer) >= 0;
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.Contains(x => comparer.Equals(x, value));
+    }
 #endif
 
     /// <summary>
@@ -173,8 +175,10 @@ public static partial class ROSpanExtensions
     /// <returns></returns>
     public static bool StartsWith<T>(
         this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
-        => source.Length > 0
-        && source.IndexOf(value) == 0;
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.StartsWith(x => comparer.Equals(x, value));
+    }
 
 #if NETSTANDARD2_0
     /// <summary>
@@ -187,8 +191,10 @@ public static partial class ROSpanExtensions
     /// <returns></returns>
     public static bool StartsWith<T>(
         this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
-        => source.Length > 0
-        && source.IndexOf(value, comparer) == 0;
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.StartsWith(x => comparer.Equals(x, value));
+    }
 #endif
 
     /// <summary>
@@ -214,8 +220,10 @@ public static partial class ROSpanExtensions
     /// <returns></returns>
     public static bool EndsWith<T>(
         this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
-        => source.Length > 0
-        && source.IndexOf(value) == source.Length - 1;
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.EndsWith(x => comparer.Equals(x, value));
+    }
 
 #if NETSTANDARD2_0
     /// <summary>
@@ -228,8 +236,10 @@ public static partial class ROSpanExtensions
     /// <returns></returns>
     public static bool EndsWith<T>(
         this ReadOnlySpan<T> source, T value, IEqualityComparer<T> comparer)
-        => source.Length > 0
-        && source.IndexOf(value, comparer) == source.Length - 1;
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+        return source.EndsWith(x => comparer.Equals(x, value));
+    }
 #endif
 
     /// <summary>
@@ -242,7 +252,7 @@ public static partial class ROSpanExtensions
     public static bool EndsWith<T>(
         this ReadOnlySpan<T> source, Predicate<T> predicate)
         => source.Length > 0
-        && source.IndexOf(predicate) == source.Length - 1;
+        && source.LastIndexOf(predicate) == source.Length - 1;
 
     // ----------------------------------------------------
 
@@ -257,7 +267,7 @@ public static partial class ROSpanExtensions
         this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
     {
         var comparer = EqualityComparer<T>.Default;
-        return source.TrimStart(value, comparer);
+        return source.TrimStart(x => comparer.Equals(x, value));
     }
 
     /// <summary>
@@ -309,7 +319,7 @@ public static partial class ROSpanExtensions
         this ReadOnlySpan<T> source, T value) where T : IEquatable<T>
     {
         var comparer = EqualityComparer<T>.Default;
-        return source.TrimEnd(value, comparer);
+        return source.TrimEnd(x => comparer.Equals(x, value));
     }
 
     /// <summary>
