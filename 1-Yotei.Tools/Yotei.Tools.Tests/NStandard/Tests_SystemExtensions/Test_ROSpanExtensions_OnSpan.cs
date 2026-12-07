@@ -228,6 +228,7 @@ public partial class Test_ROSpanExtensions
     }
 
     // ----------------------------------------------------
+
     [Fact]
     public static void Test_Contains_Range_Span_Int()
     {

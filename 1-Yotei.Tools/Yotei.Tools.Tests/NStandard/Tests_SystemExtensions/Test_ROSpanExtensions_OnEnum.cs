@@ -146,12 +146,10 @@ public partial class Test_ROSpanExtensions
         Assert.Equal(1, source.IndexOf(other, EqualityItem()));
     }
 
-    /*
-
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_LastIndexOf_Range_Enum_Int()
+    public static void Test_LastIndexOf_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -170,7 +168,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_LastIndexOf_Range_Enum_Item()
+    public static void Test_LastIndexOf_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -189,7 +187,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexesOf_Range_Enum_Int()
+    public static void Test_IndexesOf_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -211,7 +209,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexesOf_Range_Enum_Item()
+    public static void Test_IndexesOf_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -231,8 +229,9 @@ public partial class Test_ROSpanExtensions
     }
 
     // ----------------------------------------------------
+    
     [Fact]
-    TODO ROSpanEx: public static void Test_Contains_Range_Enum_Int()
+    public static void Test_Contains_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -251,7 +250,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_Contains_Range_Enum_Item()
+    public static void Test_Contains_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -270,7 +269,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_StartsWith_Range_Enum_Int()
+    public static void Test_StartsWith_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -289,7 +288,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_StartsWith_Range_Enum_Item()
+    public static void Test_StartsWith_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -308,7 +307,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_EndsWith_Range_Enum_Int()
+    public static void Test_EndsWith_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -327,7 +326,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_EndsWith_Range_Enum_Item()
+    public static void Test_EndsWith_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -346,7 +345,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimRangeStart_Enum_Int()
+    public static void Test_TrimRangeStart_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -368,7 +367,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimRangeStart_Enum_Item()
+    public static void Test_TrimRangeStart_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -390,7 +389,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimRangeEnd_Enum_Int()
+    public static void Test_TrimRangeEnd_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -412,7 +411,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimRangeEnd_Enum_Item()
+    public static void Test_TrimRangeEnd_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -434,7 +433,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimRange_Enum_Int()
+    public static void Test_TrimRange_Enum_Int()
     {
         var source = ROSpanInt();
         var other = EnumerableInt();
@@ -456,7 +455,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimRange_Enum_Item()
+    public static void Test_TrimRange_Enum_Item()
     {
         var source = ROSpanItem();
         var other = EnumerableItem();
@@ -474,15 +473,14 @@ public partial class Test_ROSpanExtensions
         result = ArrayItem(1, 9);
         Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-    /*
-     [Fact]
-    TODO ROSpanEx: public static void Test_IndexOfAny_Enum_Int()
+
+    [Fact]
+    public static void Test_IndexOfAny_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -501,7 +499,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexOfAny_Enum_Item()
+    public static void Test_IndexOfAny_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -520,7 +518,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_LastIndexOfAny_Enum_Int()
+    public static void Test_LastIndexOfAny_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -539,7 +537,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_LastIndexOfAny_Enum_Item()
+    public static void Test_LastIndexOfAny_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -554,11 +552,11 @@ public partial class Test_ROSpanExtensions
         values = EnumerableItem(8, 9);
         Assert.Equal(1, source.LastIndexOfAny(values, EqualityItem()));
     }
-    
+
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexesOfAny_Enum_Int()
+    public static void Test_IndexesOfAny_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -580,7 +578,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexesOfAny_Enum_Item()
+    public static void Test_IndexesOfAny_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -602,7 +600,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_ContainsAny_Range_Enum_Int()
+    public static void Test_ContainsAny_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -621,7 +619,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_ContainsAny_Range_Enum_Item()
+    public static void Test_ContainsAny_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -640,7 +638,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_StartsWithAny_Range_Enum_Int()
+    public static void Test_StartsWithAny_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -659,7 +657,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_StartsWithAny_Range_Enum_Item()
+    public static void Test_StartsWithAny_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -678,7 +676,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_EndsWithAny_Range_Enum_Int()
+    public static void Test_EndsWithAny_Range_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -697,7 +695,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_EndsWithAny_Range_Enum_Item()
+    public static void Test_EndsWithAny_Range_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -716,7 +714,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimStartAny_Enum_Int()
+    public static void Test_TrimStartAny_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -738,7 +736,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimStartAny_Enum_Item()
+    public static void Test_TrimStartAny_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -760,7 +758,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimEndAny_Enum_Int()
+    public static void Test_TrimEndAny_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -782,7 +780,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimEndAny_Enum_Item()
+    public static void Test_TrimEndAny_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -804,7 +802,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimAny_Enum_Int()
+    public static void Test_TrimAny_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -826,7 +824,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_TrimAny_Enum_Item()
+    public static void Test_TrimAny_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -844,15 +842,13 @@ public partial class Test_ROSpanExtensions
         result = ArrayItem(1, 2);
         Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-    /*
-     [Fact]
-    TODO ROSpanEx: public static void Test_IndexOfAnyExcept_Enum_Int()
+    [Fact]
+    public static void Test_IndexOfAnyExcept_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -871,7 +867,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexOfAnyExcept_Enum_Item()
+    public static void Test_IndexOfAnyExcept_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -890,7 +886,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_LastIndexOfAnyExcept_Enum_Int()
+    public static void Test_LastIndexOfAnyExcept_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -909,7 +905,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_LastIndexOfAnyExcept_Enum_Item()
+    public static void Test_LastIndexOfAnyExcept_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -928,7 +924,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexesOfAnyExcept_Enum_Int()
+    public static void Test_IndexesOfAnyExcept_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -950,7 +946,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_IndexesOfAnyExcept_Enum_Item()
+    public static void Test_IndexesOfAnyExcept_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -972,7 +968,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_ContainsAnyExcept_Enum_Int()
+    public static void Test_ContainsAnyExcept_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -996,7 +992,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_ContainsAnyExcept_Enum_Item()
+    public static void Test_ContainsAnyExcept_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -1019,7 +1015,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_StartsWithAnyExcept_Enum_Int()
+    public static void Test_StartsWithAnyExcept_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -1043,7 +1039,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_StartsWithAnyExcept_Enum_Item()
+    public static void Test_StartsWithAnyExcept_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -1066,7 +1062,7 @@ public partial class Test_ROSpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO ROSpanEx: public static void Test_EndsWithAnyExcept_Enum_Int()
+    public static void Test_EndsWithAnyExcept_Enum_Int()
     {
         var source = ROSpanInt();
         var values = EnumerableInt();
@@ -1090,7 +1086,7 @@ public partial class Test_ROSpanExtensions
     }
 
     [Fact]
-    TODO ROSpanEx: public static void Test_EndsWithAnyExcept_Enum_Item()
+    public static void Test_EndsWithAnyExcept_Enum_Item()
     {
         var source = ROSpanItem();
         var values = EnumerableItem();
@@ -1109,7 +1105,6 @@ public partial class Test_ROSpanExtensions
         values = EnumerableItem(1, 2);
         Assert.True(source.EndsWithAnyExcept(values, EqualityItem()));
     }
-     */
 }
 
 // ========================================================
