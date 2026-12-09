@@ -7,6 +7,11 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public class Item_TestHelpers
 {
+    public static Type GetSpanType<T>(Span<T> span) => typeof(Span<T>);
+    public static Type GetSpanType<T>(ReadOnlySpan<T> span) => typeof(ReadOnlySpan<T>);
+
+    // ----------------------------------------------------
+
     public static int[] ArrayInt() => [];
     public static int[] ArrayInt(params int[] values) => [.. values];
 

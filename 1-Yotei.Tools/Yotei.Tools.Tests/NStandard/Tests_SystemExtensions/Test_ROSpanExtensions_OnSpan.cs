@@ -348,21 +348,21 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanInt();
         var other = ROSpanInt();
-        var result = ArrayInt();
-        Assert.SameSequence(result, source.TrimRangeStart(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
+        var match = ArrayInt();
+        Assert.SameSequence(match, source.TrimRangeStart(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3);
         other = ROSpanInt(1, 9);
-        result = ArrayInt(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeStart(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2, 3);
+        Assert.SameSequence(match, source.TrimRangeStart(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(9, 9, 9, 9, 9, 1);
         other = ROSpanInt(9, 9);
-        result = ArrayInt(9, 1);
-        Assert.SameSequence(result, source.TrimRangeStart(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
+        match = ArrayInt(9, 1);
+        Assert.SameSequence(match, source.TrimRangeStart(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
     }
 
     [Fact]
@@ -370,19 +370,19 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanItem();
         var other = ROSpanItem();
-        var result = ArrayItem();
-        //Assert.SameSequence(result, source.TrimRangeStart(other), ItemEquality());
-        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
+        var match = ArrayItem();
+        //Assert.SameSequence(match, source.TrimRangeStart(other), ItemEquality());
+        Assert.SameSequence(match, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3);
         other = ROSpanItem(1, 9);
-        result = ArrayItem(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2, 3);
+        Assert.SameSequence(match, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(9, 9, 9, 9, 9, 1);
         other = ROSpanItem(9, 9);
-        result = ArrayItem(9, 1);
-        Assert.SameSequence(result, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
+        match = ArrayItem(9, 1);
+        Assert.SameSequence(match, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
     }
 
     // ----------------------------------------------------
@@ -392,21 +392,21 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanInt();
         var other = ROSpanInt();
-        var result = ArrayInt();
-        Assert.SameSequence(result, source.TrimRangeEnd(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
+        var match = ArrayInt();
+        Assert.SameSequence(match, source.TrimRangeEnd(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3);
         other = ROSpanInt(3, 4);
-        result = ArrayInt(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeEnd(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2, 3);
+        Assert.SameSequence(match, source.TrimRangeEnd(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 9, 9, 9, 9, 9);
         other = ROSpanInt(9, 9);
-        result = ArrayInt(1, 9);
-        Assert.SameSequence(result, source.TrimRangeEnd(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 9);
+        Assert.SameSequence(match, source.TrimRangeEnd(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
     }
 
     [Fact]
@@ -414,19 +414,19 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanItem();
         var other = ROSpanItem();
-        var result = ArrayItem();
-        //Assert.SameSequence(result, source.TrimRangeEnd(other), ItemEquality());
-        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
+        var match = ArrayItem();
+        //Assert.SameSequence(match, source.TrimRangeEnd(other), ItemEquality());
+        Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3);
         other = ROSpanItem(3, 4);
-        result = ArrayItem(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2, 3);
+        Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 9, 9, 9, 9, 9);
         other = ROSpanItem(9, 9);
-        result = ArrayItem(1, 9);
-        Assert.SameSequence(result, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 9);
+        Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
     }
 
     // ----------------------------------------------------
@@ -436,21 +436,21 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanInt();
         var other = ROSpanInt();
-        var result = ArrayInt();
-        Assert.SameSequence(result, source.TrimRange(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRange(other, EqualityInt()), EqualityInt());
+        var match = ArrayInt();
+        Assert.SameSequence(match, source.TrimRange(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRange(other, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3);
         other = ROSpanInt(3, 4);
-        result = ArrayInt(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRange(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRange(other, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2, 3);
+        Assert.SameSequence(match, source.TrimRange(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRange(other, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(9, 9, 9, 9, 1, 9, 9, 9, 9, 9);
         other = ROSpanInt(9, 9);
-        result = ArrayInt(1, 9);
-        Assert.SameSequence(result, source.TrimRange(other), EqualityInt());
-        Assert.SameSequence(result, source.TrimRange(other, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 9);
+        Assert.SameSequence(match, source.TrimRange(other), EqualityInt());
+        Assert.SameSequence(match, source.TrimRange(other, EqualityInt()), EqualityInt());
     }
 
     [Fact]
@@ -458,19 +458,19 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanItem();
         var other = ROSpanItem();
-        var result = ArrayItem();
-        //Assert.SameSequence(result, source.TrimRange(other), ItemEquality());
-        Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
+        var match = ArrayItem();
+        //Assert.SameSequence(match, source.TrimRange(other), ItemEquality());
+        Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3);
         other = ROSpanItem(3, 4);
-        result = ArrayItem(1, 2, 3);
-        Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2, 3);
+        Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(9, 9, 9, 9, 1, 9, 9, 9, 9, 9);
         other = ROSpanItem(9, 9);
-        result = ArrayItem(1, 9);
-        Assert.SameSequence(result, source.TrimRange(other, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 9);
+        Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
     }
 }
 
@@ -716,21 +716,21 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanInt();
         var values = ROSpanInt();
-        var result = ArrayInt();
-        Assert.SameSequence(result, source.TrimStartAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimStartAny(values, EqualityInt()), EqualityInt());
+        var match = ArrayInt();
+        Assert.SameSequence(match, source.TrimStartAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimStartAny(values, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3);
         values = ROSpanInt(8, 9);
-        result = ArrayInt(1, 2, 3);
-        Assert.SameSequence(result, source.TrimStartAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimStartAny(values, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2, 3);
+        Assert.SameSequence(match, source.TrimStartAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimStartAny(values, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3, 4, 5);
         values = ROSpanInt(1, 3, 2);
-        result = ArrayInt(4, 5);
-        Assert.SameSequence(result, source.TrimStartAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimStartAny(values, EqualityInt()), EqualityInt());
+        match = ArrayInt(4, 5);
+        Assert.SameSequence(match, source.TrimStartAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimStartAny(values, EqualityInt()), EqualityInt());
     }
 
     [Fact]
@@ -738,19 +738,19 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanItem();
         var values = ROSpanItem();
-        var result = ArrayItem();
-        //Assert.SameSequence(result, source.TrimStartAny(values), EqualityItem());
-        Assert.SameSequence(result, source.TrimStartAny(values, EqualityItem()), EqualityItem());
+        var match = ArrayItem();
+        //Assert.SameSequence(match, source.TrimStartAny(values), EqualityItem());
+        Assert.SameSequence(match, source.TrimStartAny(values, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3);
         values = ROSpanItem(8, 9);
-        result = ArrayItem(1, 2, 3);
-        Assert.SameSequence(result, source.TrimStartAny(values, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2, 3);
+        Assert.SameSequence(match, source.TrimStartAny(values, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3, 4, 5);
         values = ROSpanItem(1, 3, 2);
-        result = ArrayItem(4, 5);
-        Assert.SameSequence(result, source.TrimStartAny(values, EqualityItem()), EqualityItem());
+        match = ArrayItem(4, 5);
+        Assert.SameSequence(match, source.TrimStartAny(values, EqualityItem()), EqualityItem());
     }
 
     // ----------------------------------------------------
@@ -760,21 +760,21 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanInt();
         var values = ROSpanInt();
-        var result = ArrayInt();
-        Assert.SameSequence(result, source.TrimEndAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimEndAny(values, EqualityInt()), EqualityInt());
+        var match = ArrayInt();
+        Assert.SameSequence(match, source.TrimEndAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimEndAny(values, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3);
         values = ROSpanInt(8, 9);
-        result = ArrayInt(1, 2, 3);
-        Assert.SameSequence(result, source.TrimEndAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimEndAny(values, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2, 3);
+        Assert.SameSequence(match, source.TrimEndAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimEndAny(values, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3, 4, 5);
         values = ROSpanInt(4, 5, 3);
-        result = ArrayInt(1, 2);
-        Assert.SameSequence(result, source.TrimEndAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimEndAny(values, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2);
+        Assert.SameSequence(match, source.TrimEndAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimEndAny(values, EqualityInt()), EqualityInt());
     }
 
     [Fact]
@@ -782,19 +782,19 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanItem();
         var values = ROSpanItem();
-        var result = ArrayItem();
-        //Assert.SameSequence(result, source.TrimEndAny(values), EqualityItem());
-        Assert.SameSequence(result, source.TrimEndAny(values, EqualityItem()), EqualityItem());
+        var match = ArrayItem();
+        //Assert.SameSequence(match, source.TrimEndAny(values), EqualityItem());
+        Assert.SameSequence(match, source.TrimEndAny(values, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3);
         values = ROSpanItem(8, 9);
-        result = ArrayItem(1, 2, 3);
-        Assert.SameSequence(result, source.TrimEndAny(values, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2, 3);
+        Assert.SameSequence(match, source.TrimEndAny(values, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3, 4, 5);
         values = ROSpanItem(4, 5, 3);
-        result = ArrayItem(1, 2);
-        Assert.SameSequence(result, source.TrimEndAny(values, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2);
+        Assert.SameSequence(match, source.TrimEndAny(values, EqualityItem()), EqualityItem());
     }
 
     // ----------------------------------------------------
@@ -804,21 +804,21 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanInt();
         var values = ROSpanInt();
-        var result = ArrayInt();
-        Assert.SameSequence(result, source.TrimAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimAny(values, EqualityInt()), EqualityInt());
+        var match = ArrayInt();
+        Assert.SameSequence(match, source.TrimAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimAny(values, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(1, 2, 3);
         values = ROSpanInt(8, 9);
-        result = ArrayInt(1, 2, 3);
-        Assert.SameSequence(result, source.TrimAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimAny(values, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2, 3);
+        Assert.SameSequence(match, source.TrimAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimAny(values, EqualityInt()), EqualityInt());
 
         source = ROSpanInt(9, 8, 7, 1, 2, 8, 9, 7);
         values = ROSpanInt(7, 8, 9);
-        result = ArrayInt(1, 2);
-        Assert.SameSequence(result, source.TrimAny(values), EqualityInt());
-        Assert.SameSequence(result, source.TrimAny(values, EqualityInt()), EqualityInt());
+        match = ArrayInt(1, 2);
+        Assert.SameSequence(match, source.TrimAny(values), EqualityInt());
+        Assert.SameSequence(match, source.TrimAny(values, EqualityInt()), EqualityInt());
     }
 
     [Fact]
@@ -826,19 +826,19 @@ public partial class Test_ROSpanExtensions
     {
         var source = ROSpanItem();
         var values = ROSpanItem();
-        var result = ArrayItem();
-        //Assert.SameSequence(result, source.TrimAny(values), EqualityItem());
-        Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
+        var match = ArrayItem();
+        //Assert.SameSequence(match, source.TrimAny(values), EqualityItem());
+        Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(1, 2, 3);
         values = ROSpanItem(8, 9);
-        result = ArrayItem(1, 2, 3);
-        Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2, 3);
+        Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
 
         source = ROSpanItem(9, 8, 7, 1, 2, 8, 9, 7);
         values = ROSpanItem(7, 8, 9);
-        result = ArrayItem(1, 2);
-        Assert.SameSequence(result, source.TrimAny(values, EqualityItem()), EqualityItem());
+        match = ArrayItem(1, 2);
+        Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
     }
 }
 
