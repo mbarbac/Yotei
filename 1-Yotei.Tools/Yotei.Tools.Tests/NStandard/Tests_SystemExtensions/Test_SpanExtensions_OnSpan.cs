@@ -342,15 +342,15 @@ public partial class Test_SpanExtensions
         Assert.True(source.EndsWith(other, EqualityItem()));
     }
 
-    /*
-
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeStart_Span_Int()
+    public static void Test_TrimRangeStart_Span_Int()
     {
         var source = SpanInt();
         var other = ROSpanInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimRangeStart(other)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimRangeStart(other), EqualityInt());
         Assert.SameSequence(match, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
@@ -369,10 +369,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeStart_Span_Item()
+    public static void Test_TrimRangeStart_Span_Item()
     {
         var source = SpanItem();
         var other = ROSpanItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimRangeStart(other, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimRangeStart(other), ItemEquality());
         Assert.SameSequence(match, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
@@ -391,10 +394,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeEnd_Span_Int()
+    public static void Test_TrimRangeEnd_Span_Int()
     {
         var source = SpanInt();
         var other = ROSpanInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimRangeStart(other)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimRangeEnd(other), EqualityInt());
         Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
@@ -413,10 +418,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeEnd_Span_Item()
+    public static void Test_TrimRangeEnd_Span_Item()
     {
         var source = SpanItem();
         var other = ROSpanItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimRangeEnd(other, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimRangeEnd(other), ItemEquality());
         Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
@@ -435,10 +443,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRange_Span_Int()
+    public static void Test_TrimRange_Span_Int()
     {
         var source = SpanInt();
         var other = ROSpanInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimRangeStart(other)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimRange(other), EqualityInt());
         Assert.SameSequence(match, source.TrimRange(other, EqualityInt()), EqualityInt());
@@ -457,10 +467,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRange_Span_Item()
+    public static void Test_TrimRange_Span_Item()
     {
         var source = SpanItem();
         var other = ROSpanItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimRange(other, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimRange(other), ItemEquality());
         Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
@@ -475,15 +488,14 @@ public partial class Test_SpanExtensions
         match = ArrayItem(1, 9);
         Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    /*
+
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAny_Span_Int()
+    public static void Test_IndexOfAny_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -502,7 +514,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAny_Span_Item()
+    public static void Test_IndexOfAny_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -521,7 +533,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAny_Span_Int()
+    public static void Test_LastIndexOfAny_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -540,7 +552,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAny_Span_Item()
+    public static void Test_LastIndexOfAny_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -555,11 +567,11 @@ public partial class Test_SpanExtensions
         values = ROSpanItem(8, 9);
         Assert.Equal(1, source.LastIndexOfAny(values, EqualityItem()));
     }
-    
+
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAny_Span_Int()
+    public static void Test_IndexesOfAny_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -581,7 +593,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAny_Span_Item()
+    public static void Test_IndexesOfAny_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -603,7 +615,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAny_Range_Span_Int()
+    public static void Test_ContainsAny_Range_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -622,7 +634,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAny_Range_Span_Item()
+    public static void Test_ContainsAny_Range_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -641,7 +653,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAny_Range_Span_Int()
+    public static void Test_StartsWithAny_Range_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -660,7 +672,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAny_Range_Span_Item()
+    public static void Test_StartsWithAny_Range_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -679,7 +691,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAny_Range_Span_Int()
+    public static void Test_EndsWithAny_Range_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -698,7 +710,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAny_Range_Span_Item()
+    public static void Test_EndsWithAny_Range_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -717,10 +729,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimStartAny_Span_Int()
+    public static void Test_TrimStartAny_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimStartAny(values, EqualityInt())));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimStartAny(values), EqualityInt());
         Assert.SameSequence(match, source.TrimStartAny(values, EqualityInt()), EqualityInt());
@@ -739,10 +753,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimStartAny_Span_Item()
+    public static void Test_TrimStartAny_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimStartAny(values, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimStartAny(values), EqualityItem());
         Assert.SameSequence(match, source.TrimStartAny(values, EqualityItem()), EqualityItem());
@@ -761,10 +778,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimEndAny_Span_Int()
+    public static void Test_TrimEndAny_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimEndAny(values, EqualityInt())));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimEndAny(values), EqualityInt());
         Assert.SameSequence(match, source.TrimEndAny(values, EqualityInt()), EqualityInt());
@@ -783,10 +802,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimEndAny_Span_Item()
+    public static void Test_TrimEndAny_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimEndAny(values, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimEndAny(values), EqualityItem());
         Assert.SameSequence(match, source.TrimEndAny(values, EqualityItem()), EqualityItem());
@@ -805,10 +827,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimAny_Span_Int()
+    public static void Test_TrimAny_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimEndAny(values, EqualityInt())));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimAny(values), EqualityInt());
         Assert.SameSequence(match, source.TrimAny(values, EqualityInt()), EqualityInt());
@@ -827,10 +851,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimAny_Span_Item()
+    public static void Test_TrimAny_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimEndAny(values, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimAny(values), EqualityItem());
         Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
@@ -845,15 +872,13 @@ public partial class Test_SpanExtensions
         match = ArrayItem(1, 2);
         Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    /*
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAnyExcept_Span_Int()
+    public static void Test_IndexOfAnyExcept_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -872,7 +897,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAnyExcept_Span_Item()
+    public static void Test_IndexOfAnyExcept_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -888,10 +913,11 @@ public partial class Test_SpanExtensions
         Assert.Equal(1, source.IndexOfAnyExcept(values, EqualityItem()));
     }
 
+
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAnyExcept_Span_Int()
+    public static void Test_LastIndexOfAnyExcept_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -910,7 +936,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAnyExcept_Span_Item()
+    public static void Test_LastIndexOfAnyExcept_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -929,7 +955,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAnyExcept_Span_Int()
+    public static void Test_IndexesOfAnyExcept_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -951,7 +977,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAnyExcept_Span_Item()
+    public static void Test_IndexesOfAnyExcept_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -973,7 +999,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAnyExcept_Span_Int()
+    public static void Test_ContainsAnyExcept_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -997,7 +1023,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAnyExcept_Span_Item()
+    public static void Test_ContainsAnyExcept_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -1020,7 +1046,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAnyExcept_Span_Int()
+    public static void Test_StartsWithAnyExcept_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -1044,7 +1070,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAnyExcept_Span_Item()
+    public static void Test_StartsWithAnyExcept_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -1067,7 +1093,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAnyExcept_Span_Int()
+    public static void Test_EndsWithAnyExcept_Span_Int()
     {
         var source = SpanInt();
         var values = ROSpanInt();
@@ -1091,7 +1117,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAnyExcept_Span_Item()
+    public static void Test_EndsWithAnyExcept_Span_Item()
     {
         var source = SpanItem();
         var values = ROSpanItem();
@@ -1110,7 +1136,6 @@ public partial class Test_SpanExtensions
         values = ROSpanItem(1, 2);
         Assert.True(source.EndsWithAnyExcept(values, EqualityItem()));
     }
-     */
 }
 
 // ========================================================
