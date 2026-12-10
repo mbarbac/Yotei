@@ -7,9 +7,8 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    /*
     [Fact]
-    TODO SpanEx: public static void Test_SequenceEqual_Range_Enum_Int()
+    public static void Test_SequenceEqual_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -28,7 +27,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_SequenceEqual_Range_Enum_Item()
+    public static void Test_SequenceEqual_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -47,7 +46,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_SequenceCompareTo_Range_Enum_Int()
+    public static void Test_SequenceCompareTo_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -81,7 +80,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_CompareTo_Range_Enum_Item()
+    public static void Test_CompareTo_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -110,9 +109,9 @@ public partial class Test_SpanExtensions
     }
 
     // ----------------------------------------------------
-    
+
     [Fact]
-    TODO SpanEx: public static void Test_IndexOf_Range_Enum_Int()
+    public static void Test_IndexOf_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -131,7 +130,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexOf_Range_Enum_Item()
+    public static void Test_IndexOf_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -150,7 +149,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOf_Range_Enum_Int()
+    public static void Test_LastIndexOf_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -169,7 +168,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOf_Range_Enum_Item()
+    public static void Test_LastIndexOf_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -188,7 +187,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOf_Range_Enum_Int()
+    public static void Test_IndexesOf_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -210,7 +209,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOf_Range_Enum_Item()
+    public static void Test_IndexesOf_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -230,9 +229,9 @@ public partial class Test_SpanExtensions
     }
 
     // ----------------------------------------------------
-    
+
     [Fact]
-    TODO SpanEx: public static void Test_Contains_Range_Enum_Int()
+    public static void Test_Contains_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -251,7 +250,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_Contains_Range_Enum_Item()
+    public static void Test_Contains_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -270,7 +269,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWith_Range_Enum_Int()
+    public static void Test_StartsWith_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -289,7 +288,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWith_Range_Enum_Item()
+    public static void Test_StartsWith_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -308,7 +307,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWith_Range_Enum_Int()
+    public static void Test_EndsWith_Range_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
@@ -327,7 +326,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWith_Range_Enum_Item()
+    public static void Test_EndsWith_Range_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
@@ -346,10 +345,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeStart_Enum_Int()
+    public static void Test_TrimRangeStart_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimRangeStart(other)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimRangeStart(other), EqualityInt());
         Assert.SameSequence(match, source.TrimRangeStart(other, EqualityInt()), EqualityInt());
@@ -368,10 +369,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeStart_Enum_Item()
+    public static void Test_TrimRangeStart_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimRangeStart(other, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimRangeStart(other), ItemEquality());
         Assert.SameSequence(match, source.TrimRangeStart(other, EqualityItem()), EqualityItem());
@@ -389,11 +393,12 @@ public partial class Test_SpanExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    TODO SpanEx: public static void Test_TrimRangeEnd_Enum_Int()
+    [Fact]public static void Test_TrimRangeEnd_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimRangeEnd(other)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimRangeEnd(other), EqualityInt());
         Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityInt()), EqualityInt());
@@ -412,10 +417,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRangeEnd_Enum_Item()
+    public static void Test_TrimRangeEnd_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimRangeEnd(other, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimRangeEnd(other), ItemEquality());
         Assert.SameSequence(match, source.TrimRangeEnd(other, EqualityItem()), EqualityItem());
@@ -434,10 +442,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRange_Enum_Int()
+    public static void Test_TrimRange_Enum_Int()
     {
         var source = SpanInt();
         var other = EnumerableInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimRange(other)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimRange(other), EqualityInt());
         Assert.SameSequence(match, source.TrimRange(other, EqualityInt()), EqualityInt());
@@ -456,10 +466,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimRange_Enum_Item()
+    public static void Test_TrimRange_Enum_Item()
     {
         var source = SpanItem();
         var other = EnumerableItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimRange(other, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimRange(other), ItemEquality());
         Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
@@ -474,15 +487,13 @@ public partial class Test_SpanExtensions
         match = ArrayItem(1, 9);
         Assert.SameSequence(match, source.TrimRange(other, EqualityItem()), EqualityItem());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    /*
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAny_Enum_Int()
+    public static void Test_IndexOfAny_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -501,7 +512,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAny_Enum_Item()
+    public static void Test_IndexOfAny_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -520,7 +531,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAny_Enum_Int()
+    public static void Test_LastIndexOfAny_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -539,7 +550,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAny_Enum_Item()
+    public static void Test_LastIndexOfAny_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -558,7 +569,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAny_Enum_Int()
+    public static void Test_IndexesOfAny_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -580,7 +591,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAny_Enum_Item()
+    public static void Test_IndexesOfAny_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -602,7 +613,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAny_Range_Enum_Int()
+    public static void Test_ContainsAny_Range_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -621,7 +632,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAny_Range_Enum_Item()
+    public static void Test_ContainsAny_Range_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -640,7 +651,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAny_Range_Enum_Int()
+    public static void Test_StartsWithAny_Range_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -659,7 +670,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAny_Range_Enum_Item()
+    public static void Test_StartsWithAny_Range_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -678,7 +689,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAny_Range_Enum_Int()
+    public static void Test_EndsWithAny_Range_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -697,7 +708,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAny_Range_Enum_Item()
+    public static void Test_EndsWithAny_Range_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -716,10 +727,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimStartAny_Enum_Int()
+    public static void Test_TrimStartAny_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimStartAny(values)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimStartAny(values), EqualityInt());
         Assert.SameSequence(match, source.TrimStartAny(values, EqualityInt()), EqualityInt());
@@ -738,10 +751,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimStartAny_Enum_Item()
+    public static void Test_TrimStartAny_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimStartAny(values, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimStartAny(values), EqualityItem());
         Assert.SameSequence(match, source.TrimStartAny(values, EqualityItem()), EqualityItem());
@@ -760,10 +776,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimEndAny_Enum_Int()
+    public static void Test_TrimEndAny_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimEndAny(values)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimEndAny(values), EqualityInt());
         Assert.SameSequence(match, source.TrimEndAny(values, EqualityInt()), EqualityInt());
@@ -782,10 +800,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimEndAny_Enum_Item()
+    public static void Test_TrimEndAny_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimEndAny(values, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimEndAny(values), EqualityItem());
         Assert.SameSequence(match, source.TrimEndAny(values, EqualityItem()), EqualityItem());
@@ -804,10 +825,12 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimAny_Enum_Int()
+    public static void Test_TrimAny_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
+        Assert.Equal(typeof(Span<int>), GetSpanType(source.TrimAny(values)));
+
         var match = ArrayInt();
         Assert.SameSequence(match, source.TrimAny(values), EqualityInt());
         Assert.SameSequence(match, source.TrimAny(values, EqualityInt()), EqualityInt());
@@ -826,10 +849,13 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_TrimAny_Enum_Item()
+    public static void Test_TrimAny_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
+        Assert.Equal(
+            typeof(Span<Item<int>>), GetSpanType(source.TrimAny(values, EqualityItem())));
+
         var match = ArrayItem();
         //Assert.SameSequence(match, source.TrimAny(values), EqualityItem());
         Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
@@ -844,15 +870,14 @@ public partial class Test_SpanExtensions
         match = ArrayItem(1, 2);
         Assert.SameSequence(match, source.TrimAny(values, EqualityItem()), EqualityItem());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    /*
+
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAnyExcept_Enum_Int()
+    public static void Test_IndexOfAnyExcept_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -871,7 +896,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexOfAnyExcept_Enum_Item()
+    public static void Test_IndexOfAnyExcept_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -890,7 +915,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAnyExcept_Enum_Int()
+    public static void Test_LastIndexOfAnyExcept_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -909,7 +934,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_LastIndexOfAnyExcept_Enum_Item()
+    public static void Test_LastIndexOfAnyExcept_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -928,7 +953,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAnyExcept_Enum_Int()
+    public static void Test_IndexesOfAnyExcept_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -950,7 +975,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_IndexesOfAnyExcept_Enum_Item()
+    public static void Test_IndexesOfAnyExcept_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -972,7 +997,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAnyExcept_Enum_Int()
+    public static void Test_ContainsAnyExcept_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -996,7 +1021,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_ContainsAnyExcept_Enum_Item()
+    public static void Test_ContainsAnyExcept_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -1019,7 +1044,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAnyExcept_Enum_Int()
+    public static void Test_StartsWithAnyExcept_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -1043,7 +1068,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_StartsWithAnyExcept_Enum_Item()
+    public static void Test_StartsWithAnyExcept_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -1066,7 +1091,7 @@ public partial class Test_SpanExtensions
     // ----------------------------------------------------
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAnyExcept_Enum_Int()
+    public static void Test_EndsWithAnyExcept_Enum_Int()
     {
         var source = SpanInt();
         var values = EnumerableInt();
@@ -1090,7 +1115,7 @@ public partial class Test_SpanExtensions
     }
 
     [Fact]
-    TODO SpanEx: public static void Test_EndsWithAnyExcept_Enum_Item()
+    public static void Test_EndsWithAnyExcept_Enum_Item()
     {
         var source = SpanItem();
         var values = EnumerableItem();
@@ -1109,7 +1134,6 @@ public partial class Test_SpanExtensions
         values = EnumerableItem(1, 2);
         Assert.True(source.EndsWithAnyExcept(values, EqualityItem()));
     }
-     */
 }
 
 // ========================================================
