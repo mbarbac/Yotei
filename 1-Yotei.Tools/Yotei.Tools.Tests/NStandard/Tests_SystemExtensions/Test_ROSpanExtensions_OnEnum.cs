@@ -478,7 +478,6 @@ public partial class Test_ROSpanExtensions
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-
     [Fact]
     public static void Test_IndexOfAny_Enum_Int()
     {
