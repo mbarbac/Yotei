@@ -1139,9 +1139,72 @@ public partial class Test_SpanExtensions
 // ========================================================
 public partial class Test_SpanExtensions
 {
-    // TODO SpanEx: [Fact] public static void Test_AddRange_Enum() { }
-    // TODO SpanEx: [Fact] public static void Test_InsertRange_Enum() { }
-    // TODO SpanEx: [Fact] public static void Test_Remove_Range_Enum() { }
-    // TODO SpanEx: [Fact] public static void Test_RemoveLast_Range_Enum() { }
-    // TODO SpanEx: [Fact] public static void Test_RemoveAll_Range_Enum() { }
+     [Fact]
+    public static void Test_AddRange_Enum()
+    {
+        var source = SpanInt();
+        var values = EnumerableInt();
+        var result = source.AddRange(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = ArrayInt(1, 2);
+        values = ArrayInt(3, 4);
+        result = source.AddRange(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 4]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_InsertRange_Enum()
+    {
+        var source = SpanInt();
+        var values = EnumerableInt();
+        var result = source.InsertRange(0, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = ArrayInt(1, 2);
+        values = ArrayInt(3, 4);
+        result = source.InsertRange(0, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [3, 4, 1, 2]);
+
+        result = source.InsertRange(1, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 3, 4, 2]);
+
+        result = source.InsertRange(2, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 4]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Range_Enum()
+    {
+        var source = SpanInt();
+        var values = EnumerableInt();
+        var result = source.Remove(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = ArrayInt([1, 8, 9, 2, 3, 8, 9, 4]);
+        values = EnumerableInt(8, 9);
+
+        result = source.Remove(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 8, 9, 4]);
+
+        result = source.RemoveLast(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 8, 9, 2, 3, 4]);
+
+        result = source.RemoveAll(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 4]);
+    }
 }

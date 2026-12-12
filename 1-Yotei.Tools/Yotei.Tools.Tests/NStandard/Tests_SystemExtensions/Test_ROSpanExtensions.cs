@@ -365,15 +365,180 @@ public partial class Test_ROSpanExtensions
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-    // TODO ROSpanEx: [Fact] public static void Test_Add_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_Insert_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_RemoveAt() { }
-    // TODO ROSpanEx: [Fact] public static void Test_RemoveRange() { }
-    // TODO ROSpanEx: [Fact] public static void Test_Remove_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_RemoveLast_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_RemoveAll_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_Remove_Predicate_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_RemoveLast_Predicate_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_RemoveAll_Predicate_Value() { }
-    // TODO ROSpanEx: [Fact] public static void Test_Clear() { }
+    [Fact]
+    public static void Test_Add_Value()
+    {
+        var source = ROSpanInt();
+        var result = source.Add(1);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(1, result.Length);
+        Assert.Equal(1, result[0]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Insert_Value()
+    {
+        var source = ROSpanInt();
+        var result = source.Insert(0, 1);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(1, result.Length);
+        Assert.Equal(1, result[0]);
+
+        source = result;
+        result = source.Insert(1, 2);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(2, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+
+        try { source.Insert(-1, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.Insert(3, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveAt()
+    {
+        var result = ROSpanInt();
+        var source = ROSpanInt();
+        try { source.RemoveAt(0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+
+        source = [1];
+        result = source.RemoveAt(0);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = [1, 2, 3];
+        result = source.RemoveAt(1);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(2, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(3, result[1]);
+
+        try { source.RemoveAt(-1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveAt(3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveRange()
+    {
+        var source = Array.Empty<int>();
+        var result = source.RemoveRange(0, 0);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        source = [1, 2, 3, 4];
+        result = source.RemoveRange(0, 2);
+        Assert.NotSame(source, result);
+        Assert.Equal(2, result.Length);
+        Assert.Equal(3, result[0]);
+        Assert.Equal(4, result[1]);
+
+        result = source.RemoveRange(0, 4);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        try { source.RemoveRange(-1, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(0, -1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(0, 5); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(1, 4); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(2, 3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(3, 2); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(4, 1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(5, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Value()
+    {
+        var source = ROSpanInt();
+        var result = source.Remove(9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(0, result.Length);
+
+        source = [1, 9, 2, 9, 3];
+        result = source.Remove(9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(9, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveLast(9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(9, result[1]);
+        Assert.Equal(2, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveAll(9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(3, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(3, result[2]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Predicate()
+    {
+        var source = ROSpanInt();
+        var result = source.Remove(9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(0, result.Length);
+
+        source = [1, 9, 2, 9, 3];
+        result = source.Remove(x => x == 9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(9, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveLast(x => x == 9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(9, result[1]);
+        Assert.Equal(2, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveAll(x => x == 9);
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(3, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(3, result[2]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Clear()
+    {
+        var source = ROSpanInt();
+        var result = source.Clear();
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(0, result.Length);
+
+        source = [1, 2, 3];
+        result = source.Clear();
+        Assert.False(result.Overlaps(source));
+        Assert.Equal(3, result.Length);
+        Assert.Equal(0, result[0]);
+        Assert.Equal(0, result[1]);
+        Assert.Equal(0, result[2]);
+    }
 }

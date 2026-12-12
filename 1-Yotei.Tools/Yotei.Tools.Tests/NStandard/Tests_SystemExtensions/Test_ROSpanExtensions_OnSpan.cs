@@ -1108,9 +1108,72 @@ public partial class Test_ROSpanExtensions
 // ========================================================
 public partial class Test_ROSpanExtensions
 {
-    // TODO ROSpanEx:  [Fact] public static void Test_AddRange_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_InsertRange_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_Remove_Range_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_RemoveLast_Range_Span() { }
-    // TODO ROSpanEx:  [Fact] public static void Test_RemoveAll_Range_Span() { }
+    [Fact]
+    public static void Test_AddRange_Span()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        var result = source.AddRange(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = ArrayInt(1, 2);
+        values = ArrayInt(3, 4);
+        result = source.AddRange(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 4]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_InsertRange_Span()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        var result = source.InsertRange(0, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = ArrayInt(1, 2);
+        values = ArrayInt(3, 4);
+        result = source.InsertRange(0, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [3, 4, 1, 2]);
+
+        result = source.InsertRange(1, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 3, 4, 2]);
+
+        result = source.InsertRange(2, values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 4]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Range_Span()
+    {
+        var source = ROSpanInt();
+        var values = ROSpanInt();
+        var result = source.Remove(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result.IsEmpty);
+
+        source = ArrayInt([1, 8, 9, 2, 3, 8, 9, 4]);
+        values = ROSpanInt(8, 9);
+
+        result = source.Remove(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 8, 9, 4]);
+
+        result = source.RemoveLast(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 8, 9, 2, 3, 4]);
+
+        result = source.RemoveAll(values);
+        Assert.False(result.Overlaps(source));
+        Assert.True(result is [1, 2, 3, 4]);
+    }
 }

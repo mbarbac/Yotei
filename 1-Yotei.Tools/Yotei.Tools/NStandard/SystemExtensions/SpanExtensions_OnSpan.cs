@@ -238,4 +238,106 @@ public static partial class SpanExtensions
     public static Span<T> TrimAny<T>(
         this Span<T> source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
         => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the values of the given range have been added to it.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> AddRange<T>(
+        this Span<T> source, ReadOnlySpan<T> range) => source.ToArray().AddRange(range);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new array where the values of the given range have been inserted into it,
+    /// starting at the given index.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> InsertRange<T>(
+        this Span<T> source, int index, ReadOnlySpan<T> range)
+        => source.ToArray().InsertRange(index, range);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes the first ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> Remove<T>(
+        this Span<T> source, ReadOnlySpan<T> range) where T : IEquatable<T>
+        => source.ToArray().Remove(range);
+
+    /// <summary>
+    /// Removes the first ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> Remove<T>(
+        this Span<T> source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+        => source.ToArray().Remove(range, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes the last ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> RemoveLast<T>(
+        this Span<T> source, ReadOnlySpan<T> range) where T : IEquatable<T>
+        => source.ToArray().RemoveLast(range);
+
+    /// <summary>
+    /// Removes the last ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> RemoveLast<T>(
+        this Span<T> source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+        => source.ToArray().RemoveLast(range, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all ocurrences of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static Span<T> RemoveAll<T>(
+        this Span<T> source, ReadOnlySpan<T> range) where T : IEquatable<T>
+        => source.ToArray().RemoveAll(range);
+
+    /// <summary>
+    /// Removes all ocurrences of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static Span<T> RemoveAll<T>(
+        this Span<T> source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+        => source.ToArray().RemoveAll(range, comparer);
 }
