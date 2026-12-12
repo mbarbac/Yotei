@@ -50,6 +50,46 @@ public partial class Test_ArrayExtensions : Item_TestHelpers
         type = type.GetGenericArguments()[0];
         Assert.Equal(typeof(int), type);
     }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_ResizeStart()
+    {
+        var source = new int[] { 1, 2, 3, 4 };
+        var target = source.ResizeStart(3);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(2, target[0]);
+        Assert.Equal(3, target[1]);
+        Assert.Equal(4, target[2]);
+
+        target = source.ResizeStart(5, 99);
+        Assert.Equal(5, target.Length);
+        Assert.Equal(99, target[0]);
+        Assert.Equal(1, target[1]);
+        Assert.Equal(2, target[2]);
+        Assert.Equal(3, target[3]);
+        Assert.Equal(4, target[4]);
+    }
+
+    [Fact]
+    public static void Test_ResizeEnd()
+    {
+        var source = new int[] { 1, 2, 3, 4 };
+        var target = source.ResizeEnd(3);
+        Assert.Equal(3, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+        Assert.Equal(3, target[2]);
+
+        target = source.ResizeEnd(5, 99);
+        Assert.Equal(5, target.Length);
+        Assert.Equal(1, target[0]);
+        Assert.Equal(2, target[1]);
+        Assert.Equal(3, target[2]);
+        Assert.Equal(4, target[3]);
+        Assert.Equal(99, target[4]);
+    }
 }
 
 // ========================================================
@@ -406,15 +446,180 @@ public partial class Test_ArrayExtensions
 // ========================================================
 public partial class Test_ArrayExtensions
 {
-    // TODO ArrayEx: [Fact] public static void Test_Add_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_Insert_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveAt() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveRange() { }
-    // TODO ArrayEx: [Fact] public static void Test_Remove_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveLast_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveAll_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_Remove_Predicate_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveLast_Predicate_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveAll_Predicate_Value() { }
-    // TODO ArrayEx: [Fact] public static void Test_Clear() { }
+    [Fact]
+    public static void Test_Add_Value()
+    {
+        var source = ArrayInt();
+        var result = source.Add(1);
+        Assert.NotSame(source, result);
+        Assert.Single(result);
+        Assert.Equal(1, result[0]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Insert_Value()
+    {
+        var source = ArrayInt();
+        var result = source.Insert(0, 1);
+        Assert.NotSame(source, result);
+        Assert.Single(result);
+        Assert.Equal(1, result[0]);
+
+        source = result;
+        result = source.Insert(1, 2);
+        Assert.NotSame(source, result);
+        Assert.Equal(2, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+
+        try { source.Insert(-1, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.Insert(3, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+    
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveAt()
+    {
+        var result = ArrayInt();
+        var source = ArrayInt();
+        try { source.RemoveAt(0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+
+        source = [1];
+        result = source.RemoveAt(0);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        source = [1, 2, 3];
+        result = source.RemoveAt(1);
+        Assert.NotSame(source, result);
+        Assert.Equal(2, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(3, result[1]);
+
+        try { source.RemoveAt(-1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveAt(3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+    
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveRange()
+    {
+        var source = Array.Empty<int>();
+        var result = source.RemoveRange(0, 0);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        source = [1, 2, 3, 4];
+        result = source.RemoveRange(0, 2);
+        Assert.NotSame(source, result);
+        Assert.Equal(2, result.Length);
+        Assert.Equal(3, result[0]);
+        Assert.Equal(4, result[1]);
+
+        result = source.RemoveRange(0, 4);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        try { source.RemoveRange(-1, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(0, -1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(0, 5); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(1, 4); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(2, 3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(3, 2); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(4, 1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        try { source.RemoveRange(5, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Value()
+    {
+        var source = ArrayInt();
+        var result = source.Remove(9);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        source = [1, 9, 2, 9, 3];
+        result = source.Remove(9);
+        Assert.NotSame(source, result);
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(9, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveLast(9);
+        Assert.NotSame(source, result);
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(9, result[1]);
+        Assert.Equal(2, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveAll(9);
+        Assert.NotSame(source, result);
+        Assert.Equal(3, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(3, result[2]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Remove_Predicate()
+    {
+        var source = ArrayInt();
+        var result = source.Remove(9);
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        source = [1, 9, 2, 9, 3];
+        result = source.Remove(x => x == 9);
+        Assert.NotSame(source, result);
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(9, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveLast(x => x == 9);
+        Assert.NotSame(source, result);
+        Assert.Equal(4, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(9, result[1]);
+        Assert.Equal(2, result[2]);
+        Assert.Equal(3, result[3]);
+
+        result = source.RemoveAll(x => x == 9);
+        Assert.NotSame(source, result);
+        Assert.Equal(3, result.Length);
+        Assert.Equal(1, result[0]);
+        Assert.Equal(2, result[1]);
+        Assert.Equal(3, result[2]);
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_Clear()
+    {
+        var source = ArrayInt();
+        var result = source.Clear();
+        Assert.NotSame(source, result);
+        Assert.Empty(result);
+
+        source = [1, 2, 3];
+        result = source.Clear();
+        Assert.NotSame(source, result);
+        Assert.Equal(3, result.Length);
+        Assert.Equal(0, result[0]);
+        Assert.Equal(0, result[1]);
+        Assert.Equal(0, result[2]);
+    }
 }

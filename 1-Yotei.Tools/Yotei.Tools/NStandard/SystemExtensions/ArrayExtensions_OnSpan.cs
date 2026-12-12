@@ -246,234 +246,162 @@ public static partial class ArrayExtensions
     public static T[] TrimAny<T>(
         this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
         => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where the values of the given range have been added to it.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] AddRange<T>(this T[] source, ReadOnlySpan<T> range)
+    {
+        var result = new T[source.Length + range.Length];
+        source.CopyTo(result, 0);
+        for (int i = 0; i < range.Length; i++) result[source.Length + i] = range[i];
+        return result;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where the values of the given range have been inserted into it,
+    /// starting at the given index.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] InsertRange<T>(this T[] source, int index, ReadOnlySpan<T> range)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(index, source.Length);
+
+        var result = new T[source.Length + range.Length];
+        Array.Copy(source, result, index);
+        for (int i = 0; i < range.Length; i++) result[index + i] = range[i];
+
+        var dest = index + range.Length;
+        var len = source.Length - index;
+        Array.Copy(source, index, result, dest, len);
+
+        return result;
+    }
+    
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes the first ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(this T[] source, ReadOnlySpan<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.Remove(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes the first ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(
+        this T[] source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        var index = source.IndexOf(range, comparer);
+        return index >= 0 ? source.RemoveRange(index, range.Length) : (T[])source.Clone();
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes the last ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(this T[] source, ReadOnlySpan<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.RemoveLast(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes the last ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(
+        this T[] source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        var index = source.LastIndexOf(range, comparer);
+        return index >= 0 ? source.RemoveRange(index, range.Length) : (T[])source.Clone();
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all ocurrences of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] RemoveAll<T>(this T[] source, ReadOnlySpan<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.RemoveAll(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes all ocurrences of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] RemoveAll<T>(
+        this T[] source, ReadOnlySpan<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(comparer);
+
+        var span = source.AsSpan(); while (true)
+        {
+            var index = span.IndexOf(range, comparer);
+            if (index >= 0) span = RemoveRange(span, index, range.Length);
+            else break;
+        }
+        return span.ToArray();
+
+        // Removes a range of values from the given span...
+        static Span<T> RemoveRange(Span<T> span, int index, int len)
+        {
+            var result = new T[span.Length - len];
+
+            var i = 0;
+            for (; i < index; i++) result[i] = span[i];
+
+            var n = i + len;
+            for (; n < span.Length; n++) result[i++] = span[n];
+            return result;
+        }
+    }
 }
-/*
-
-    // ----------------------------------------------------
-
-#if NETSTANDARD2_0
-    /// <summary>
-    /// Returns the index of the first ocurrence of a value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <returns></returns>
-    public static int IndexOfAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values) where T : IEquatable<T>
-    {
-        var comparer = EqualityComparer<T>.Default;
-        return source.IndexOfAnyExcept(values, comparer);
-    }
-#endif
-
-    /// <summary>
-    /// Returns the index of the first ocurrence of a value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <param name="comparer"></param>
-    /// <returns></returns>
-    public static int IndexOfAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-    {
-        ArgumentNullException.ThrowIfNull(comparer);
-
-        for (int i = 0; i < source.Length; i++)
-        {
-            var item = source[i];
-            var match = false;
-
-            foreach (var value in values) if (comparer.Equals(item, value))
-            {
-                match = true;
-                break;
-            }
-            if (!match) return i;
-        }
-        return -1;
-    }
-
-    // ----------------------------------------------------
-
-#if NETSTANDARD2_0
-    /// <summary>
-    /// Returns the index of the last ocurrence of a value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <returns></returns>
-    public static int LastIndexOfAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values) where T : IEquatable<T>
-    {
-        var comparer = EqualityComparer<T>.Default;
-        return source.LastIndexOfAnyExcept(values, comparer);
-    }
-#endif
-
-    /// <summary>
-    /// Returns the index of the last ocurrence of a value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <param name="comparer"></param>
-    /// <returns></returns>
-    public static int LastIndexOfAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-    {
-        ArgumentNullException.ThrowIfNull(comparer);
-
-        for (int i = source.Length - 1; i >= 0; i--)
-        {
-            var item = source[i];
-            var match = false;
-
-            foreach (var value in values) if (comparer.Equals(item, value))
-            {
-                match = true;
-                break;
-            }
-            if (!match) return i;
-        }
-        return -1;
-    }
-
-    // ----------------------------------------------------
-
-    /// <summary>
-    /// Returns the indexes of the ocurrences of values that are not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <returns></returns>
-    public static List<int> IndexesOfAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values) where T : IEquatable<T>
-    {
-        var comparer = EqualityComparer<T>.Default;
-        return source.IndexesOfAnyExcept(values, comparer);
-    }
-
-    /// <summary>
-    /// Returns the indexes of the ocurrences of values that are not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <param name="comparer"></param>
-    /// <returns></returns>
-    public static List<int> IndexesOfAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-    {
-        ArgumentNullException.ThrowIfNull(comparer);
-
-        List<int> nums = [];
-        for (int i = 0; i < source.Length; i++)
-        {
-            var item = source[i];
-            var match = false;
-
-            foreach (var value in values) if (comparer.Equals(item, value))
-            {
-                match = true;
-                break;
-            }
-            if (!match) nums.Add(i);
-        }
-        return nums;
-    }
-
-    // ----------------------------------------------------
-
-#if NETSTANDARD2_0
-    /// <summary>
-    /// Determines if this sequence contains any value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <returns></returns>
-    public static bool ContainsAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values) where T : IEquatable<T>
-    {
-        var comparer = EqualityComparer<T>.Default;
-        return source.ContainsAnyExcept(values, comparer);
-    }
-#endif
-
-#if NETSTANDARD2_0
-    /// <summary>
-    /// Determines if this sequence contains any value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <param name="comparer"></param>
-    /// <returns></returns>
-    public static bool ContainsAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-        => source.Length > 0
-        && source.IndexOfAnyExcept(values, comparer) >= 0;
-#endif
-
-    // ----------------------------------------------------
-
-    /// <summary>
-    /// Determines if this sequence starts with any value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <returns></returns>
-    public static bool StartsWithAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values) where T : IEquatable<T>
-    {
-        var comparer = EqualityComparer<T>.Default;
-        return source.StartsWithAnyExcept(values, comparer);
-    }
-
-    /// <summary>
-    /// Determines if this sequence starts with any value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <param name="comparer"></param>
-    /// <returns></returns>
-    public static bool StartsWithAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-        => source.Length > 0
-        && source.IndexOfAnyExcept(values, comparer) == 0;
-
-    // ----------------------------------------------------
-
-    /// <summary>
-    /// Determines if this sequence ends with any value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <returns></returns>
-    public static bool EndsWithAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values) where T : IEquatable<T>
-    {
-        var comparer = EqualityComparer<T>.Default;
-        return source.EndsWithAnyExcept(values, comparer);
-    }
-
-    /// <summary>
-    /// Determines if this sequence ends with any value that is not any of the given ones.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source"></param>
-    /// <param name="values"></param>
-    /// <param name="comparer"></param>
-    /// <returns></returns>
-    public static bool EndsWithAnyExcept<T>(
-        this T[] source, ReadOnlySpan<T> values, IEqualityComparer<T> comparer)
-        => source.Length > 0
-        && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
-}*/
