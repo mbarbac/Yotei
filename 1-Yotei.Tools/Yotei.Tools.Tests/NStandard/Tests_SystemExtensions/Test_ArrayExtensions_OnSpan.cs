@@ -1137,14 +1137,14 @@ public partial class Test_ArrayExtensions
     [Fact]
     public static void Test_AddRange_Span()
     {
-        var source = IntArray();
-        var values = IntSpan();
+        var source = ArrayInt();
+        var values = ROSpanInt();
         var result = source.AddRange(values);
         Assert.NotSame(source, result);
         Assert.True(result.IsEmpty);
 
-        source = IntArray([1, 2]);
-        values = IntArray([3, 4]);
+        source = ArrayInt(1, 2);
+        values = ArrayInt(3, 4);
         result = source.AddRange(values);
         Assert.NotSame(source, result);
         Assert.True(result is [1, 2, 3, 4]);
@@ -1155,14 +1155,14 @@ public partial class Test_ArrayExtensions
     [Fact]
     public static void Test_InsertRange_Span()
     {
-        var source = IntArray();
-        var values = IntSpan();
+        var source = ArrayInt();
+        var values = ROSpanInt();
         var result = source.InsertRange(0, values);
         Assert.NotSame(source, result);
         Assert.True(result.IsEmpty);
 
-        source = IntArray([1, 2]);
-        values = IntArray([3, 4]);
+        source = ArrayInt(1, 2);
+        values = ArrayInt(3, 4);
         result = source.InsertRange(0, values);
         Assert.NotSame(source, result);
         Assert.True(result is [3, 4, 1, 2]);
@@ -1181,31 +1181,25 @@ public partial class Test_ArrayExtensions
     [Fact]
     public static void Test_Remove_Range_Span()
     {
-        var source = IntArray();
-        var values = IntSpan();
+        var source = ArrayInt();
+        var values = ROSpanInt();
         var result = source.Remove(values);
         Assert.NotSame(source, result);
         Assert.True(result.IsEmpty);
 
-        source = IntArray([1, 2, 3, 4, 1, 2]);
-        values = IntSpan([1, 2]);
+        source = ArrayInt([1, 8, 9, 2, 3, 8, 9, 4]);
+        values = ROSpanInt(8, 9);
 
         result = source.Remove(values);
         Assert.NotSame(source, result);
-        Assert.True(result is [3, 4, 1, 2]);
+        Assert.True(result is [1, 2, 3, 8, 9, 4]);
 
         result = source.RemoveLast(values);
         Assert.NotSame(source, result);
-        Assert.True(result is [1, 2, 3, 4]);
+        Assert.True(result is [1, 8, 9, 2, 3, 4]);
 
         result = source.RemoveAll(values);
         Assert.NotSame(source, result);
-        Assert.True(result is [3, 4]);
+        Assert.True(result is [1, 2, 3, 4]);
     }
-
-    // TODO ArrayEx: [Fact] public static void Test_AddRange_Span() { }
-    // TODO ArrayEx: [Fact] public static void Test_InsertRange_Span() { }
-    // TODO ArrayEx: [Fact] public static void Test_Remove_Range_Span() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveLast_Range_Span() { }
-    // TODO ArrayEx: [Fact] public static void Test_RemoveAll_Range_Span() { }
 }

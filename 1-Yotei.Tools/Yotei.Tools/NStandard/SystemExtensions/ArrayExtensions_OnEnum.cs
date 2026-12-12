@@ -259,4 +259,181 @@ public static partial class ArrayExtensions
     public static T[] TrimAny<T>(
         this T[] source, IEnumerable<T> values, IEqualityComparer<T> comparer)
         => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where the values of the given range have been added to it.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] AddRange<T>(this T[] source, IEnumerable<T> range)
+    {
+        ArgumentNullException.ThrowIfNull(range);
+
+        var span = range.ToSpan(out var array);
+        try
+        {
+            var result = source.AddRange(span);
+            return result;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new instance where the values of the given range have been inserted into it,
+    /// starting at the given index.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="index"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] InsertRange<T>(this T[] source, int index, IEnumerable<T> range)
+    {
+        ArgumentNullException.ThrowIfNull(range);
+
+        var span = range.ToSpan(out var array);
+        try
+        {
+            var result = source.InsertRange(index, span);
+            return result;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes the first ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(this T[] source, IEnumerable<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.Remove(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes the first ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] Remove<T>(
+        this T[] source, IEnumerable<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(range);
+
+        var span = range.ToSpan(out var array);
+        try
+        {
+            var result = source.Remove(span, comparer);
+            return result;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes the last ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(this T[] source, IEnumerable<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.RemoveLast(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes the last ocurrence of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] RemoveLast<T>(
+        this T[] source, IEnumerable<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(range);
+
+        var span = range.ToSpan(out var array);
+        try
+        {
+            var result = source.RemoveLast(span, comparer);
+            return result;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Removes all ocurrences of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <returns></returns>
+    public static T[] RemoveAll<T>(this T[] source, IEnumerable<T> range) where T : IEquatable<T>
+    {
+        var comparer = EqualityComparer<T>.Default;
+        return source.RemoveAll(range, comparer);
+    }
+
+    /// <summary>
+    /// Removes all ocurrences of the given range of values.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="source"></param>
+    /// <param name="range"></param>
+    /// <param name="comparer"></param>
+    /// <returns></returns>
+    public static T[] RemoveAll<T>(
+        this T[] source, IEnumerable<T> range, IEqualityComparer<T> comparer)
+    {
+        ArgumentNullException.ThrowIfNull(range);
+
+        var span = range.ToSpan(out var array);
+        try
+        {
+            var result = source.RemoveAll(span, comparer);
+            return result;
+        }
+        finally
+        {
+            var clear = typeof(T).IsReferenceOrContainsReferences;
+            if (array != null) ArrayPool<T>.Shared.Return(array, clear);
+        }
+    }
 }
