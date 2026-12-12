@@ -7,32 +7,67 @@ namespace Yotei.Tools;
 // ========================================================
 public static partial class StringExtensions
 {
-    extension(string source)
+    extension(string)
     {
         /// <summary>
-        /// Returns a new string with all the diacritic marks removed.
+        /// A non-authoritative collection of blank-alike string characters.
         /// </summary>
-        /// <returns></returns>
-        public string RemoveDiacritics()
-        {
-            source = source.Normalize(NormalizationForm.FormD);
-
-            var sb = new StringBuilder(); foreach (var c in source)
-            {
-                var uc = CharUnicodeInfo.GetUnicodeCategory(c);
-                if (uc != UnicodeCategory.NonSpacingMark) sb.Append(c);
-            }
-            return sb.ToString();
-        }
+        public static ReadOnlySpan<char> BLANKS => _BLANKS;
 
         // ------------------------------------------------
 
         /// <summary>
-        /// Returns a new string builder based upon the contents of this one.
+        /// Returns an integer that determines the relative order of this instance with respect
+        /// to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same position as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
         /// </summary>
+        /// <param name="source"></param>
+        /// <param name="target"></param>
+        /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder ToBuilder() => new(source);
+        public static int Compare(string source, string target, IComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(target);
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            return comparer.Compare(source, target);
+        }
     }
+
+    // ----------------------------------------------------
+    static readonly char[] _BLANKS = [
+        // Space-alike ones...
+        ' ',      //(\u0020) Standard space
+        '\u00A0', //Espacio de no separación (No-Break Space / &nbsp;).
+        '\u1680', //Marca de espacio Ogham.
+        '\u2000', //Espacio En (En Quad).
+        '\u2001', //Espacio Em (Em Quad).
+        '\u2002', //Espacio En (En Space).
+        '\u2003', //Espacio Em (Em Space).
+        '\u2004', //Espacio de un tercio de Em (Three-Per-Em Space).
+        '\u2005', //Espacio de un cuarto de Em (Four-Per-Em Space).
+        '\u2006', //Espacio de un sexto de Em (Six-Per-Em Space).
+        '\u2007', //Espacio de figura (Figure Space).
+        '\u2008', //Espacio de puntuación (Punctuation Space).
+        '\u2009', //Espacio fino (Thin Space).
+        '\u200A', //Espacio ultrafino (Hair Space).
+        '\u202F', //Espacio estrecho de no separación (Narrow No-Break Space).
+        '\u205F', //Espacio matemático medio (Medium Mathematical Space).
+        '\u3000', //Espacio ideográfico (usado en escritura CJK).
+        // Control-alike ones...
+        '\t',     //(\u0009) Tabulación horizontal (Character Tabulation).
+        '\n',     //(\u000A) Salto de línea (Line Feed).
+        '\v',     //(\u000B) Tabulación vertical (Line Tabulation).
+        '\f',     //(\u000C) Avance de página (Form Feed).
+        '\r',     //(\u000D) Retorno de carro (Carriage Return).
+        '\u0085', // Siguiente línea (Next Line / NEL).
+        // Others...
+        '\u2028', //Separador de linea
+        '\u2029', //Separador de párrafo
+        ];
 
     extension(string? source)
     {
@@ -70,48 +105,112 @@ public static partial class StringExtensions
         }
     }
 
-    extension(string)
+    extension(string source)
     {
+        // ------------------------------------------------
+
         /// <summary>
-        /// A non-authoritative collection of blank-alike string characters.
+        /// Returns a new string with all the diacritic marks removed.
         /// </summary>
-        public static ReadOnlySpan<char> BLANKS => _BLANKS;
+        /// <returns></returns>
+        public string RemoveDiacritics()
+        {
+            source = source.Normalize(NormalizationForm.FormD);
+
+            var sb = new StringBuilder(); foreach (var c in source)
+            {
+                var uc = CharUnicodeInfo.GetUnicodeCategory(c);
+                if (uc != UnicodeCategory.NonSpacingMark) sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new string builder based upon the contents of this one.
+        /// </summary>
+        /// <returns></returns>
+        public StringBuilder ToBuilder() => new(source);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines whether this string is equal to the other given one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool Equals(string other, bool ignoreCase)
+            => source.SequenceEqual(other, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines whether this string is equal to the other given one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Equals(string other, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return comparer.Equals(source, other);
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
+        public int Compare(string other) => string.Compare(source, other, ignoreCase: false);
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int Compare(
+            string other, bool ignoreCase) => string.Compare(source, other, ignoreCase);
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int Compare(
+            string other, StringComparison comparison) => string.Compare(source, other, comparison);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int CompareTo(string other, IComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return comparer.Compare(source, other);
+        }
     }
-
-
-    // ----------------------------------------------------
-
-    /// <summary>
-    /// A collection of string blank-alike characters.
-    /// </summary>
-    static readonly char[] _BLANKS = [
-        // Space-alike ones...
-        ' ',      //(\u0020) Standard space
-        '\u00A0', //Espacio de no separación (No-Break Space / &nbsp;).
-        '\u1680', //Marca de espacio Ogham.
-        '\u2000', //Espacio En (En Quad).
-        '\u2001', //Espacio Em (Em Quad).
-        '\u2002', //Espacio En (En Space).
-        '\u2003', //Espacio Em (Em Space).
-        '\u2004', //Espacio de un tercio de Em (Three-Per-Em Space).
-        '\u2005', //Espacio de un cuarto de Em (Four-Per-Em Space).
-        '\u2006', //Espacio de un sexto de Em (Six-Per-Em Space).
-        '\u2007', //Espacio de figura (Figure Space).
-        '\u2008', //Espacio de puntuación (Punctuation Space).
-        '\u2009', //Espacio fino (Thin Space).
-        '\u200A', //Espacio ultrafino (Hair Space).
-        '\u202F', //Espacio estrecho de no separación (Narrow No-Break Space).
-        '\u205F', //Espacio matemático medio (Medium Mathematical Space).
-        '\u3000', //Espacio ideográfico (usado en escritura CJK).
-        // Control-alike ones...
-        '\t',     //(\u0009) Tabulación horizontal (Character Tabulation).
-        '\n',     //(\u000A) Salto de línea (Line Feed).
-        '\v',     //(\u000B) Tabulación vertical (Line Tabulation).
-        '\f',     //(\u000C) Avance de página (Form Feed).
-        '\r',     //(\u000D) Retorno de carro (Carriage Return).
-        '\u0085', // Siguiente línea (Next Line / NEL).
-        // Others...
-        '\u2028', //Separador de linea
-        '\u2029', //Separador de párrafo
-        ];
 }

@@ -5,4 +5,412 @@ namespace Yotei.Tools;
 #endif
 
 // ========================================================
-public static partial class StringBuilderExtensions { }
+public static partial class StringBuilderExtensions
+{
+    extension(StringBuilder source)
+    {
+        /// <summary>
+        /// Determines if this instance is an empty one.
+        /// </summary>
+        public bool IsEmpty => source.Length == 0;
+
+        /// <summary>
+        /// Returns a new instance that is a clone of the original one.
+        /// </summary>
+        /// <returns></returns>
+        public StringBuilder Clone() => new(source.ToString());
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance contains the same value as the other given one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool Equals(StringBuilder other, bool ignoreCase)
+        {
+            return ReferenceEquals(source, other)
+                || source.ToString().Equals(other.ToString(), ignoreCase);
+        }
+
+        /// <summary>
+        /// Determines if this instance contains the same value as the other given one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Equals(StringBuilder other, IEqualityComparer<string> comparer)
+        {
+            return ReferenceEquals(source, other)
+                || source.ToString().Equals(other.ToString(), comparer);
+        }
+
+        /// <summary>
+        /// Determines if this instance contains the same value as the other given one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool Equals(StringBuilder other, StringComparison comparison)
+        {
+            return ReferenceEquals(source, other)
+                || source.ToString().Equals(other.ToString(), comparison);
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public int IndexOf(char value) => source.IndexOf(value, false);
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int IndexOf(char value, bool ignoreCase)
+            => source.IndexOf(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOf(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.IndexOf(x => comparer.Equals(x, value));
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOf(char value, IEqualityComparer<string> comparer)
+            => source.IndexOf(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int IndexOf(char value, StringComparison comparison)
+            => source.IndexOf(value, char.CharEquality(comparison));
+
+        /// <summary>
+        /// Returns the index of the first element that matches the given predicate.
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public int IndexOf(Predicate<char> predicate)
+        {
+            ArgumentNullException.ThrowIfNull(predicate);
+
+            for (int i = 0; i < source.Length; i++) if (predicate(source[i])) return i;
+            return -1;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public int LastIndexOf(char value) => source.LastIndexOf(value, false);
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int LastIndexOf(char value, bool ignoreCase)
+            => source.LastIndexOf(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOf(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.LastIndexOf(x => comparer.Equals(x, value));
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOf(char value, IEqualityComparer<string> comparer)
+            => source.LastIndexOf(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int LastIndexOf(char value, StringComparison comparison)
+            => source.LastIndexOf(value, char.CharEquality(comparison));
+
+        /// <summary>
+        /// Returns the index of the last element that matches the given predicate.
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public int LastIndexOf(Predicate<char> predicate)
+        {
+            ArgumentNullException.ThrowIfNull(predicate);
+
+            for (int i = source.Length - 1; i >= 0; i--) if (predicate(source[i])) return i;
+            return -1;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public List<int> IndexesOf(char value) => source.IndexesOf(value, false);
+
+        /// <summary>
+        /// Returns the index of all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public List<int> IndexesOf(char value, bool ignoreCase)
+            => source.IndexesOf(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Returns the index of all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOf(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.IndexesOf(x => comparer.Equals(x, value));
+        }
+
+        /// <summary>
+        /// Returns the index of all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOf(char value, IEqualityComparer<string> comparer)
+            => source.IndexesOf(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Returns the index of all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public List<int> IndexesOf(char value, StringComparison comparison)
+            => source.IndexesOf(value, char.CharEquality(comparison));
+
+        /// <summary>
+        /// Returns the index of the first element that matches the given predicate.
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public List<int> IndexesOf(Predicate<char> predicate)
+        {
+            ArgumentNullException.ThrowIfNull(predicate);
+
+            List<int> nums = [];
+            for (int i = 0; i < source.Length; i++) if (predicate(source[i])) nums.Add(i);
+            return nums;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance contains the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool Contains(char value) => source.Contains(value, false);
+
+        /// <summary>
+        /// Determines if this instance contains the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool Contains(char value, bool ignoreCase)
+            => source.Contains(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if this instance contains the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Contains(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.Contains(x => comparer.Equals(x, value));
+        }
+
+        /// <summary>
+        /// Determines if this instance contains the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Contains(char value, IEqualityComparer<string> comparer)
+            => source.Contains(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Determines if this instance contains the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool Contains(char value, StringComparison comparison)
+            => source.Contains(value, char.CharEquality(comparison));
+
+        /// <summary>
+        /// Determines if this instance contains a value that matches the given predicate.
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public bool Contains(Predicate<char> predicate)
+            => source.Length > 0
+            && source.IndexOf(predicate) >= 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance starts with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool StartsWith(char value) => source.StartsWith(value, false);
+
+        /// <summary>
+        /// Determines if this instance starts with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool StartsWith(char value, bool ignoreCase)
+            => source.StartsWith(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if this instance starts with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWith(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.StartsWith(x => comparer.Equals(x, value));
+        }
+
+        /// <summary>
+        /// Determines if this instance starts with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWith(char value, IEqualityComparer<string> comparer)
+            => source.StartsWith(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Determines if this instance starts with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool StartsWith(char value, StringComparison comparison)
+            => source.StartsWith(value, char.CharEquality(comparison));
+
+        /// <summary>
+        /// Determines if this instance starts with a value that matches the given predicate.
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public bool StartsWith(Predicate<char> predicate)
+            => source.Length > 0
+            && source.IndexOf(predicate) == 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance ends with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool EndsWith(char value) => source.EndsWith(value, false);
+
+        /// <summary>
+        /// Determines if this instance ends with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool EndsWith(char value, bool ignoreCase)
+            => source.EndsWith(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if this instance ends with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWith(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.EndsWith(x => comparer.Equals(x, value));
+        }
+
+        /// <summary>
+        /// Determines if this instance ends with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWith(char value, IEqualityComparer<string> comparer)
+            => source.EndsWith(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Determines if this instance ends with the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool EndsWith(char value, StringComparison comparison)
+            => source.EndsWith(value, char.CharEquality(comparison));
+
+        /// <summary>
+        /// Determines if this instance ends with a value that matches the given predicate.
+        /// </summary>
+        /// <param name="predicate"></param>
+        /// <returns></returns>
+        public bool EndsWith(Predicate<char> predicate)
+            => source.Length > 0
+            && source.IndexOf(predicate) == source.Length - 1;
+    }
+}

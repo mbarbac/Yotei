@@ -490,7 +490,6 @@ public partial class Test_ArrayExtensions
 // ========================================================
 public partial class Test_ArrayExtensions
 {
-
     [Fact]
     public static void Test_IndexOfAny_Enum_Int()
     {
@@ -871,7 +870,6 @@ public partial class Test_ArrayExtensions
 // ========================================================
 public partial class Test_ArrayExtensions
 {
-
     [Fact]
     public static void Test_IndexOfAnyExcept_Enum_Int()
     {
