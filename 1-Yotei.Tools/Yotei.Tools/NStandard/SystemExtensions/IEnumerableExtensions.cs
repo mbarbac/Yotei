@@ -15,17 +15,18 @@ public static class IEnumerableExtensions
         /// <para>
         /// In the general case, this property may drive side effects as it tries to enumerate the
         /// collection to obtain its first element. Special cases, such as strings, are intercepted
-        /// fto improve performance.
+        /// to improve performance.
         /// </para>
         /// </summary>
         public bool IsEmpty
         {
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get
+            get => source switch
             {
-                if (source is string str) return str.Length == 0;
-                return !source.Any();
-            }
+                string item => item.Length == 0,
+                StringBuilder item => item.Length == 0,
+                _ => !source.Any()
+            };
         }
 
         // ------------------------------------------------

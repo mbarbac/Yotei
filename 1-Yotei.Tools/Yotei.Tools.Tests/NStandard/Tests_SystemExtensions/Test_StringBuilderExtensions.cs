@@ -58,6 +58,32 @@ public partial class Test_StringBuilderExtensions : Item_TestHelpers
         Assert.True(source.Equals(target, StringComparer.OrdinalIgnoreCase));
         Assert.True(source.Equals(target, StringComparison.OrdinalIgnoreCase));
     }
+    
+    [Fact]
+    public static void Test_Compare()
+    {
+        // Comparing strings follow two criteria: the char value oriented one, and the lexical
+        // oriented one, which is the one given by StringComparison-alike elements.
+
+        var source = new StringBuilder();
+        var target = new StringBuilder();
+        Assert.IsZero(source.Compare(target));
+
+        source = new StringBuilder("ABC");
+        target = new StringBuilder("ABC");
+        Assert.IsZero(source.Compare(target));
+
+        source = new StringBuilder("abc");
+        target = new StringBuilder("ABC");
+        Assert.IsNegative(source.Compare(target));
+        Assert.IsNegative(source.Compare(target, ignoreCase: false));
+        Assert.IsPositive(source.Compare(target, StringComparison.Ordinal));
+        Assert.IsPositive(source.Compare(target, StringComparer.Ordinal));
+
+        Assert.IsZero(source.Compare(target, ignoreCase: true));
+        Assert.IsZero(source.Compare(target, StringComparison.OrdinalIgnoreCase));
+        Assert.IsZero(source.Compare(target, StringComparer.OrdinalIgnoreCase));
+    }
 }
 
 // ========================================================

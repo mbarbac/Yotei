@@ -61,6 +61,75 @@ public static partial class StringBuilderExtensions
         // ------------------------------------------------
 
         /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
+        public int Compare(StringBuilder other)
+        {
+            return ReferenceEquals(source, other)
+                ? 0
+                : source.ToString().Compare(other.ToString());
+        }
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int Compare(StringBuilder other, bool ignoreCase)
+        {
+            return ReferenceEquals(source, other)
+                ? 0
+                : source.ToString().Compare(other.ToString(), ignoreCase);
+        }
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int Compare(StringBuilder other, IComparer<string> comparer)
+        {
+            return ReferenceEquals(source, other)
+                ? 0
+                : comparer.Compare(source.ToString(), other.ToString());
+        }
+
+        /// <summary>
+        /// Returns an integer that determines the relative sort order of this instance with
+        /// respect to the other given one:
+        /// <br/>- Less than zero: this instance preceeds the other one.
+        /// <br/>- Zero: this instance appears at the same sort order as the other one.
+        /// <br/>- Greater than zero: this instance follows the other one.lk
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int Compare(StringBuilder other, StringComparison comparison)
+        {
+            return ReferenceEquals(source, other)
+                ? 0
+                : source.ToString().Compare(other.ToString(), comparison);
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
         /// Returns the index of the first ocurrence of the given value.
         /// </summary>
         /// <param name="value"></param>

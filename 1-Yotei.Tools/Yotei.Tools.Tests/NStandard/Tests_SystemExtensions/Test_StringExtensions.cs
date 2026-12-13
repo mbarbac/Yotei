@@ -98,10 +98,12 @@ public partial class Test_StringExtensions : Item_TestHelpers
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  [Fact] public static void Test_IsEmpty() { }
-    // TODO StringEx:  [Fact] public static void Test_Clone() { }
-    // TODO StringEx:  [Fact] public static void Test_Enumerator() { }
-    // TODO StringEx:  [Fact] public static void Test_Indexer() { }
+    [Fact]
+    public static void Test_IsEmpty()
+    {
+        var source = ""; Assert.True(source.IsEmpty);
+        source = "abc"; Assert.False(source.IsEmpty);
+    }
 
     // ----------------------------------------------------
 
@@ -139,6 +141,9 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_Compare()
     {
+        // Comparing strings follow two criteria: the char value oriented one, and the lexical
+        // oriented one, which is the one given by StringComparison-alike elements.
+
         var source = "";
         var target = "";
         Assert.IsZero(source.CompareTo(target));
@@ -172,12 +177,126 @@ public partial class Test_StringExtensions
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  [Fact] public static void Test_IndexOf_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_LastIndexOf_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_IndexesOf_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_Contains_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_StartsWith_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_EndsWith_Value() { }    
+    [Fact]
+    public static void Test_IndexOf_Value()
+    {
+        var source = "abc";
+        var value = 'X';
+        Assert.Equal(-1, source.IndexOf(value));
+        Assert.Equal(-1, source.IndexOf(value, ignoreCase: true));
+        Assert.Equal(-1, source.IndexOf(value, char.CharEquality()));
+        Assert.Equal(-1, source.IndexOf(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(-1, source.IndexOf(value, StringComparison.OrdinalIgnoreCase));
+
+        source = "axbxc";
+        value = 'X';
+        Assert.Equal(-1, source.IndexOf(value));
+        Assert.Equal(1, source.IndexOf(value, ignoreCase: true));
+        Assert.Equal(-1, source.IndexOf(value, char.CharEquality()));
+        Assert.Equal(1, source.IndexOf(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(1, source.IndexOf(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_LastIndexOf_Value()
+    {
+        var source = "abc";
+        var value = 'X';
+        Assert.Equal(-1, source.LastIndexOf(value));
+        Assert.Equal(-1, source.LastIndexOf(value, ignoreCase: true));
+        Assert.Equal(-1, source.LastIndexOf(value, char.CharEquality()));
+        Assert.Equal(-1, source.LastIndexOf(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(-1, source.LastIndexOf(value, StringComparison.OrdinalIgnoreCase));
+
+        source = "axbxc";
+        value = 'X';
+        Assert.Equal(-1, source.LastIndexOf(value));
+        Assert.Equal(3, source.LastIndexOf(value, ignoreCase: true));
+        Assert.Equal(-1, source.LastIndexOf(value, char.CharEquality()));
+        Assert.Equal(3, source.LastIndexOf(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(3, source.LastIndexOf(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_IndexesOf_Value()
+    {
+        var source = "abc";
+        var value = 'X';
+        Assert.SameSequence([], source.IndexesOf(value));
+        Assert.SameSequence([], source.IndexesOf(value, ignoreCase: true));
+        Assert.SameSequence([], source.IndexesOf(value, char.CharEquality()));
+        Assert.SameSequence([], source.IndexesOf(value, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([], source.IndexesOf(value, StringComparison.OrdinalIgnoreCase));
+
+        source = "axbxc";
+        value = 'X';
+        Assert.SameSequence([], source.IndexesOf(value));
+        Assert.SameSequence([1, 3], source.IndexesOf(value, ignoreCase: true));
+        Assert.SameSequence([], source.IndexesOf(value, char.CharEquality()));
+        Assert.SameSequence([1, 3], source.IndexesOf(value, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([1, 3], source.IndexesOf(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_Contains_Value()
+    {
+        var source = "abc";
+        var value = 'X';
+        Assert.False(source.Contains(value));
+        Assert.False(source.Contains(value, ignoreCase: true));
+        Assert.False(source.Contains(value, char.CharEquality()));
+        Assert.False(source.Contains(value, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.Contains(value, StringComparison.OrdinalIgnoreCase));
+
+        source = "axbxc";
+        value = 'X';
+        Assert.False(source.Contains(value));
+        Assert.True(source.Contains(value, ignoreCase: true));
+        Assert.False(source.Contains(value, char.CharEquality()));
+        Assert.True(source.Contains(value, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Contains(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_StartsWith_Value()
+    {
+        var source = "abc";
+        var value = 'X';
+        Assert.False(source.StartsWith(value));
+        Assert.False(source.StartsWith(value, ignoreCase: true));
+        Assert.False(source.StartsWith(value, char.CharEquality()));
+        Assert.False(source.StartsWith(value, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.StartsWith(value, StringComparison.OrdinalIgnoreCase));
+
+        source = "xab";
+        value = 'X';
+        Assert.False(source.StartsWith(value));
+        Assert.True(source.StartsWith(value, ignoreCase: true));
+        Assert.False(source.StartsWith(value, char.CharEquality()));
+        Assert.True(source.StartsWith(value, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.StartsWith(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_EndsWith_Value()
+    {
+        var source = "abc";
+        var value = 'X';
+        Assert.False(source.EndsWith(value));
+        Assert.False(source.EndsWith(value, ignoreCase: true));
+        Assert.False(source.EndsWith(value, char.CharEquality()));
+        Assert.False(source.EndsWith(value, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
+
+        source = "abx";
+        value = 'X';
+        Assert.False(source.EndsWith(value));
+        Assert.True(source.EndsWith(value, ignoreCase: true));
+        Assert.False(source.EndsWith(value, char.CharEquality()));
+        Assert.True(source.EndsWith(value, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
+    }
+
     // TODO StringEx:  [Fact] public static void Test_TrimStart_Value() { }
     // TODO StringEx:  [Fact] public static void Test_TrimEnd_Value() { }
     // TODO StringEx:  [Fact] public static void Test_Trim_Value() { }
