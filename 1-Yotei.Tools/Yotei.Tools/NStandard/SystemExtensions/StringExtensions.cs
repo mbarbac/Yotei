@@ -473,5 +473,174 @@ public static partial class StringExtensions
         public string Trim(
             char value, StringComparison comparison)
             => source.ToBuilder().Trim(value, comparison).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where the given value has been added to its end.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(char value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the given value has been inserted into it at the given
+        /// index.
+        /// </summary>
+        /// <param name="index"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(int index, char value)
+            => source.ToBuilder().Insert(index, value).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where the first ocurrence of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string RemoveFirst(
+            char value) => source.ToBuilder().Remove(value).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the first ocurrence of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public string RemoveFirst(
+            char value, bool ignoreCase)
+            => source.ToBuilder().Remove(value, ignoreCase).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the first ocurrence of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string RemoveFirst(
+            char value, IEqualityComparer<char> comparer)
+            => source.ToBuilder().Remove(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the first ocurrence of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string RemoveFirst(
+            char value, IEqualityComparer<string> comparer)
+            => source.ToBuilder().Remove(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the first ocurrence of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public string RemoveFirst(
+            char value, StringComparison comparison)
+            => source.ToBuilder().Remove(value, comparison).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where the last ocurrece of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string RemoveLast(
+            char value) => source.ToBuilder().RemoveLast(value).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the last ocurrece of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public string RemoveLast(
+            char value, bool ignoreCase)
+            => source.ToBuilder().RemoveLast(value, ignoreCase).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the last ocurrece of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string RemoveLast(
+            char value, IEqualityComparer<char> comparer)
+            => source.ToBuilder().RemoveLast(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the last ocurrece of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string RemoveLast(
+            char value, IEqualityComparer<string> comparer)
+            => source.ToBuilder().RemoveLast(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where the last ocurrece of the given value has been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public string RemoveLast(
+            char value, StringComparison comparison)
+            => source.ToBuilder().RemoveLast(value, comparison).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where all ocurrences of the given value have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string RemoveAll(
+            char value) => source.ToBuilder().RemoveAll(value).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all ocurrences of the given value have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public string RemoveAll(
+            char value, bool ignoreCase)
+            => source.ToBuilder().RemoveAll(value, ignoreCase).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all ocurrences of the given value have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string RemoveAll(
+            char value, IEqualityComparer<char> comparer)
+            => source.ToBuilder().RemoveAll(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all ocurrences of the given value have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string RemoveAll(
+            char value, IEqualityComparer<string> comparer)
+            => source.ToBuilder().RemoveAll(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all ocurrences of the given value have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public string RemoveAll(
+            char value, StringComparison comparison)
+            => source.ToBuilder().RemoveAll(value, comparison).ToString();
     }
 }

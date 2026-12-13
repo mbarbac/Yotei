@@ -1,6 +1,8 @@
 ﻿#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20.Tests;
 #else
+using System.ComponentModel.DataAnnotations;
+
 namespace Yotei.Tools.Tests;
 #endif
 
@@ -287,163 +289,100 @@ public partial class Test_StringBuilderExtensions
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
-    /*
+    [SuppressMessage("", "CA1834")]
     [Fact]
     public static void Test_Add_Value()
     {
         var source = new StringBuilder();
-        var result = source.Add(1);
-        Assert.NotSame(source, result);
-        Assert.Single(result);
-        Assert.Equal(1, result[0]);
+        source.Append("a");
+        Assert.Equal("a", source.ToString());
     }
-
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_Insert_Value()
     {
         var source = new StringBuilder();
-        var result = source.Insert(0, 1);
-        Assert.NotSame(source, result);
-        Assert.Single(result);
-        Assert.Equal(1, result[0]);
+        source.Insert(0, "a");
+        Assert.Equal("a", source.ToString());
 
-        source = result;
-        result = source.Insert(1, 2);
-        Assert.NotSame(source, result);
-        Assert.Equal(2, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(2, result[1]);
-
-        try { source.Insert(-1, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.Insert(3, 99); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        source = new StringBuilder("abc");
+        source.Insert(3, "d");
+        Assert.Equal("abcd", source.ToString());
     }
-    
+
     // ----------------------------------------------------
 
     [Fact]
     public static void Test_RemoveAt()
     {
-        var result = ArrayInt();
-        var source = new StringBuilder();
-        try { source.RemoveAt(0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-
-        source = [1];
-        result = source.RemoveAt(0);
-        Assert.NotSame(source, result);
-        Assert.Empty(result);
-
-        source = [1, 2, 3];
-        result = source.RemoveAt(1);
-        Assert.NotSame(source, result);
-        Assert.Equal(2, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(3, result[1]);
-
-        try { source.RemoveAt(-1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveAt(3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        var source = new StringBuilder("abcd");
+        source.Remove(1, 1);
+        Assert.Equal("acd", source.ToString());
     }
-    
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_RemoveRange()
     {
-        var source = Array.Empty<int>();
-        var result = source.RemoveRange(0, 0);
-        Assert.NotSame(source, result);
-        Assert.Empty(result);
-
-        source = [1, 2, 3, 4];
-        result = source.RemoveRange(0, 2);
-        Assert.NotSame(source, result);
-        Assert.Equal(2, result.Length);
-        Assert.Equal(3, result[0]);
-        Assert.Equal(4, result[1]);
-
-        result = source.RemoveRange(0, 4);
-        Assert.NotSame(source, result);
-        Assert.Empty(result);
-
-        try { source.RemoveRange(-1, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(0, -1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(0, 5); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(1, 4); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(2, 3); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(3, 2); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(4, 1); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
-        try { source.RemoveRange(5, 0); Assert.Fail(""); } catch (ArgumentOutOfRangeException) { }
+        var source = new StringBuilder("abcd");
+        source.Remove(1, 2);
+        Assert.Equal("ad", source.ToString());
     }
-
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_Remove_Value()
     {
-        var source = new StringBuilder();
-        var result = source.Remove(9);
-        Assert.NotSame(source, result);
-        Assert.Empty(result);
+        var source = new StringBuilder("axbxc");
+        Assert.Equal("axbxc", source.Remove('X').ToString());
 
-        source = [1, 9, 2, 9, 3];
-        result = source.Remove(9);
-        Assert.NotSame(source, result);
-        Assert.Equal(4, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(2, result[1]);
-        Assert.Equal(9, result[2]);
-        Assert.Equal(3, result[3]);
+        source = new StringBuilder("axbxc");
+        Assert.Equal("abxc", source.Remove('X', ignoreCase: true).ToString());
 
-        result = source.RemoveLast(9);
-        Assert.NotSame(source, result);
-        Assert.Equal(4, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(9, result[1]);
-        Assert.Equal(2, result[2]);
-        Assert.Equal(3, result[3]);
+        source = new StringBuilder("axbxc");
+        Assert.Equal("axbxc", source.Remove('X', char.CharEquality()).ToString());
 
-        result = source.RemoveAll(9);
-        Assert.NotSame(source, result);
-        Assert.Equal(3, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(2, result[1]);
-        Assert.Equal(3, result[2]);
+        source = new StringBuilder("axbxc");
+        Assert.Equal("abxc", source.Remove('X', StringComparer.OrdinalIgnoreCase).ToString());
+
+        source = new StringBuilder("axbxc");
+        Assert.Equal("abxc", source.Remove('X', StringComparison.OrdinalIgnoreCase).ToString());
     }
 
-    // ----------------------------------------------------
+    [Fact]
+    public static void Test_RemoveLast_Value()
+    {
+        var source = new StringBuilder("axbxc");
+        Assert.Equal("axbxc", source.RemoveLast('X').ToString());
+
+        source = new StringBuilder("axbxc");
+        Assert.Equal("axbc", source.RemoveLast('X', ignoreCase: true).ToString());
+
+        source = new StringBuilder("axbxc");
+        Assert.Equal("axbxc", source.RemoveLast('X', char.CharEquality()).ToString());
+
+        source = new StringBuilder("axbxc");
+        Assert.Equal("axbc", source.RemoveLast('X', StringComparer.OrdinalIgnoreCase).ToString());
+
+        source = new StringBuilder("axbxc");
+        Assert.Equal("axbc", source.RemoveLast('X', StringComparison.OrdinalIgnoreCase).ToString());
+    }
 
     [Fact]
-    public static void Test_Remove_Predicate()
+    public static void Test_RemoveAll_Value()
     {
-        var source = new StringBuilder();
-        var result = source.Remove(9);
-        Assert.NotSame(source, result);
-        Assert.Empty(result);
+        var source = new StringBuilder("axbxc");
+        Assert.Equal("axbxc", source.RemoveAll('X').ToString());
 
-        source = [1, 9, 2, 9, 3];
-        result = source.Remove(x => x == 9);
-        Assert.NotSame(source, result);
-        Assert.Equal(4, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(2, result[1]);
-        Assert.Equal(9, result[2]);
-        Assert.Equal(3, result[3]);
+        source = new StringBuilder("axbxc");
+        Assert.Equal("abc", source.RemoveAll('X', ignoreCase: true).ToString());
 
-        result = source.RemoveLast(x => x == 9);
-        Assert.NotSame(source, result);
-        Assert.Equal(4, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(9, result[1]);
-        Assert.Equal(2, result[2]);
-        Assert.Equal(3, result[3]);
+        source = new StringBuilder("axbxc");
+        Assert.Equal("axbxc", source.RemoveAll('X', char.CharEquality()).ToString());
 
-        result = source.RemoveAll(x => x == 9);
-        Assert.NotSame(source, result);
-        Assert.Equal(3, result.Length);
-        Assert.Equal(1, result[0]);
-        Assert.Equal(2, result[1]);
-        Assert.Equal(3, result[2]);
+        source = new StringBuilder("axbxc");
+        Assert.Equal("abc", source.RemoveAll('X', StringComparer.OrdinalIgnoreCase).ToString());
+
+        source = new StringBuilder("axbxc");
+        Assert.Equal("abc", source.RemoveAll('X', StringComparison.OrdinalIgnoreCase).ToString());
     }
 
     // ----------------------------------------------------
@@ -452,17 +391,11 @@ public partial class Test_StringBuilderExtensions
     public static void Test_Clear()
     {
         var source = new StringBuilder();
-        var result = source.Clear();
-        Assert.NotSame(source, result);
-        Assert.Empty(result);
+        source.Clear();
+        Assert.True(source.IsEmpty);
 
-        source = [1, 2, 3];
-        result = source.Clear();
-        Assert.NotSame(source, result);
-        Assert.Equal(3, result.Length);
-        Assert.Equal(0, result[0]);
-        Assert.Equal(0, result[1]);
-        Assert.Equal(0, result[2]);
+        source = new StringBuilder("abc");
+        source.Clear();
+        Assert.True(source.IsEmpty);
     }
-     */
 }

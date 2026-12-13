@@ -381,15 +381,83 @@ public partial class Test_StringExtensions
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringEx:  [Fact] public static void Test_Add_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_Insert_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveAt() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveRange() { }
-    // TODO StringEx:  [Fact] public static void Test_Remove_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveLast_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveAll_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_Remove_Predicate_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveLast_Predicate_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_RemoveAll_Predicate_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_Clear() { }
+    [Fact]
+    public static void Test_Add_Value()
+    {
+        var source = "";
+        var value = 'x';
+        Assert.Equal("x", source.Add(value));
+    }
+
+    [Fact]
+    public static void Test_Insert_Value()
+    {
+        var source = "";
+        var value = 'x';
+        Assert.Equal("x", source.Insert(0, value));
+
+        source = "abc";
+        Assert.Equal("abcx", source.Insert(3, value));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveAt()
+    {
+        var source = "abc";
+        Assert.Equal("ac", source.Remove(1, 1));
+    }
+
+    [Fact]
+    public static void Test_RemoveRange()
+    {
+        var source = "abcd";
+        Assert.Equal("ad", source.Remove(1, 2));
+    }
+
+    [Fact]
+    public static void Test_Remove_From()
+    {
+        var source = "abcd";
+        Assert.Equal("a", source.Remove(1));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_RemoveFirst_Value()
+    {
+        var source = "axbxc";
+        var value = 'X';
+        Assert.Equal("axbxc", source.RemoveFirst(value));
+        Assert.Equal("abxc", source.RemoveFirst(value, ignoreCase: true));
+        Assert.Equal("axbxc", source.RemoveFirst(value, char.CharEquality()));
+        Assert.Equal("abxc", source.RemoveFirst(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("abxc", source.RemoveFirst(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_RemoveLast_Value()
+    {
+        var source = "axbxc";
+        var value = 'X';
+        Assert.Equal("axbxc", source.RemoveLast(value));
+        Assert.Equal("axbc", source.RemoveLast(value, ignoreCase: true));
+        Assert.Equal("axbxc", source.RemoveLast(value, char.CharEquality()));
+        Assert.Equal("axbc", source.RemoveLast(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("axbc", source.RemoveLast(value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_RemoveAll_Value()
+    {
+        var source = "axbxc";
+        var value = 'X';
+        Assert.Equal("axbxc", source.RemoveAll(value));
+        Assert.Equal("abc", source.RemoveAll(value, ignoreCase: true));
+        Assert.Equal("axbxc", source.RemoveAll(value, char.CharEquality()));
+        Assert.Equal("abc", source.RemoveAll(value, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("abc", source.RemoveAll(value, StringComparison.OrdinalIgnoreCase));
+    }
 }

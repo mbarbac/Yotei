@@ -642,5 +642,162 @@ public static partial class StringBuilderExtensions
         public StringBuilder Trim(
             char value, StringComparison comparison)
             => source.Trim(value, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(char value) => source.Remove(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(char value, bool ignoreCase)
+            => source.Remove(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(char value, IEqualityComparer<char> comparer)
+        {
+            var index = source.IndexOf(value, comparer);
+            if (index >= 0) source.Remove(index, 1);
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(
+            char value, IEqualityComparer<string> comparer)
+            => source.Remove(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(
+            char value, StringComparison comparison)
+            => source.Remove(value, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(char value) => source.RemoveLast(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(char value, bool ignoreCase)
+            => source.RemoveLast(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(char value, IEqualityComparer<char> comparer)
+        {
+            var index = source.LastIndexOf(value, comparer);
+            if (index >= 0) source.Remove(index, 1);
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(
+            char value, IEqualityComparer<string> comparer)
+            => source.RemoveLast(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(
+            char value, StringComparison comparison)
+            => source.RemoveLast(value, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(char value) => source.RemoveAll(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance the all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(char value, bool ignoreCase)
+            => source.RemoveAll(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance the all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(char value, IEqualityComparer<char> comparer)
+        {
+            while (source.Length > 0)
+            {
+                var index = source.IndexOf(value, comparer);
+                if (index >= 0) source.Remove(index, 1);
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance the all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(
+            char value, IEqualityComparer<string> comparer)
+            => source.RemoveAll(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instance the all ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(
+            char value, StringComparison comparison)
+            => source.RemoveAll(value, char.CharEquality(comparison));
     }
 }
