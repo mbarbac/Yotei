@@ -297,9 +297,85 @@ public partial class Test_StringExtensions
         Assert.True(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
     }
 
-    // TODO StringEx:  [Fact] public static void Test_TrimStart_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_TrimEnd_Value() { }
-    // TODO StringEx:  [Fact] public static void Test_Trim_Value() { }
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_TrimStart_Value()
+    {
+        var source = "";
+        var value = 'X';
+        Assert.Equal("", source.TrimStart(value).ToString());
+        Assert.Equal("", source.TrimStart(value, ignoreCase: true).ToString());
+        Assert.Equal("", source.TrimStart(value, char.CharEquality()).ToString());
+        Assert.Equal("", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+
+        source = "ab";
+        Assert.Equal("ab", source.TrimStart(value).ToString());
+        Assert.Equal("ab", source.TrimStart(value, ignoreCase: true).ToString());
+        Assert.Equal("ab", source.TrimStart(value, char.CharEquality()).ToString());
+        Assert.Equal("ab", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("ab", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+
+        source = "xxabc";
+        Assert.Equal("xxabc", source.TrimStart(value).ToString());
+        Assert.Equal("abc", source.TrimStart(value, ignoreCase: true).ToString());
+        Assert.Equal("xxabc", source.TrimStart(value, char.CharEquality()).ToString());
+        Assert.Equal("abc", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("abc", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+    }
+
+    [Fact]
+    public static void Test_TrimEnd_Value()
+    {
+        var source = "";
+        var value = 'X';
+        Assert.Equal("", source.TrimEnd(value).ToString());
+        Assert.Equal("", source.TrimEnd(value, ignoreCase: true).ToString());
+        Assert.Equal("", source.TrimEnd(value, char.CharEquality()).ToString());
+        Assert.Equal("", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+
+        source = "ab";
+        Assert.Equal("ab", source.TrimEnd(value).ToString());
+        Assert.Equal("ab", source.TrimEnd(value, ignoreCase: true).ToString());
+        Assert.Equal("ab", source.TrimEnd(value, char.CharEquality()).ToString());
+        Assert.Equal("ab", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("ab", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+
+        source = "abcxx";
+        Assert.Equal("abcxx", source.TrimEnd(value).ToString());
+        Assert.Equal("abc", source.TrimEnd(value, ignoreCase: true).ToString());
+        Assert.Equal("abcxx", source.TrimEnd(value, char.CharEquality()).ToString());
+        Assert.Equal("abc", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("abc", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+    }
+
+    [Fact]
+    public static void Test_Trim_Value()
+    {
+        var source = "";
+        var value = 'X';
+        Assert.Equal("", source.Trim(value).ToString());
+        Assert.Equal("", source.Trim(value, ignoreCase: true).ToString());
+        Assert.Equal("", source.Trim(value, char.CharEquality()).ToString());
+        Assert.Equal("", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+
+        source = "ab";
+        Assert.Equal("ab", source.Trim(value).ToString());
+        Assert.Equal("ab", source.Trim(value, ignoreCase: true).ToString());
+        Assert.Equal("ab", source.Trim(value, char.CharEquality()).ToString());
+        Assert.Equal("ab", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("ab", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+
+        source = "xxabcxx";
+        Assert.Equal("xxabcxx", source.Trim(value).ToString());
+        Assert.Equal("abc", source.Trim(value, ignoreCase: true).ToString());
+        Assert.Equal("xxabcxx", source.Trim(value, char.CharEquality()).ToString());
+        Assert.Equal("abc", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("abc", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+    }
 }
 
 // ========================================================

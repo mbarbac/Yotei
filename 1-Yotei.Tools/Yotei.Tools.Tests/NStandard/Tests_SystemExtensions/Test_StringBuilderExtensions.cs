@@ -209,86 +209,79 @@ public partial class Test_StringBuilderExtensions
         Assert.True(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
     }
 
-    /*
-
     // ----------------------------------------------------
 
     [Fact]
     public static void Test_TrimStart_Value()
     {
         var source = new StringBuilder();
-        Assert.IsType<int[]>(source.TrimStart(9));
+        var value = 'X';
+        Assert.Equal("", source.TrimStart(value).ToString());
+        Assert.Equal("", source.TrimStart(value, ignoreCase: true).ToString());
+        Assert.Equal("", source.TrimStart(value, char.CharEquality()).ToString());
+        Assert.Equal("", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        var match = ROSpanInt();
-        Assert.SameSequence(match, source.TrimStart(9), EqualityInt());
-        Assert.SameSequence(match, source.TrimStart(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.TrimStart(PredicateInt(9)), EqualityInt());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, ignoreCase: true).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, char.CharEquality()).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder(1, 9);
-        match = ArrayInt(1, 9);
-        Assert.SameSequence(match, source.TrimStart(9), EqualityInt());
-        Assert.SameSequence(match, source.TrimStart(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.TrimStart(PredicateInt(9)), EqualityInt());
-
-        source = new StringBuilder(9, 9, 1, 2);
-        match = ArrayInt(1, 2);
-        Assert.SameSequence(match, source.TrimStart(9), EqualityInt());
-        Assert.SameSequence(match, source.TrimStart(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.TrimStart(PredicateInt(9)), EqualityInt());
+        source = new StringBuilder("xxabc"); Assert.Equal("xxabc", source.TrimStart(value).ToString());
+        source = new StringBuilder("xxabc"); Assert.Equal("abc", source.TrimStart(value, ignoreCase: true).ToString());
+        source = new StringBuilder("xxabc"); Assert.Equal("xxabc", source.TrimStart(value, char.CharEquality()).ToString());
+        source = new StringBuilder("xxabc"); Assert.Equal("abc", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new StringBuilder("xxabc"); Assert.Equal("abc", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
-
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_TrimEnd_Value()
     {
         var source = new StringBuilder();
-        Assert.IsType<int[]>(source.TrimEnd(9));
+        var value = 'X';
+        Assert.Equal("", source.TrimEnd(value).ToString());
+        Assert.Equal("", source.TrimEnd(value, ignoreCase: true).ToString());
+        Assert.Equal("", source.TrimEnd(value, char.CharEquality()).ToString());
+        Assert.Equal("", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        var match = ROSpanInt();
-        Assert.SameSequence(match, source.TrimEnd(9), EqualityInt());
-        Assert.SameSequence(match, source.TrimEnd(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.TrimEnd(PredicateInt(9)), EqualityInt());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, ignoreCase: true).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, char.CharEquality()).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder(9, 1);
-        match = ArrayInt(9, 1);
-        Assert.SameSequence(match, source.TrimEnd(9), EqualityInt());
-        Assert.SameSequence(match, source.TrimEnd(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.TrimEnd(PredicateInt(9)), EqualityInt());
-
-        source = new StringBuilder(1, 2, 9, 9);
-        match = ArrayInt(1, 2);
-        Assert.SameSequence(match, source.TrimEnd(9), EqualityInt());
-        Assert.SameSequence(match, source.TrimEnd(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.TrimEnd(PredicateInt(9)), EqualityInt());
+        source = new StringBuilder("abcxx"); Assert.Equal("abcxx", source.TrimEnd(value).ToString());
+        source = new StringBuilder("abcxx"); Assert.Equal("abc", source.TrimEnd(value, ignoreCase: true).ToString());
+        source = new StringBuilder("abcxx"); Assert.Equal("abcxx", source.TrimEnd(value, char.CharEquality()).ToString());
+        source = new StringBuilder("abcxx"); Assert.Equal("abc", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new StringBuilder("abcxx"); Assert.Equal("abc", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
-
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_Trim_Value()
     {
         var source = new StringBuilder();
-        Assert.IsType<int[]>(source.Trim(9));
+        var value = 'X';
+        Assert.Equal("", source.Trim(value).ToString());
+        Assert.Equal("", source.Trim(value, ignoreCase: true).ToString());
+        Assert.Equal("", source.Trim(value, char.CharEquality()).ToString());
+        Assert.Equal("", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        Assert.Equal("", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        var match = ROSpanInt();
-        Assert.SameSequence(match, source.Trim(9), EqualityInt());
-        Assert.SameSequence(match, source.Trim(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.Trim(PredicateInt(9)), EqualityInt());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, ignoreCase: true).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, char.CharEquality()).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder(1, 9, 2);
-        match = ArrayInt(1, 9, 2);
-        Assert.SameSequence(match, source.Trim(9), EqualityInt());
-        Assert.SameSequence(match, source.Trim(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.Trim(PredicateInt(9)), EqualityInt());
-
-        source = new StringBuilder(9, 9, 1, 2, 9, 9);
-        match = ArrayInt(1, 2);
-        Assert.SameSequence(match, source.Trim(9), EqualityInt());
-        Assert.SameSequence(match, source.Trim(9, EqualityInt()), EqualityInt());
-        Assert.SameSequence(match, source.Trim(PredicateInt(9)), EqualityInt());
+        source = new StringBuilder("xxabcxx"); Assert.Equal("xxabcxx", source.Trim(value).ToString());
+        source = new StringBuilder("xxabcxx"); Assert.Equal("abc", source.Trim(value, ignoreCase: true).ToString());
+        source = new StringBuilder("xxabcxx"); Assert.Equal("xxabcxx", source.Trim(value, char.CharEquality()).ToString());
+        source = new StringBuilder("xxabcxx"); Assert.Equal("abc", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new StringBuilder("xxabcxx"); Assert.Equal("abc", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
-     */
 }
 
 // ========================================================

@@ -368,5 +368,110 @@ public static partial class StringExtensions
         /// <returns></returns>
         public bool EndsWith(char value, StringComparison comparison)
             => source.EndsWith(value, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where all leading ocurrences of the given value have been
+        /// removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public string TrimStart(
+            char value, bool ignoreCase)
+            => source.ToBuilder().TrimStart(value, ignoreCase).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all leading ocurrences of the given value have been
+        /// removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string TrimStart(
+            char value, IEqualityComparer<string> comparer)
+            => source.ToBuilder().TrimStart(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all leading ocurrences of the given value have been
+        /// removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison "></param>
+        /// <returns></returns>
+        public string TrimStart(
+            char value, StringComparison comparison)
+            => source.ToBuilder().TrimStart(value, comparison).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where all trailing ocurrences of the given value have been
+        /// removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public string TrimEnd(
+            char value, bool ignoreCase)
+            => source.ToBuilder().TrimEnd(value, ignoreCase).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all trailing ocurrences of the given value have been
+        /// removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string TrimEnd(
+            char value, IEqualityComparer<string> comparer)
+            => source.ToBuilder().TrimEnd(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all trailing ocurrences of the given value have been
+        /// removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison "></param>
+        /// <returns></returns>
+        public string TrimEnd(
+            char value, StringComparison comparison)
+            => source.ToBuilder().TrimEnd(value, comparison).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new instance where all leading and trailing ocurrences of the given value
+        /// have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public string Trim(
+            char value, bool ignoreCase)
+            => source.ToBuilder().Trim(value, ignoreCase).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all leading and trailing ocurrences of the given value
+        /// have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public string Trim(
+            char value, IEqualityComparer<string> comparer)
+            => source.ToBuilder().Trim(value, comparer).ToString();
+
+        /// <summary>
+        /// Returns a new instance where all leading and trailing ocurrences of the given value
+        /// have been removed.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison "></param>
+        /// <returns></returns>
+        public string Trim(
+            char value, StringComparison comparison)
+            => source.ToBuilder().Trim(value, comparison).ToString();
     }
 }

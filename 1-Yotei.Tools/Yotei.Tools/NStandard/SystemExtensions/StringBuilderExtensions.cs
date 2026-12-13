@@ -481,5 +481,166 @@ public static partial class StringBuilderExtensions
         public bool EndsWith(Predicate<char> predicate)
             => source.Length > 0
             && source.IndexOf(predicate) == source.Length - 1;
+
+        // ------------------------------------------------
+        
+        /// <summary>
+        /// Removes from this instace all leading ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(char value)
+            => source.TrimStart(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instace all leading ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(char value, bool ignoreCase)
+            => source.TrimStart(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instace all leading ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            while (source.Length > 0)
+            {
+                var item = source[0];
+                if (comparer.Equals(value, item)) source.Remove(0, 1);
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instace all leading ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(char value, IEqualityComparer<string> comparer)
+            => source.TrimStart(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instace all leading ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(char value, StringComparison comparison)
+            => source.TrimStart(value, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instace all trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(char value)
+            => source.TrimEnd(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instace all trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(char value, bool ignoreCase)
+            => source.TrimEnd(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instace all trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(char value, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            while (source.Length > 0)
+            {
+                var item = source[^1];
+                if (comparer.Equals(value, item)) source.Length--;
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instace all trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(char value, IEqualityComparer<string> comparer)
+            => source.TrimEnd(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instace all trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(char value, StringComparison comparison)
+            => source.TrimEnd(value, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instace all leading and trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(char value)
+            => source.Trim(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instace all leading and trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(char value, bool ignoreCase)
+            => source.Trim(value, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instace all leading and trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(
+            char value, IEqualityComparer<char> comparer)
+            => source.TrimStart(value, comparer).TrimEnd(value, comparer);
+
+        /// <summary>
+        /// Removes from this instace all leading and trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(
+            char value, IEqualityComparer<string> comparer)
+            => source.Trim(value, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instace all leading and trailing ocurrences of the given value.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(
+            char value, StringComparison comparison)
+            => source.Trim(value, char.CharEquality(comparison));
     }
 }
