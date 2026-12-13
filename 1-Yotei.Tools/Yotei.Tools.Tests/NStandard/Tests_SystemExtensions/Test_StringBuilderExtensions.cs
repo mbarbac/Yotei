@@ -289,6 +289,7 @@ public partial class Test_StringBuilderExtensions
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
+    [SuppressMessage("", "IDE0079")]
     [SuppressMessage("", "CA1834")]
     [Fact]
     public static void Test_Add_Value()

@@ -416,6 +416,7 @@ public partial class Test_StringExtensions
         Assert.Equal("ad", source.Remove(1, 2));
     }
 
+    [SuppressMessage("", "IDE0057")]
     [Fact]
     public static void Test_Remove_From()
     {

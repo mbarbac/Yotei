@@ -7,24 +7,27 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
-    /*
     [Fact]
     public static void Test_SequenceEqual_Range_Span()
     {
         var source = new StringBuilder();
-        var other = ROSpanInt();
-        Assert.True(source.SequenceEqual(other));
-        Assert.True(source.SequenceEqual(other, EqualityInt()));
+        var other = "".AsSpan();
+        Assert.True(source.Equals(other));
+        Assert.True(source.Equals(other, ignoreCase: true));
+        Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder(1, 2);
-        other = ROSpanInt(1, 3);
-        Assert.False(source.SequenceEqual(other));
-        Assert.False(source.SequenceEqual(other, EqualityInt()));
+        source = new StringBuilder("abc");
+        other = "ABC".AsSpan();
+        Assert.False(source.Equals(other));
+        Assert.False(source.Equals(other, ignoreCase: false));
+        Assert.False(source.Equals(other, StringComparer.Ordinal));
+        Assert.False(source.Equals(other, StringComparison.Ordinal));
 
-        source = new StringBuilder(1, 2);
-        other = ROSpanInt(1, 2);
-        Assert.True(source.SequenceEqual(other));
-        Assert.True(source.SequenceEqual(other, EqualityInt()));
+        Assert.False(source.Equals(other));
+        Assert.True(source.Equals(other, ignoreCase: true));
+        Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
     }
 
     // ----------------------------------------------------
@@ -33,101 +36,94 @@ public partial class Test_StringBuilderExtensions
     public static void Test_SequenceCompareTo_Range_Span()
     {
         var source = new StringBuilder();
-        var other = ROSpanInt();
-        Assert.IsZero(source.SequenceCompareTo(other));
-        Assert.IsZero(source.SequenceCompareTo(other, ComparerInt()));
+        var other = "".AsSpan();
+        Assert.IsZero(source.Compare(other));
+        Assert.IsZero(source.Compare(other, ignoreCase: true));
+        Assert.IsZero(source.Compare(other, StringComparer.OrdinalIgnoreCase));
+        Assert.IsZero(source.Compare(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder(1, 2, 3);
-        other = ROSpanInt(1, 2, 3);
-        Assert.IsZero(source.SequenceCompareTo(other));
-        Assert.IsZero(source.SequenceCompareTo(other, ComparerInt()));
+        source = new StringBuilder("abc");
+        other = "ABC".AsSpan();
+        Assert.IsNegative(source.Compare(other));
+        Assert.IsNegative(source.Compare(other, ignoreCase: false));
+        Assert.IsPositive(source.Compare(other, StringComparer.Ordinal));
+        Assert.IsPositive(source.Compare(other, StringComparison.Ordinal));
 
-        source = new StringBuilder(1, 2);
-        other = ROSpanInt(1, 2, 3);
-        Assert.IsNegative(source.SequenceCompareTo(other));
-        Assert.IsNegative(source.SequenceCompareTo(other, ComparerInt()));
-
-        source = new StringBuilder(1, 2, 3);
-        other = ROSpanInt(1, 2);
-        Assert.IsPositive(source.SequenceCompareTo(other));
-        Assert.IsPositive(source.SequenceCompareTo(other, ComparerInt()));
-
-        source = new StringBuilder(1, 2, 3);
-        other = ROSpanInt(1, 2, 4);
-        Assert.IsNegative(source.SequenceCompareTo(other));
-        Assert.IsNegative(source.SequenceCompareTo(other, ComparerInt()));
-
-        source = new StringBuilder(1, 2, 4);
-        other = ROSpanInt(1, 2, 3);
-        Assert.IsPositive(source.SequenceCompareTo(other));
-        Assert.IsPositive(source.SequenceCompareTo(other, ComparerInt()));
+        Assert.IsZero(source.Compare(other, ignoreCase: true));
+        Assert.IsZero(source.Compare(other, StringComparer.OrdinalIgnoreCase));
+        Assert.IsZero(source.Compare(other, StringComparison.OrdinalIgnoreCase));
     }
 
     // ----------------------------------------------------
-    
+
     [Fact]
     public static void Test_IndexOf_Range_Span()
     {
         var source = new StringBuilder();
-        var other = ROSpanInt();
+        var other = "".AsSpan();
         Assert.Equal(0, source.IndexOf(other));
-        Assert.Equal(0, source.IndexOf(other, EqualityInt()));
+        Assert.Equal(0, source.IndexOf(other, ignoreCase: true));
+        Assert.Equal(0, source.IndexOf(other, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(0, source.IndexOf(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder(1, 2, 3, 4);
-        other = ROSpanInt(4, 5);
+        source = new StringBuilder("abxycdxyef");
+        other = "XY".AsSpan();
         Assert.Equal(-1, source.IndexOf(other));
-        Assert.Equal(-1, source.IndexOf(other, EqualityInt()));
+        Assert.Equal(-1, source.IndexOf(other, ignoreCase: false));
+        Assert.Equal(-1, source.IndexOf(other, StringComparer.Ordinal));
+        Assert.Equal(-1, source.IndexOf(other, StringComparison.Ordinal));
 
-        source = new StringBuilder(1, 2, 3, 4);
-        other = ROSpanInt(2, 3);
-        Assert.Equal(1, source.IndexOf(other));
-        Assert.Equal(1, source.IndexOf(other, EqualityInt()));
+        Assert.Equal(2, source.IndexOf(other, ignoreCase: true));
+        Assert.Equal(2, source.IndexOf(other, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(2, source.IndexOf(other, StringComparison.OrdinalIgnoreCase));
     }
-
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_LastIndexOf_Range_Span()
     {
         var source = new StringBuilder();
-        var other = ROSpanInt();
+        var other = "".AsSpan();
         Assert.Equal(0, source.LastIndexOf(other));
-        Assert.Equal(0, source.LastIndexOf(other, EqualityInt()));
+        Assert.Equal(0, source.LastIndexOf(other, ignoreCase: true));
+        Assert.Equal(0, source.LastIndexOf(other, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(0, source.LastIndexOf(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder(1, 2, 3, 4);
-        other = ROSpanInt(4, 5);
+        source = new StringBuilder("abxycdxyef");
+        other = "XY".AsSpan();
         Assert.Equal(-1, source.LastIndexOf(other));
-        Assert.Equal(-1, source.LastIndexOf(other, EqualityInt()));
+        Assert.Equal(-1, source.LastIndexOf(other, ignoreCase: false));
+        Assert.Equal(-1, source.LastIndexOf(other, StringComparer.Ordinal));
+        Assert.Equal(-1, source.LastIndexOf(other, StringComparison.Ordinal));
 
-        source = new StringBuilder(1, 2, 3, 4, 5);
-        other = ROSpanInt(3, 4);
-        Assert.Equal(2, source.LastIndexOf(other));
-        Assert.Equal(2, source.LastIndexOf(other, EqualityInt()));
+        Assert.Equal(6, source.LastIndexOf(other, ignoreCase: true));
+        Assert.Equal(6, source.LastIndexOf(other, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(6, source.LastIndexOf(other, StringComparison.OrdinalIgnoreCase));
     }
-
-    // ----------------------------------------------------
 
     [Fact]
     public static void Test_IndexesOf_Range_Span()
     {
         var source = new StringBuilder();
-        var other = ROSpanInt();
-        int[] result = [];
-        Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, EqualityInt()));
+        var other = "".AsSpan();
+        Assert.SameSequence([], source.IndexesOf(other));
+        Assert.SameSequence([], source.IndexesOf(other, ignoreCase: true));
+        Assert.SameSequence([], source.IndexesOf(other, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([], source.IndexesOf(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder(1, 2);
-        other = ROSpanInt(9, 9);
-        result = [];
-        Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, EqualityInt()));
+        source = new StringBuilder("abxycdxyef");
+        other = "XY".AsSpan();
+        Assert.SameSequence([], source.IndexesOf(other));
+        Assert.SameSequence([], source.IndexesOf(other, ignoreCase: false));
+        Assert.SameSequence([], source.IndexesOf(other, StringComparer.Ordinal));
+        Assert.SameSequence([], source.IndexesOf(other, StringComparison.Ordinal));
 
-        source = new StringBuilder(1, 9, 9, 9, 9, 9, 2);
-        other = ROSpanInt(9, 9);
-        result = [1, 3];
-        Assert.SameSequence(result, source.IndexesOf(other));
-        Assert.SameSequence(result, source.IndexesOf(other, EqualityInt()));
+        Assert.SameSequence([2, 6], source.IndexesOf(other, ignoreCase: true));
+        Assert.SameSequence([2, 6], source.IndexesOf(other, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([2, 6], source.IndexesOf(other, StringComparison.OrdinalIgnoreCase));
     }
+
+
+    /*
 
     // ----------------------------------------------------
 
