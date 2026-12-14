@@ -91,9 +91,6 @@ public static partial class StringBuilderExtensions
 
         // ------------------------------------------------
 
-        // LOW: StringBuilder.IndexOf(...) allocates a lot, but the following are the simplest
-        // ways of obtaining that index when the target is a span.
-
         /// <summary>
         /// Returns the index of the first ocurrence of the given sequence in this instance, or
         /// -1 if not found.
@@ -117,6 +114,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return -1;
             if (other.Length > source.Length) return -1;
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
 
@@ -126,6 +124,19 @@ public static partial class StringBuilderExtensions
                 if (temp.Equals(target, ignoreCase)) return i;
             }
             return -1;
+#else
+            var ccomparer = char.CharEquality(ignoreCase);
+            for (int i = 0; i < source.Length; i++)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) return i;
+            }
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -144,6 +155,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return -1;
             if (other.Length > source.Length) return -1;
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
 
@@ -153,6 +165,19 @@ public static partial class StringBuilderExtensions
                 if (comparer.Equals(temp, target)) return i;
             }
             return -1;
+#else
+            var ccomparer = char.CharEquality(comparer);
+            for (int i = 0; i < source.Length; i++)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) return i;
+            }
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -169,6 +194,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return -1;
             if (other.Length > source.Length) return -1;
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
 
@@ -178,12 +204,22 @@ public static partial class StringBuilderExtensions
                 if (temp.Equals(target, comparison)) return i;
             }
             return -1;
+#else
+            var ccomparer = char.CharEquality(comparison);
+            for (int i = 0; i < source.Length; i++)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) return i;
+            }
+            return -1;
+#endif
         }
 
         // ------------------------------------------------
-
-        // LOW: StringBuilder.LastIndexOf(...) allocates a lot, but the following are the simplest
-        // ways of obtaining that index when the target is a span.
 
         /// <summary>
         /// Returns the index of the last ocurrence of the given sequence in this instance, or
@@ -208,6 +244,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return -1;
             if (other.Length > source.Length) return -1;
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
             
@@ -217,6 +254,19 @@ public static partial class StringBuilderExtensions
                 if (temp.Equals(target, ignoreCase)) return i;
             }
             return -1;
+#else
+            var ccomparer = char.CharEquality(ignoreCase);
+            for (int i = source.Length - 1; i >= 0; i--)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) return i;
+            }
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -235,6 +285,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return -1;
             if (other.Length > source.Length) return -1;
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
 
@@ -244,6 +295,19 @@ public static partial class StringBuilderExtensions
                 if (comparer.Equals(temp, target)) return i;
             }
             return -1;
+#else
+            var ccomparer = char.CharEquality(comparer);
+            for (int i = source.Length - 1; i >= 0; i--)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) return i;
+            }
+            return -1;
+#endif
         }
 
         /// <summary>
@@ -260,6 +324,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return -1;
             if (other.Length > source.Length) return -1;
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
 
@@ -269,12 +334,22 @@ public static partial class StringBuilderExtensions
                 if (temp.Equals(target, comparison)) return i;
             }
             return -1;
+#else
+            var ccomparer = char.CharEquality(comparison);
+            for (int i = source.Length - 1; i >= 0; i--)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) return i;
+            }
+            return -1;
+#endif
         }
 
         // ------------------------------------------------
-
-        // LOW: StringBuilder.IndexesOf(...) allocates a lot, but the following are the simplest
-        // ways of obtaining that index when the target is a span.
 
         /// <summary>
         /// Returns the indexes of all ocurrences of the given sequence in this instance, or
@@ -299,6 +374,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return [];
             if (other.Length > source.Length) return [];
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
             var nums = new List<int>();
@@ -313,6 +389,21 @@ public static partial class StringBuilderExtensions
                 }
             }
             return nums;
+#else
+            var ccomparer = char.CharEquality(ignoreCase);
+            var nums = new List<int>();
+
+            for (int i = 0; i < source.Length; i++)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) nums.Add(i);
+            }
+            return nums;
+#endif
         }
 
         /// <summary>
@@ -331,6 +422,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return [];
             if (other.Length > source.Length) return [];
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
             var nums = new List<int>();
@@ -345,6 +437,21 @@ public static partial class StringBuilderExtensions
                 }
             }
             return nums;
+#else
+            var ccomparer = char.CharEquality(comparer);
+            var nums = new List<int>();
+
+            for (int i = 0; i < source.Length; i++)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) nums.Add(i);
+            }
+            return nums;
+#endif
         }
 
         /// <summary>
@@ -361,6 +468,7 @@ public static partial class StringBuilderExtensions
             if (other.Length == 0) return [];
             if (other.Length > source.Length) return [];
 
+#if USE_STRING_ALLOCATIONS
             var max = source.Length - other.Length;
             var target = other.ToString();
             var nums = new List<int>();
@@ -375,6 +483,843 @@ public static partial class StringBuilderExtensions
                 }
             }
             return nums;
+#else
+            var ccomparer = char.CharEquality(comparison);
+            var nums = new List<int>();
+
+            for (int i = 0; i < source.Length; i++)
+            {
+                int match = 0; for (int j = 0; j < other.Length; j++)
+                {
+                    if ((i + j) < source.Length &&
+                        ccomparer.Equals(source[i + j], other[j])) match++;
+                }
+                if (match == other.Length) nums.Add(i);
+            }
+            return nums;
+#endif
         }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance contains the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
+        public bool Contains(ReadOnlySpan<char> other)
+            => source.Length > 0
+            && source.IndexOf(other) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool Contains(
+            ReadOnlySpan<char> other, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOf(other, ignoreCase) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool Contains(
+            ReadOnlySpan<char> other, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOf(other, comparer) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool Contains(ReadOnlySpan<char> other, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOf(other, comparison) >= 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance starts with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
+        public bool StartsWith(ReadOnlySpan<char> other)
+            => source.Length > 0
+            && source.IndexOf(other) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool StartsWith(
+            ReadOnlySpan<char> other, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOf(other, ignoreCase) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWith(
+            ReadOnlySpan<char> other, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOf(other, comparer) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool StartsWith(ReadOnlySpan<char> other, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOf(other, comparison) == 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance ends with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <returns></returns>
+        public bool EndsWith(ReadOnlySpan<char> other)
+            => source.Length > 0
+            && source.LastIndexOf(other) == source.Length - other.Length;
+
+        /// <summary>
+        /// Determines if this instance ends with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool EndsWith(
+            ReadOnlySpan<char> other, bool ignoreCase)
+            => source.Length > 0
+            && source.LastIndexOf(other, ignoreCase) == source.Length - other.Length;
+
+        /// <summary>
+        /// Determines if this instance ends with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWith(
+            ReadOnlySpan<char> other, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.LastIndexOf(other, comparer) == source.Length - other.Length;
+
+        /// <summary>
+        /// Determines if this instance ends with the given sequence.
+        /// </summary>
+        /// <param name="other"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool EndsWith(ReadOnlySpan<char> other, StringComparison comparison)
+            => source.Length > 0
+            && source.LastIndexOf(other, comparison) == source.Length - other.Length;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(
+            ReadOnlySpan<char> value) => source.TrimStart(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(ReadOnlySpan<char> value, bool ignoreCase)
+        {
+            if (source.Length == 0 || value.Length == 0) return source;
+            while (source.Length > 0)
+            {
+                if (source.StartsWith(value, ignoreCase)) source.Remove(0, value.Length);
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(ReadOnlySpan<char> value, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            if (source.Length == 0 || value.Length == 0) return source;
+            while (source.Length > 0)
+            {
+                if (source.StartsWith(value, comparer)) source.Remove(0, value.Length);
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStart(ReadOnlySpan<char> value, StringComparison comparison)
+        {
+            if (source.Length == 0 || value.Length == 0) return source;
+            while (source.Length > 0)
+            {
+                if (source.StartsWith(value, comparison)) source.Remove(0, value.Length);
+                else break;
+            }
+            return source;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(
+            ReadOnlySpan<char> value) => source.TrimEnd(value, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(ReadOnlySpan<char> value, bool ignoreCase)
+        {
+            if (source.Length == 0 || value.Length == 0) return source;
+            while (source.Length > 0)
+            {
+                if (source.EndsWith(value, ignoreCase))
+                {
+                    var index = source.Length - value.Length;
+                    source.Remove(index, value.Length);
+                }
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(ReadOnlySpan<char> value, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            if (source.Length == 0 || value.Length == 0) return source;
+            while (source.Length > 0)
+            {
+                if (source.EndsWith(value, comparer))
+                {
+                    var index = source.Length - value.Length;
+                    source.Remove(index, value.Length);
+                }
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEnd(ReadOnlySpan<char> value, StringComparison comparison)
+        {
+            if (source.Length == 0 || value.Length == 0) return source;
+            while (source.Length > 0)
+            {
+                if (source.EndsWith(value, comparison))
+                {
+                    var index = source.Length - value.Length;
+                    source.Remove(index, value.Length);
+                }
+                else break;
+            }
+            return source;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(ReadOnlySpan<char> value)
+            => source.TrimStart(value).TrimEnd(value);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(ReadOnlySpan<char> value, bool ignoreCase)
+            => source.TrimStart(value, ignoreCase).TrimEnd(value, ignoreCase);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(ReadOnlySpan<char> value, IEqualityComparer<string> comparer)
+            => source.TrimStart(value, comparer).TrimEnd(value, comparer);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of the given sequence.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder Trim(ReadOnlySpan<char> value, StringComparison comparison)
+            => source.TrimStart(value, comparison).TrimEnd(value, comparison);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public int IndexOfAny(
+            ReadOnlySpan<char> values) => source.IndexOfAny(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int IndexOfAny(ReadOnlySpan<char> values, bool ignoreCase)
+        {
+            var ccomparer = char.CharEquality(ignoreCase);
+
+            for (int i = 0; i < source.Length; i++)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) return i;
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOfAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            var ccomparer = char.CharEquality(comparer);
+
+            for (int i = 0; i < source.Length; i++)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) return i;
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int IndexOfAny(ReadOnlySpan<char> values, StringComparison comparison)
+        {
+            var ccomparer = char.CharEquality(comparison);
+
+            for (int i = 0; i < source.Length; i++)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) return i;
+
+            return -1;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public int LastIndexOfAny(
+            ReadOnlySpan<char> values) => source.LastIndexOfAny(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int LastIndexOfAny(ReadOnlySpan<char> values, bool ignoreCase)
+        {
+            var ccomparer = char.CharEquality(ignoreCase);
+
+            for (int i = source.Length - 1; i >= 0; i--)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) return i;
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOfAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            var ccomparer = char.CharEquality(comparer);
+
+            for (int i = source.Length - 1; i >= 0; i--)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) return i;
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int LastIndexOfAny(ReadOnlySpan<char> values, StringComparison comparison)
+        {
+            var ccomparer = char.CharEquality(comparison);
+
+            for (int i = source.Length - 1; i >= 0; i--)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) return i;
+
+            return -1;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the indexes of the ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAny(
+            ReadOnlySpan<char> values) => source.IndexesOfAny(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the indexes of the ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAny(ReadOnlySpan<char> values, bool ignoreCase)
+        {
+            var ccomparer = char.CharEquality(ignoreCase);
+            var nums = new List<int>();
+
+            for (int i = 0; i < source.Length; i++)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) { nums.Add(i); break; }
+
+            return nums;
+        }
+
+        /// <summary>
+        /// Returns the indexes of the ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            var ccomparer = char.CharEquality(comparer);
+            var nums = new List<int>();
+
+            for (int i = 0; i < source.Length; i++)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) { nums.Add(i); break; }
+
+            return nums;
+        }
+
+        /// <summary>
+        /// Returns the indexes of the ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAny(ReadOnlySpan<char> values, StringComparison comparison)
+        {
+            var ccomparer = char.CharEquality(comparison);
+            var nums = new List<int>();
+
+            for (int i = 0; i < source.Length; i++)
+                for (int j = 0; j < values.Length; j++)
+                    if (ccomparer.Equals(source[i], values[j])) { nums.Add(i); break; }
+
+            return nums;
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance contains any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public bool ContainsAny(ReadOnlySpan<char> values)
+            => source.Length > 0
+            && source.IndexOfAny(values) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool ContainsAny(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOfAny(values, ignoreCase) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool ContainsAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOfAny(values, comparer) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool ContainsAny(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOfAny(values, comparison) >= 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance starts with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public bool StartsWithAny(ReadOnlySpan<char> values)
+            => source.Length > 0
+            && source.IndexOfAny(values) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool StartsWithAny(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOfAny(values, ignoreCase) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWithAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOfAny(values, comparer) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool StartsWithAny(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOfAny(values, comparison) == 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance ends with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public bool EndsWithAny(ReadOnlySpan<char> values)
+            => source.Length > 0
+            && source.LastIndexOfAny(values) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool EndsWithAny(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Length > 0
+            && source.LastIndexOfAny(values, ignoreCase) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWithAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.LastIndexOfAny(values, comparer) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool EndsWithAny(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Length > 0
+            && source.LastIndexOfAny(values, comparison) == source.Length - 1;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of blank-alike characters.
+        /// </summary>
+        /// <returns></returns>
+        public StringBuilder TrimStart() => source.TrimStartAny(string.BLANKS);
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of blank-alike characters.
+        /// </summary>
+        /// <returns></returns>
+        public StringBuilder TrimEnd() => source.TrimEndAny(string.BLANKS);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of blank-alike characters.
+        /// </summary>
+        /// <returns></returns>
+        public StringBuilder Trim() => source.TrimAny(string.BLANKS);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStartAny(
+            ReadOnlySpan<char> values) => source.TrimStartAny(values, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStartAny(
+            ReadOnlySpan<char> values, bool ignoreCase)
+            => source.TrimStartAny(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStartAny(
+            ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            while (source.Length > 0)
+            {
+                var item = source[0];
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(value, item))
+                {
+                    source.Remove(0, 1);
+                    match = true;
+                }
+                if (!match) break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStartAny(
+            ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.TrimStartAny(values, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instance all leading ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimStartAny(
+            ReadOnlySpan<char> values, StringComparison comparison)
+            => source.TrimStartAny(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEndAny(
+            ReadOnlySpan<char> values) => source.TrimEndAny(values, ignoreCase: false);
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEndAny(
+            ReadOnlySpan<char> values, bool ignoreCase)
+            => source.TrimEndAny(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEndAny(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            while (source.Length > 0)
+            {
+                var item = source[^1];
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(value, item))
+                {
+                    source.Length--;
+                    match = true;
+                }
+                if (!match) break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEndAny(
+            ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.TrimEndAny(values, char.CharEquality(comparer));
+
+        /// <summary>
+        /// Removes from this instance all trailing ocurrences of any of the given values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimEndAny(
+            ReadOnlySpan<char> values, StringComparison comparison)
+            => source.TrimEndAny(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of any of the given
+        /// values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public StringBuilder TrimAny(
+            ReadOnlySpan<char> values) => source.TrimStartAny(values).TrimEndAny(values);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of any of the given
+        /// values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder TrimAny(
+            ReadOnlySpan<char> values, bool ignoreCase)
+            => source.TrimStartAny(values, ignoreCase).TrimEndAny(values, ignoreCase);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of any of the given
+        /// values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimAny(
+            ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of any of the given
+        /// values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder TrimAny(
+            ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+
+        /// <summary>
+        /// Removes from this instance all leading and trailing ocurrences of any of the given
+        /// values.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder TrimAny(
+            ReadOnlySpan<char> values, StringComparison comparison)
+            => source.TrimStartAny(values, comparison).TrimEndAny(values, comparison);
     }
 }

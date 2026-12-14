@@ -74,6 +74,9 @@ public partial class Test_StringBuilderExtensions : Item_TestHelpers
         source = new StringBuilder("ABC");
         target = new StringBuilder("ABC");
         Assert.IsZero(source.Compare(target));
+        Assert.IsZero(source.Compare(target, ignoreCase: false));
+        Assert.IsZero(source.Compare(target, StringComparison.Ordinal));
+        Assert.IsZero(source.Compare(target, StringComparer.Ordinal));
 
         source = new StringBuilder("abc");
         target = new StringBuilder("ABC");

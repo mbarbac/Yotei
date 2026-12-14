@@ -8,8 +8,7 @@ namespace Yotei.Tools.Tests;
 public partial class Test_StringBuilderExtensions
 {
     /*
-    [Fact]
-    public static void Test_SequenceEqual_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_SequenceEqual_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -29,8 +28,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_SequenceCompareTo_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_SequenceCompareTo_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -65,8 +63,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_IndexOf_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_IndexOf_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -86,8 +83,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_LastIndexOf_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_LastIndexOf_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -107,8 +103,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_IndexesOf_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_IndexesOf_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -131,8 +126,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_Contains_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_Contains_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -152,8 +146,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_StartsWith_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_StartsWith_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -173,8 +166,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_EndsWith_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_EndsWith_Range_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -194,8 +186,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimRangeStart_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_TrimRangeStart_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -220,8 +211,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimRangeEnd_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_TrimRangeEnd_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -246,8 +236,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimRange_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_TrimRange_Enum()
     {
         var source = new StringBuilder();
         var other = EnumerableInt();
@@ -276,8 +265,7 @@ public partial class Test_StringBuilderExtensions
 public partial class Test_StringBuilderExtensions
 {
     /*
-    [Fact]
-    public static void Test_IndexOfAny_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_IndexOfAny_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -297,8 +285,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_LastIndexOfAny_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_LastIndexOfAny_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -318,8 +305,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_IndexesOfAny_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_IndexesOfAny_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -342,8 +328,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_ContainsAny_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_ContainsAny_Range_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -363,8 +348,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_StartsWithAny_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_StartsWithAny_Range_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -384,8 +368,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_EndsWithAny_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_EndsWithAny_Range_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -405,8 +388,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimStartAny_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_TrimStartAny_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -431,8 +413,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimEndAny_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_TrimEndAny_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -457,8 +438,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimAny_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_TrimAny_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -487,8 +467,7 @@ public partial class Test_StringBuilderExtensions
 public partial class Test_StringBuilderExtensions
 {
     /*
-    [Fact]
-    public static void Test_IndexOfAnyExcept_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_IndexOfAnyExcept_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -508,8 +487,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_LastIndexOfAnyExcept_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_LastIndexOfAnyExcept_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -529,8 +507,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_IndexesOfAnyExcept_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_IndexesOfAnyExcept_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -553,8 +530,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_ContainsAnyExcept_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_ContainsAnyExcept_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -579,8 +555,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_StartsWithAnyExcept_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_StartsWithAnyExcept_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -605,8 +580,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_EndsWithAnyExcept_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_EndsWithAnyExcept_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -635,8 +609,7 @@ public partial class Test_StringBuilderExtensions
 public partial class Test_StringBuilderExtensions
 {
     /*
-    [Fact]
-    public static void Test_AddRange_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_AddRange_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -653,8 +626,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_InsertRange_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_InsertRange_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();
@@ -679,8 +651,7 @@ public partial class Test_StringBuilderExtensions
 
     // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_Remove_Range_Enum()
+    TODO StringBuilderEx: [Fact] public static void Test_Remove_Range_Enum()
     {
         var source = new StringBuilder();
         var values = EnumerableInt();

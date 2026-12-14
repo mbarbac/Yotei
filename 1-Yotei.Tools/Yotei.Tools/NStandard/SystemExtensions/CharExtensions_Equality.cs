@@ -1,4 +1,5 @@
-﻿using StringSpan = System.ReadOnlySpan<char>;
+﻿using System.Net.NetworkInformation;
+using StringSpan = System.ReadOnlySpan<char>;
 
 #if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20;
@@ -6,9 +7,22 @@ namespace Yotei.Tools.NStd20;
 namespace Yotei.Tools;
 #endif
 
+public static class CharHelpers
+{
+    
+}
+
 // ========================================================
 public static partial class CharExtensions
 {
+    // Caching strings for performance reasons.
+    [SuppressMessage("", "IDE0305")]
+    static readonly string[] AsciiStrings = Enumerable.Range(0, 128)
+        .Select(x => ((char)x).ToString())
+        .ToArray();
+
+    // ----------------------------------------------------
+
     extension(char source)
     {
         /// <summary>
@@ -114,12 +128,13 @@ public static partial class CharExtensions
     readonly struct EqualityByStringComparer(IEqualityComparer<string> comparer) : IEqualityComparer<char>
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [SuppressMessage("", "IDE0079")]
         [SuppressMessage("", "IDE0302")]
         public bool Equals(char x, char y)
         {
 #if NETSTANDARD2_0
-            var xs = x.ToString();
-            var ys = y.ToString();
+            var xs = x < 128 ? AsciiStrings[x] : x.ToString();
+            var ys = y < 128 ? AsciiStrings[y] : y.ToString();
             return comparer.Equals(xs, ys);
 #else
             Span<char> xs = stackalloc char[1]; xs[0] = x;
@@ -144,8 +159,8 @@ public static partial class CharExtensions
         public bool Equals(char x, char y)
         {
 #if NETSTANDARD2_0
-            var xs = x.ToString();
-            var ys = y.ToString();
+            var xs = x < 128 ? AsciiStrings[x] : x.ToString();
+            var ys = y < 128 ? AsciiStrings[y] : y.ToString();
             return string.Compare(xs, ys, comparison) == 0;
 #else
             Span<char> xs = stackalloc char[] { x };

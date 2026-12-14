@@ -150,7 +150,10 @@ public partial class Test_StringExtensions
 
         source = "ABC";
         target = "ABC";
-        Assert.IsZero(source.CompareTo(target));
+        Assert.IsZero(source.Compare(target));
+        Assert.IsZero(source.Compare(target, ignoreCase: false));
+        Assert.IsZero(source.Compare(target, StringComparison.Ordinal));
+        Assert.IsZero(source.CompareTo(target, StringComparer.Ordinal));
 
         source = "abc";
         target = "ABC";
