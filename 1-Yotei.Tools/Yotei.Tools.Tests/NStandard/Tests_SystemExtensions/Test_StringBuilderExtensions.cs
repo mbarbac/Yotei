@@ -1,8 +1,6 @@
 ﻿#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20.Tests;
 #else
-using System.ComponentModel.DataAnnotations;
-
 namespace Yotei.Tools.Tests;
 #endif
 

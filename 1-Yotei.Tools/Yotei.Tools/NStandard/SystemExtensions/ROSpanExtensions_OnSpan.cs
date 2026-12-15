@@ -694,6 +694,8 @@ public static partial class ROSpanExtensions
     }
 #endif
 
+    // ----------------------------------------------------
+
     /// <summary>
     /// Returns the index of the first ocurrence of a value that is not any of the given ones.
     /// </summary>

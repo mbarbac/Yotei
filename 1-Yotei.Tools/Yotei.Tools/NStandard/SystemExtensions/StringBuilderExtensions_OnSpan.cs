@@ -1321,5 +1321,372 @@ public static partial class StringBuilderExtensions
         public StringBuilder TrimAny(
             ReadOnlySpan<char> values, StringComparison comparison)
             => source.TrimStartAny(values, comparison).TrimEndAny(values, comparison);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values)
+            => source.IndexOfAnyExcept(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        {
+            var comparer = char.CharEquality(ignoreCase);
+            return source.IndexOfAnyExcept(values, comparer);
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            for (int i = 0; i < source.Length; i++)
+            {
+                var item = source[i];
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(item, value))
+                {
+                    match = true;
+                    break;
+                }
+                if (!match) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            var xcomparer = char.CharEquality(comparer);
+            return source.IndexOfAnyExcept(values, xcomparer);
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        {
+            var comparer = char.CharEquality(comparison);
+            return source.IndexOfAnyExcept(values, comparer);
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values)
+            => source.LastIndexOfAnyExcept(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        {
+            var comparer = char.CharEquality(ignoreCase);
+            return source.LastIndexOfAnyExcept(values, comparer);
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            for (int i = source.Length - 1; i >= 0; i--)
+            {
+                var item = source[i];
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(item, value))
+                {
+                    match = true;
+                    break;
+                }
+                if (!match) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            var xcomparer = char.CharEquality(comparer);
+            return source.LastIndexOfAnyExcept(values, xcomparer);
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of a value that is not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        {
+            var comparer = char.CharEquality(comparison);
+            return source.LastIndexOfAnyExcept(values, comparer);
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the indexes of values that are not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values)
+            => source.IndexesOfAnyExcept(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the indexes of values that are not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        {
+            var comparer = char.CharEquality(ignoreCase);
+            return source.IndexesOfAnyExcept(values, comparer);
+        }
+
+        /// <summary>
+        /// Returns the indexes of values that are not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            List<int> nums = [];
+            for (int i = 0; i < source.Length; i++)
+            {
+                var item = source[i];
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(item, value))
+                {
+                    match = true;
+                    break;
+                }
+                if (!match) nums.Add(i);
+            }
+            return nums;
+        }
+
+        /// <summary>
+        /// Returns the indexes of values that are not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            var temp = char.CharEquality(comparer);
+            return source.IndexesOfAnyExcept(values, temp);
+        }
+
+        /// <summary>
+        /// Returns the indexes of values that are not any of the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        {
+            var temp = char.CharEquality(comparison);
+            return source.IndexesOfAnyExcept(values, temp);
+        }
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, ignoreCase) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparer) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparer) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparison) >= 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, ignoreCase) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparer) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparer) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparison) == 0;
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values)
+            => source.Length > 0
+            && source.LastIndexOfAnyExcept(values) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Length > 0
+            && source.LastIndexOfAnyExcept(values, ignoreCase) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            => source.Length > 0
+            && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="values"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Length > 0
+            && source.LastIndexOfAnyExcept(values, comparison) == source.Length - 1;
     }
 }
