@@ -120,8 +120,6 @@ public partial class Test_StringBuilderExtensions
         Assert.SameSequence([2, 6], source.IndexesOf(other, StringComparison.OrdinalIgnoreCase));
     }
 
-    /*
-
     [Fact]
     public static void Test_Contains_Range_Enum()
     {
@@ -264,14 +262,13 @@ public partial class Test_StringBuilderExtensions
         source = new StringBuilder("xyxyabxyxy");
         Assert.Equal("ab", source.Trim(other, StringComparison.OrdinalIgnoreCase).ToString());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
-    /*
-     [Fact]
+
+    [Fact]
     public static void Test_IndexOfAny_Enum()
     {
         var source = new StringBuilder();
@@ -379,37 +376,7 @@ public partial class Test_StringBuilderExtensions
         Assert.True(source.EndsWithAny(values, StringComparison.OrdinalIgnoreCase));
     }
 
-    // ----------------------------------------------------
 
-    [Fact]
-    public static void Test_TrimStart_Blanks()
-    {
-        var source = new StringBuilder();
-        Assert.Equal("", source.TrimStart().ToString());
-
-        source = new StringBuilder(" \n \t abc ");
-        Assert.Equal("abc ", source.TrimStart().ToString());
-    }
-
-    [Fact]
-    public static void Test_TrimEnd_Blanks()
-    {
-        var source = new StringBuilder();
-        Assert.Equal("", source.TrimEnd().ToString());
-
-        source = new StringBuilder(" abc \n \t ");
-        Assert.Equal(" abc", source.TrimEnd().ToString());
-    }
-
-    [Fact]
-    public static void Test_Trim_Blanks()
-    {
-        var source = new StringBuilder();
-        Assert.Equal("", source.Trim().ToString());
-
-        source = new StringBuilder(" \n \t abc \n \t ");
-        Assert.Equal("abc", source.Trim().ToString());
-    }
 
     // ----------------------------------------------------
 
@@ -496,14 +463,12 @@ public partial class Test_StringBuilderExtensions
         source = new StringBuilder("xyabxy");
         Assert.Equal("ab", source.TrimAny(values, StringComparison.OrdinalIgnoreCase).ToString());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
-    /*
-     [Fact]
+    [Fact]
     public static void Test_IndexOfAnyExcept_Enum()
     {
         var source = new StringBuilder();
@@ -562,6 +527,7 @@ public partial class Test_StringBuilderExtensions
         Assert.SameSequence([1, 3], source.IndexesOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([1, 3], source.IndexesOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
     }
+
     [Fact]
     public static void Test_ContainsAnyExcept_Enum()
     {
@@ -621,42 +587,39 @@ public partial class Test_StringBuilderExtensions
         Assert.False(source.EndsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
     }
-     */
 }
 
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
-    /*
-     [Fact]
+    [Fact]
     public static void Test_AddRange_Enum()
     {
         var source = new StringBuilder();
-        var value = "".AsEnumerable();
-        Assert.Equal("", source.Append(value).ToString());
+        var values = "".AsEnumerable();
+        Assert.Equal("", source.Append(values).ToString());
 
         source = new StringBuilder("abc");
-        value = "xy";
-        Assert.Equal("abcxy", source.Append(value).ToString());
+        values = "xy".AsEnumerable();
+        Assert.Equal("abcxy", source.Append(values).ToString());
     }
 
     [Fact]
     public static void Test_InsertRange_Enum()
     {
         var source = new StringBuilder("abc");
-        var value = "".AsEnumerable();
-        Assert.Equal("abc", source.Insert(1, value).ToString());
+        var values = "".AsEnumerable();
+        Assert.Equal("abc", source.Insert(1, values).ToString());
 
-        value = "xy";
-        Assert.Equal("axybc", source.Insert(1, value).ToString());
+        values = "xy";
+        Assert.Equal("axybc", source.Insert(1, values).ToString());
     }
 
     [Fact]
     public static void Test_RemoveRange_Enum()
     {
         var source = new StringBuilder("abc");
-        var value = "".AsEnumerable();
+        var values = "".AsEnumerable();
         Assert.Equal("a", source.Remove(1, 2).ToString());
     }
-     */
 }

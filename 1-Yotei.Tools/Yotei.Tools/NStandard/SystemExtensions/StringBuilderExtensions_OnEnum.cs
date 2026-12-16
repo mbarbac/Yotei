@@ -336,8 +336,6 @@ public static partial class StringBuilderExtensions
             finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
-        /*
-
         // ------------------------------------------------
 
         /// <summary>
@@ -355,8 +353,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool Contains(
-            IEnumerable<char> values, bool ignoreCase)
+        public bool Contains(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.IndexOf(values, ignoreCase) >= 0;
 
@@ -432,8 +429,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <returns></returns>
         public bool EndsWith(IEnumerable<char> values)
-            => source.Length > 0
-            && source.LastIndexOf(values) == source.Length - other.Length;
+            => source.EndsWith(values, ignoreCase: false);
 
         /// <summary>
         /// Determines if this instance ends with the given sequence.
@@ -441,10 +437,14 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool EndsWith(
-            IEnumerable<char> values, bool ignoreCase)
-            => source.Length > 0
-            && source.LastIndexOf(values, ignoreCase) == source.Length - other.Length;
+        public bool EndsWith(IEnumerable<char> values, bool ignoreCase)
+        {
+            ArgumentNullException.ThrowIfNull(values);
+
+            var span = values.ToSpan(out var array);
+            try { return source.EndsWith(span, ignoreCase); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+        }
 
         /// <summary>
         /// Determines if this instance ends with the given sequence.
@@ -452,10 +452,15 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool EndsWith(
-            IEnumerable<char> values, IEqualityComparer<string> comparer)
-            => source.Length > 0
-            && source.LastIndexOf(values, comparer) == source.Length - other.Length;
+        public bool EndsWith(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(values);
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            var span = values.ToSpan(out var array);
+            try { return source.EndsWith(span, comparer); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+        }
 
         /// <summary>
         /// Determines if this instance ends with the given sequence.
@@ -464,8 +469,13 @@ public static partial class StringBuilderExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public bool EndsWith(IEnumerable<char> values, StringComparison comparison)
-            => source.Length > 0
-            && source.LastIndexOf(values, comparison) == source.Length - other.Length;
+        {
+            ArgumentNullException.ThrowIfNull(values);
+
+            var span = values.ToSpan(out var array);
+            try { return source.EndsWith(span, comparison); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+        }
 
         // ------------------------------------------------
 
@@ -475,7 +485,7 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <returns></returns>
         public StringBuilder TrimStart(
-            ReadOnlySpan<char> values) => source.TrimStart(value, ignoreCase: false);
+            IEnumerable<char> values) => source.TrimStart(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all leading ocurrences of the given sequence.
@@ -483,15 +493,13 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(ReadOnlySpan<char> values, bool ignoreCase)
+        public StringBuilder TrimStart(IEnumerable<char> values, bool ignoreCase)
         {
-            if (source.Length == 0 || value.Length == 0) return source;
-            while (source.Length > 0)
-            {
-                if (source.StartsWith(value, ignoreCase)) source.Remove(0, value.Length);
-                else break;
-            }
-            return source;
+            ArgumentNullException.ThrowIfNull(values);
+
+            var span = values.ToSpan(out var array);
+            try { return source.TrimStart(span, ignoreCase); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         /// <summary>
@@ -500,17 +508,14 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public StringBuilder TrimStart(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
+            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
 
-            if (source.Length == 0 || value.Length == 0) return source;
-            while (source.Length > 0)
-            {
-                if (source.StartsWith(value, comparer)) source.Remove(0, value.Length);
-                else break;
-            }
-            return source;
+            var span = values.ToSpan(out var array);
+            try { return source.TrimStart(span, comparer); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         /// <summary>
@@ -519,15 +524,13 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(ReadOnlySpan<char> values, StringComparison comparison)
+        public StringBuilder TrimStart(IEnumerable<char> values, StringComparison comparison)
         {
-            if (source.Length == 0 || value.Length == 0) return source;
-            while (source.Length > 0)
-            {
-                if (source.StartsWith(value, comparison)) source.Remove(0, value.Length);
-                else break;
-            }
-            return source;
+            ArgumentNullException.ThrowIfNull(values);
+
+            var span = values.ToSpan(out var array);
+            try { return source.TrimStart(span, comparison); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         // ------------------------------------------------
@@ -538,7 +541,7 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <returns></returns>
         public StringBuilder TrimEnd(
-            ReadOnlySpan<char> values) => source.TrimEnd(value, ignoreCase: false);
+            IEnumerable<char> values) => source.TrimEnd(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all trailing ocurrences of the given sequence.
@@ -546,19 +549,13 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(ReadOnlySpan<char> values, bool ignoreCase)
+        public StringBuilder TrimEnd(IEnumerable<char> values, bool ignoreCase)
         {
-            if (source.Length == 0 || value.Length == 0) return source;
-            while (source.Length > 0)
-            {
-                if (source.EndsWith(value, ignoreCase))
-                {
-                    var index = source.Length - value.Length;
-                    source.Remove(index, value.Length);
-                }
-                else break;
-            }
-            return source;
+            ArgumentNullException.ThrowIfNull(values);
+
+            var span = values.ToSpan(out var array);
+            try { return source.TrimEnd(span, ignoreCase); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         /// <summary>
@@ -567,21 +564,14 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public StringBuilder TrimEnd(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
+            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
 
-            if (source.Length == 0 || value.Length == 0) return source;
-            while (source.Length > 0)
-            {
-                if (source.EndsWith(value, comparer))
-                {
-                    var index = source.Length - value.Length;
-                    source.Remove(index, value.Length);
-                }
-                else break;
-            }
-            return source;
+            var span = values.ToSpan(out var array);
+            try { return source.TrimEnd(span, comparer); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         /// <summary>
@@ -590,19 +580,13 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(ReadOnlySpan<char> values, StringComparison comparison)
+        public StringBuilder TrimEnd(IEnumerable<char> values, StringComparison comparison)
         {
-            if (source.Length == 0 || value.Length == 0) return source;
-            while (source.Length > 0)
-            {
-                if (source.EndsWith(value, comparison))
-                {
-                    var index = source.Length - value.Length;
-                    source.Remove(index, value.Length);
-                }
-                else break;
-            }
-            return source;
+            ArgumentNullException.ThrowIfNull(values);
+
+            var span = values.ToSpan(out var array);
+            try { return source.TrimEnd(span, comparison); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         // ------------------------------------------------
@@ -612,8 +596,8 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder Trim(ReadOnlySpan<char> values)
-            => source.TrimStart(value).TrimEnd(value);
+        public StringBuilder Trim(IEnumerable<char> values)
+            => source.TrimStart(values).TrimEnd(values);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of the given sequence.
@@ -621,8 +605,8 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder Trim(ReadOnlySpan<char> values, bool ignoreCase)
-            => source.TrimStart(value, ignoreCase).TrimEnd(value, ignoreCase);
+        public StringBuilder Trim(IEnumerable<char> values, bool ignoreCase)
+            => source.TrimStart(values, ignoreCase).TrimEnd(values, ignoreCase);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of the given sequence.
@@ -630,8 +614,8 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Trim(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
-            => source.TrimStart(value, comparer).TrimEnd(value, comparer);
+        public StringBuilder Trim(IEnumerable<char> values, IEqualityComparer<string> comparer)
+            => source.TrimStart(values, comparer).TrimEnd(values, comparer);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of the given sequence.
@@ -639,8 +623,8 @@ public static partial class StringBuilderExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder Trim(ReadOnlySpan<char> values, StringComparison comparison)
-            => source.TrimStart(value, comparison).TrimEnd(value, comparison);
+        public StringBuilder Trim(IEnumerable<char> values, StringComparison comparison)
+            => source.TrimStart(values, comparison).TrimEnd(values, comparison);
 
         // ------------------------------------------------
 
@@ -650,7 +634,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <returns></returns>
         public int IndexOfAny(
-            ReadOnlySpan<char> values) => source.IndexOfAny(values, ignoreCase: false);
+            IEnumerable<char> values) => source.IndexOfAny(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the first ocurrence of any of the given values.
@@ -658,13 +642,12 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int IndexOfAny(ReadOnlySpan<char> values, bool ignoreCase)
+        public int IndexOfAny(IEnumerable<char> values, bool ignoreCase)
         {
             var ccomparer = char.CharEquality(ignoreCase);
 
             for (int i = 0; i < source.Length; i++)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) return i;
+                foreach (var value in values) if (ccomparer.Equals(source[i], value)) return i;
 
             return -1;
         }
@@ -675,14 +658,13 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int IndexOfAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public int IndexOfAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             var ccomparer = char.CharEquality(comparer);
 
             for (int i = 0; i < source.Length; i++)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) return i;
+                foreach (var value in values) if (ccomparer.Equals(source[i], value)) return i;
 
             return -1;
         }
@@ -693,13 +675,12 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int IndexOfAny(ReadOnlySpan<char> values, StringComparison comparison)
+        public int IndexOfAny(IEnumerable<char> values, StringComparison comparison)
         {
             var ccomparer = char.CharEquality(comparison);
 
             for (int i = 0; i < source.Length; i++)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) return i;
+                foreach (var value in values) if (ccomparer.Equals(source[i], value)) return i;
 
             return -1;
         }
@@ -712,7 +693,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <returns></returns>
         public int LastIndexOfAny(
-            ReadOnlySpan<char> values) => source.LastIndexOfAny(values, ignoreCase: false);
+            IEnumerable<char> values) => source.LastIndexOfAny(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the last ocurrence of any of the given values.
@@ -720,13 +701,12 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int LastIndexOfAny(ReadOnlySpan<char> values, bool ignoreCase)
+        public int LastIndexOfAny(IEnumerable<char> values, bool ignoreCase)
         {
             var ccomparer = char.CharEquality(ignoreCase);
 
             for (int i = source.Length - 1; i >= 0; i--)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) return i;
+                foreach (var value in values) if (ccomparer.Equals(source[i], value)) return i;
 
             return -1;
         }
@@ -737,14 +717,13 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int LastIndexOfAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public int LastIndexOfAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             var ccomparer = char.CharEquality(comparer);
 
             for (int i = source.Length - 1; i >= 0; i--)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) return i;
+                foreach (var value in values) if (ccomparer.Equals(source[i], value)) return i;
 
             return -1;
         }
@@ -755,13 +734,12 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int LastIndexOfAny(ReadOnlySpan<char> values, StringComparison comparison)
+        public int LastIndexOfAny(IEnumerable<char> values, StringComparison comparison)
         {
             var ccomparer = char.CharEquality(comparison);
 
             for (int i = source.Length - 1; i >= 0; i--)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) return i;
+                foreach (var value in values) if (ccomparer.Equals(source[i], value)) return i;
 
             return -1;
         }
@@ -774,7 +752,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <returns></returns>
         public List<int> IndexesOfAny(
-            ReadOnlySpan<char> values) => source.IndexesOfAny(values, ignoreCase: false);
+            IEnumerable<char> values) => source.IndexesOfAny(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the indexes of the ocurrences of any of the given values.
@@ -782,14 +760,14 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAny(ReadOnlySpan<char> values, bool ignoreCase)
+        public List<int> IndexesOfAny(IEnumerable<char> values, bool ignoreCase)
         {
             var ccomparer = char.CharEquality(ignoreCase);
             var nums = new List<int>();
 
             for (int i = 0; i < source.Length; i++)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) { nums.Add(i); break; }
+                foreach (var value in values)
+                    if (ccomparer.Equals(source[i], value)) { nums.Add(i); break; }
 
             return nums;
         }
@@ -800,15 +778,15 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public List<int> IndexesOfAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             var ccomparer = char.CharEquality(comparer);
             var nums = new List<int>();
 
             for (int i = 0; i < source.Length; i++)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) { nums.Add(i); break; }
+                foreach (var value in values)
+                    if (ccomparer.Equals(source[i], value)) { nums.Add(i); break; }
 
             return nums;
         }
@@ -819,14 +797,14 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAny(ReadOnlySpan<char> values, StringComparison comparison)
+        public List<int> IndexesOfAny(IEnumerable<char> values, StringComparison comparison)
         {
             var ccomparer = char.CharEquality(comparison);
             var nums = new List<int>();
 
             for (int i = 0; i < source.Length; i++)
-                for (int j = 0; j < values.Length; j++)
-                    if (ccomparer.Equals(source[i], values[j])) { nums.Add(i); break; }
+                foreach (var value in values)
+                    if (ccomparer.Equals(source[i], value)) { nums.Add(i); break; }
 
             return nums;
         }
@@ -838,7 +816,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public bool ContainsAny(ReadOnlySpan<char> values)
+        public bool ContainsAny(IEnumerable<char> values)
             => source.Length > 0
             && source.IndexOfAny(values) >= 0;
 
@@ -848,7 +826,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool ContainsAny(ReadOnlySpan<char> values, bool ignoreCase)
+        public bool ContainsAny(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.IndexOfAny(values, ignoreCase) >= 0;
 
@@ -858,7 +836,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool ContainsAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public bool ContainsAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.Length > 0
             && source.IndexOfAny(values, comparer) >= 0;
 
@@ -868,7 +846,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool ContainsAny(ReadOnlySpan<char> values, StringComparison comparison)
+        public bool ContainsAny(IEnumerable<char> values, StringComparison comparison)
             => source.Length > 0
             && source.IndexOfAny(values, comparison) >= 0;
 
@@ -879,7 +857,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public bool StartsWithAny(ReadOnlySpan<char> values)
+        public bool StartsWithAny(IEnumerable<char> values)
             => source.Length > 0
             && source.IndexOfAny(values) == 0;
 
@@ -889,7 +867,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool StartsWithAny(ReadOnlySpan<char> values, bool ignoreCase)
+        public bool StartsWithAny(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.IndexOfAny(values, ignoreCase) == 0;
 
@@ -899,7 +877,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool StartsWithAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public bool StartsWithAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.Length > 0
             && source.IndexOfAny(values, comparer) == 0;
 
@@ -909,7 +887,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool StartsWithAny(ReadOnlySpan<char> values, StringComparison comparison)
+        public bool StartsWithAny(IEnumerable<char> values, StringComparison comparison)
             => source.Length > 0
             && source.IndexOfAny(values, comparison) == 0;
 
@@ -920,7 +898,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public bool EndsWithAny(ReadOnlySpan<char> values)
+        public bool EndsWithAny(IEnumerable<char> values)
             => source.Length > 0
             && source.LastIndexOfAny(values) == source.Length - 1;
 
@@ -930,7 +908,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool EndsWithAny(ReadOnlySpan<char> values, bool ignoreCase)
+        public bool EndsWithAny(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.LastIndexOfAny(values, ignoreCase) == source.Length - 1;
 
@@ -940,7 +918,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool EndsWithAny(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public bool EndsWithAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.Length > 0
             && source.LastIndexOfAny(values, comparer) == source.Length - 1;
 
@@ -950,29 +928,9 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool EndsWithAny(ReadOnlySpan<char> values, StringComparison comparison)
+        public bool EndsWithAny(IEnumerable<char> values, StringComparison comparison)
             => source.Length > 0
             && source.LastIndexOfAny(values, comparison) == source.Length - 1;
-
-        // ------------------------------------------------
-
-        /// <summary>
-        /// Removes from this instance all leading ocurrences of blank-alike characters.
-        /// </summary>
-        /// <returns></returns>
-        public StringBuilder TrimStart() => source.TrimStartAny(string.BLANKS);
-
-        /// <summary>
-        /// Removes from this instance all trailing ocurrences of blank-alike characters.
-        /// </summary>
-        /// <returns></returns>
-        public StringBuilder TrimEnd() => source.TrimEndAny(string.BLANKS);
-
-        /// <summary>
-        /// Removes from this instance all leading and trailing ocurrences of blank-alike characters.
-        /// </summary>
-        /// <returns></returns>
-        public StringBuilder Trim() => source.TrimAny(string.BLANKS);
 
         // ------------------------------------------------
 
@@ -982,7 +940,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <returns></returns>
         public StringBuilder TrimStartAny(
-            ReadOnlySpan<char> values) => source.TrimStartAny(values, ignoreCase: false);
+            IEnumerable<char> values) => source.TrimStartAny(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all leading ocurrences of any of the given values.
@@ -991,7 +949,7 @@ public static partial class StringBuilderExtensions
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public StringBuilder TrimStartAny(
-            ReadOnlySpan<char> values, bool ignoreCase)
+            IEnumerable<char> values, bool ignoreCase)
             => source.TrimStartAny(values, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -1001,8 +959,9 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public StringBuilder TrimStartAny(
-            ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
+            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
 
             while (source.Length > 0)
@@ -1027,7 +986,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public StringBuilder TrimStartAny(
-            ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.TrimStartAny(values, char.CharEquality(comparer));
 
         /// <summary>
@@ -1037,7 +996,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public StringBuilder TrimStartAny(
-            ReadOnlySpan<char> values, StringComparison comparison)
+            IEnumerable<char> values, StringComparison comparison)
             => source.TrimStartAny(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
@@ -1048,7 +1007,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <returns></returns>
         public StringBuilder TrimEndAny(
-            ReadOnlySpan<char> values) => source.TrimEndAny(values, ignoreCase: false);
+            IEnumerable<char> values) => source.TrimEndAny(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all trailing ocurrences of any of the given values.
@@ -1057,7 +1016,7 @@ public static partial class StringBuilderExtensions
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public StringBuilder TrimEndAny(
-            ReadOnlySpan<char> values, bool ignoreCase)
+            IEnumerable<char> values, bool ignoreCase)
             => source.TrimEndAny(values, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -1066,8 +1025,9 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEndAny(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public StringBuilder TrimEndAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
+            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
 
             while (source.Length > 0)
@@ -1092,7 +1052,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public StringBuilder TrimEndAny(
-            ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.TrimEndAny(values, char.CharEquality(comparer));
 
         /// <summary>
@@ -1102,7 +1062,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public StringBuilder TrimEndAny(
-            ReadOnlySpan<char> values, StringComparison comparison)
+            IEnumerable<char> values, StringComparison comparison)
             => source.TrimEndAny(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
@@ -1114,7 +1074,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <returns></returns>
         public StringBuilder TrimAny(
-            ReadOnlySpan<char> values) => source.TrimStartAny(values).TrimEndAny(values);
+            IEnumerable<char> values) => source.TrimStartAny(values).TrimEndAny(values);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of any of the given
@@ -1124,7 +1084,7 @@ public static partial class StringBuilderExtensions
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public StringBuilder TrimAny(
-            ReadOnlySpan<char> values, bool ignoreCase)
+            IEnumerable<char> values, bool ignoreCase)
             => source.TrimStartAny(values, ignoreCase).TrimEndAny(values, ignoreCase);
 
         /// <summary>
@@ -1135,7 +1095,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public StringBuilder TrimAny(
-            ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            IEnumerable<char> values, IEqualityComparer<char> comparer)
             => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
 
         /// <summary>
@@ -1146,7 +1106,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparer"></param>
         /// <returns></returns>
         public StringBuilder TrimAny(
-            ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+            IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
 
         /// <summary>
@@ -1157,7 +1117,7 @@ public static partial class StringBuilderExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public StringBuilder TrimAny(
-            ReadOnlySpan<char> values, StringComparison comparison)
+            IEnumerable<char> values, StringComparison comparison)
             => source.TrimStartAny(values, comparison).TrimEndAny(values, comparison);
 
         // ------------------------------------------------
@@ -1167,7 +1127,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public int IndexOfAnyExcept(ReadOnlySpan<char> values)
+        public int IndexOfAnyExcept(IEnumerable<char> values)
             => source.IndexOfAnyExcept(values, ignoreCase: false);
 
         /// <summary>
@@ -1176,7 +1136,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int IndexOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        public int IndexOfAnyExcept(IEnumerable<char> values, bool ignoreCase)
         {
             var comparer = char.CharEquality(ignoreCase);
             return source.IndexOfAnyExcept(values, comparer);
@@ -1188,7 +1148,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int IndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public int IndexOfAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
@@ -1213,7 +1173,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int IndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public int IndexOfAnyExcept(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             var xcomparer = char.CharEquality(comparer);
             return source.IndexOfAnyExcept(values, xcomparer);
@@ -1225,7 +1185,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int IndexOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        public int IndexOfAnyExcept(IEnumerable<char> values, StringComparison comparison)
         {
             var comparer = char.CharEquality(comparison);
             return source.IndexOfAnyExcept(values, comparer);
@@ -1238,7 +1198,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values)
+        public int LastIndexOfAnyExcept(IEnumerable<char> values)
             => source.LastIndexOfAnyExcept(values, ignoreCase: false);
 
         /// <summary>
@@ -1247,7 +1207,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        public int LastIndexOfAnyExcept(IEnumerable<char> values, bool ignoreCase)
         {
             var comparer = char.CharEquality(ignoreCase);
             return source.LastIndexOfAnyExcept(values, comparer);
@@ -1259,7 +1219,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public int LastIndexOfAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
@@ -1284,7 +1244,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public int LastIndexOfAnyExcept(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             var xcomparer = char.CharEquality(comparer);
             return source.LastIndexOfAnyExcept(values, xcomparer);
@@ -1296,7 +1256,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        public int LastIndexOfAnyExcept(IEnumerable<char> values, StringComparison comparison)
         {
             var comparer = char.CharEquality(comparison);
             return source.LastIndexOfAnyExcept(values, comparer);
@@ -1309,7 +1269,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values)
+        public List<int> IndexesOfAnyExcept(IEnumerable<char> values)
             => source.IndexesOfAnyExcept(values, ignoreCase: false);
 
         /// <summary>
@@ -1318,7 +1278,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        public List<int> IndexesOfAnyExcept(IEnumerable<char> values, bool ignoreCase)
         {
             var comparer = char.CharEquality(ignoreCase);
             return source.IndexesOfAnyExcept(values, comparer);
@@ -1330,7 +1290,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public List<int> IndexesOfAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
@@ -1356,7 +1316,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public List<int> IndexesOfAnyExcept(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             var temp = char.CharEquality(comparer);
             return source.IndexesOfAnyExcept(values, temp);
@@ -1368,11 +1328,13 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        public List<int> IndexesOfAnyExcept(IEnumerable<char> values, StringComparison comparison)
         {
             var temp = char.CharEquality(comparison);
             return source.IndexesOfAnyExcept(values, temp);
         }
+
+
 
         // ------------------------------------------------
 
@@ -1381,7 +1343,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public bool ContainsAnyExcept(ReadOnlySpan<char> values)
+        public bool ContainsAnyExcept(IEnumerable<char> values)
             => source.Length > 0
             && source.IndexOfAnyExcept(values) >= 0;
 
@@ -1391,7 +1353,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool ContainsAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        public bool ContainsAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, ignoreCase) >= 0;
 
@@ -1401,7 +1363,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool ContainsAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public bool ContainsAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, comparer) >= 0;
 
@@ -1411,7 +1373,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool ContainsAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public bool ContainsAnyExcept(IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, comparer) >= 0;
 
@@ -1421,7 +1383,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool ContainsAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        public bool ContainsAnyExcept(IEnumerable<char> values, StringComparison comparison)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, comparison) >= 0;
 
@@ -1432,7 +1394,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public bool StartsWithAnyExcept(ReadOnlySpan<char> values)
+        public bool StartsWithAnyExcept(IEnumerable<char> values)
             => source.Length > 0
             && source.IndexOfAnyExcept(values) == 0;
 
@@ -1442,7 +1404,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        public bool StartsWithAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, ignoreCase) == 0;
 
@@ -1452,7 +1414,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public bool StartsWithAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, comparer) == 0;
 
@@ -1462,7 +1424,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public bool StartsWithAnyExcept(IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, comparer) == 0;
 
@@ -1472,7 +1434,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        public bool StartsWithAnyExcept(IEnumerable<char> values, StringComparison comparison)
             => source.Length > 0
             && source.IndexOfAnyExcept(values, comparison) == 0;
 
@@ -1483,7 +1445,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="values"></param>
         /// <returns></returns>
-        public bool EndsWithAnyExcept(ReadOnlySpan<char> values)
+        public bool EndsWithAnyExcept(IEnumerable<char> values)
             => source.Length > 0
             && source.LastIndexOfAnyExcept(values) == source.Length - 1;
 
@@ -1493,7 +1455,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+        public bool EndsWithAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.Length > 0
             && source.LastIndexOfAnyExcept(values, ignoreCase) == source.Length - 1;
 
@@ -1503,7 +1465,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        public bool EndsWithAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
             => source.Length > 0
             && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
 
@@ -1513,7 +1475,7 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        public bool EndsWithAnyExcept(IEnumerable<char> values, IEqualityComparer<string> comparer)
             => source.Length > 0
             && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
 
@@ -1523,9 +1485,8 @@ public static partial class StringBuilderExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+        public bool EndsWithAnyExcept(IEnumerable<char> values, StringComparison comparison)
             => source.Length > 0
             && source.LastIndexOfAnyExcept(values, comparison) == source.Length - 1;
- */
     }
 }
