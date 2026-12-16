@@ -12,22 +12,22 @@ public partial class Test_StringBuilderExtensions
     {
         var source = new StringBuilder();
         var other = "".AsSpan();
-        Assert.True(source.Equals(other));
-        Assert.True(source.Equals(other, ignoreCase: true));
-        Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
-        Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
+        Assert.True(source.SequenceEquals(other));
+        Assert.True(source.SequenceEqual(other, ignoreCase: true));
+        Assert.True(source.SequenceEqual(other, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.SequenceEqual(other, StringComparison.OrdinalIgnoreCase));
 
         source = new StringBuilder("abc");
         other = "ABC".AsSpan();
         Assert.False(source.Equals(other));
-        Assert.False(source.Equals(other, ignoreCase: false));
-        Assert.False(source.Equals(other, StringComparer.Ordinal));
-        Assert.False(source.Equals(other, StringComparison.Ordinal));
+        Assert.False(source.SequenceEqual(other, ignoreCase: false));
+        Assert.False(source.SequenceEqual(other, StringComparer.Ordinal));
+        Assert.False(source.SequenceEqual(other, StringComparison.Ordinal));
 
         Assert.False(source.Equals(other));
-        Assert.True(source.Equals(other, ignoreCase: true));
-        Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
-        Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
+        Assert.True(source.SequenceEqual(other, ignoreCase: true));
+        Assert.True(source.SequenceEqual(other, StringComparer.OrdinalIgnoreCase));
+        Assert.True(source.SequenceEqual(other, StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -35,21 +35,21 @@ public partial class Test_StringBuilderExtensions
     {
         var source = new StringBuilder();
         var other = "".AsSpan();
-        Assert.IsZero(source.Compare(other));
-        Assert.IsZero(source.Compare(other, ignoreCase: true));
-        Assert.IsZero(source.Compare(other, StringComparer.OrdinalIgnoreCase));
-        Assert.IsZero(source.Compare(other, StringComparison.OrdinalIgnoreCase));
+        Assert.IsZero(source.CompareTo(other));
+        Assert.IsZero(source.CompareTo(other, ignoreCase: true));
+        Assert.IsZero(source.CompareTo(other, StringComparer.OrdinalIgnoreCase));
+        Assert.IsZero(source.CompareTo(other, StringComparison.OrdinalIgnoreCase));
 
         source = new StringBuilder("abc");
         other = "ABC".AsSpan();
-        Assert.IsNegative(source.Compare(other));
-        Assert.IsNegative(source.Compare(other, ignoreCase: false));
-        Assert.IsPositive(source.Compare(other, StringComparer.Ordinal));
-        Assert.IsPositive(source.Compare(other, StringComparison.Ordinal));
+        Assert.IsNegative(source.CompareTo(other));
+        Assert.IsNegative(source.CompareTo(other, ignoreCase: false));
+        Assert.IsPositive(source.CompareTo(other, StringComparer.Ordinal));
+        Assert.IsPositive(source.CompareTo(other, StringComparison.Ordinal));
 
-        Assert.IsZero(source.Compare(other, ignoreCase: true));
-        Assert.IsZero(source.Compare(other, StringComparer.OrdinalIgnoreCase));
-        Assert.IsZero(source.Compare(other, StringComparison.OrdinalIgnoreCase));
+        Assert.IsZero(source.CompareTo(other, ignoreCase: true));
+        Assert.IsZero(source.CompareTo(other, StringComparer.OrdinalIgnoreCase));
+        Assert.IsZero(source.CompareTo(other, StringComparison.OrdinalIgnoreCase));
     }
 
     // ----------------------------------------------------
@@ -620,71 +620,34 @@ public partial class Test_StringBuilderExtensions
 // ========================================================
 public partial class Test_StringBuilderExtensions
 {
-    /*
-    TODO StringBuilderEx: [Fact] public static void Test_AddRange_Span()
+    [Fact]
+    public static void Test_AddRange_Span()
     {
         var source = new StringBuilder();
-        var values = ROSpanInt();
-        var result = source.AddRange(values);
-        Assert.NotSame(source, result);
-        Assert.True(result.IsEmpty);
+        var value = "".AsSpan();
+        Assert.Equal("", source.Append(value).ToString());
 
-        source = new StringBuilder(1, 2);
-        values = ArrayInt(3, 4);
-        result = source.AddRange(values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [1, 2, 3, 4]);
+        source = new StringBuilder("abc");
+        value = "xy";
+        Assert.Equal("abcxy", source.Append(value).ToString());
     }
 
-    // ----------------------------------------------------
-
-    TODO StringBuilderEx: [Fact] public static void Test_InsertRange_Span()
+    [Fact]
+    public static void Test_InsertRange_Span()
     {
-        var source = new StringBuilder();
-        var values = ROSpanInt();
-        var result = source.InsertRange(0, values);
-        Assert.NotSame(source, result);
-        Assert.True(result.IsEmpty);
+        var source = new StringBuilder("abc");
+        var value = "".AsSpan();
+        Assert.Equal("abc", source.Insert(1, value).ToString());
 
-        source = new StringBuilder(1, 2);
-        values = ArrayInt(3, 4);
-        result = source.InsertRange(0, values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [3, 4, 1, 2]);
-
-        result = source.InsertRange(1, values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [1, 3, 4, 2]);
-
-        result = source.InsertRange(2, values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [1, 2, 3, 4]);
+        value = "xy";
+        Assert.Equal("axybc", source.Insert(1, value).ToString());
     }
 
-    // ----------------------------------------------------
-
-    TODO StringBuilderEx: [Fact] public static void Test_Remove_Range_Span()
+    [Fact]
+    public static void Test_RemoveRange_Span()
     {
-        var source = new StringBuilder();
-        var values = ROSpanInt();
-        var result = source.Remove(values);
-        Assert.NotSame(source, result);
-        Assert.True(result.IsEmpty);
-
-        source = new StringBuilder([1, 8, 9, 2, 3, 8, 9, 4]);
-        values = ROSpanInt(8, 9);
-
-        result = source.Remove(values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [1, 2, 3, 8, 9, 4]);
-
-        result = source.RemoveLast(values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [1, 8, 9, 2, 3, 4]);
-
-        result = source.RemoveAll(values);
-        Assert.NotSame(source, result);
-        Assert.True(result is [1, 2, 3, 4]);
+        var source = new StringBuilder("abc");
+        var value = "".AsSpan();
+        Assert.Equal("a", source.Remove(1, 2).ToString());
     }
-     */
 }

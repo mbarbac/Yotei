@@ -13,9 +13,17 @@ public static partial class StringBuilderExtensions
         /// Determines if this instance contains the same value as the other given one.
         /// </summary>
         /// <param name="other"></param>
+        /// <returns></returns>
+        public bool SequenceEquals(
+            ReadOnlySpan<char> other) => source.SequenceEqual(other, ignoreCase: false);
+
+        /// <summary>
+        /// Determines if this instance contains the same value as the other given one.
+        /// </summary>
+        /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool Equals(ReadOnlySpan<char> other, bool ignoreCase)
+        public bool SequenceEqual(ReadOnlySpan<char> other, bool ignoreCase)
             => source.ToString().Equals(other.ToString(), ignoreCase);
 
         /// <summary>
@@ -24,7 +32,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool Equals(ReadOnlySpan<char> other, StringComparer comparer)
+        public bool SequenceEqual(ReadOnlySpan<char> other, IEqualityComparer<string> comparer)
             => source.ToString().Equals(other.ToString(), comparer);
 
         /// <summary>
@@ -33,7 +41,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool Equals(ReadOnlySpan<char> other, StringComparison comparison)
+        public bool SequenceEqual(ReadOnlySpan<char> other, StringComparison comparison)
             => source.ToString().Equals(other.ToString(), comparison);
 
         // ------------------------------------------------
@@ -47,7 +55,7 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <param name="other"></param>
         /// <returns></returns>
-        public int Compare(ReadOnlySpan<char> other)
+        public int CompareTo(ReadOnlySpan<char> other)
             => source.ToString().Compare(other.ToString());
 
         /// <summary>
@@ -60,7 +68,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int Compare(ReadOnlySpan<char> other, bool ignoreCase)
+        public int CompareTo(ReadOnlySpan<char> other, bool ignoreCase)
             => source.ToString().Compare(other.ToString(), ignoreCase);
 
         /// <summary>
@@ -73,7 +81,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int Compare(ReadOnlySpan<char> other, IComparer<string> comparer)
+        public int CompareTo(ReadOnlySpan<char> other, IComparer<string> comparer)
             => comparer.Compare(source.ToString(), other.ToString());
 
         /// <summary>
@@ -86,7 +94,7 @@ public static partial class StringBuilderExtensions
         /// <param name="other"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int Compare(ReadOnlySpan<char> other, StringComparison comparison)
+        public int CompareTo(ReadOnlySpan<char> other, StringComparison comparison)
             => source.ToString().Compare(other.ToString(), comparison);
 
         // ------------------------------------------------
@@ -121,7 +129,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i <= max; i++)
             {
                 var temp = source.ToString(i, other.Length);
-                if (temp.Equals(target, ignoreCase)) return i;
+                if (temp.SequenceEquals(target, ignoreCase)) return i;
             }
             return -1;
 #else
@@ -162,7 +170,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i <= max; i++)
             {
                 var temp = source.ToString(i, other.Length);
-                if (comparer.Equals(temp, target)) return i;
+                if (comparer.SequenceEquals(temp, target)) return i;
             }
             return -1;
 #else
@@ -201,7 +209,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i <= max; i++)
             {
                 var temp = source.ToString(i, other.Length);
-                if (temp.Equals(target, comparison)) return i;
+                if (temp.SequenceEquals(target, comparison)) return i;
             }
             return -1;
 #else
@@ -251,7 +259,7 @@ public static partial class StringBuilderExtensions
             for (int i = max; i >= 0; i--)
             {
                 var temp = source.ToString(i, other.Length);
-                if (temp.Equals(target, ignoreCase)) return i;
+                if (temp.SequenceEquals(target, ignoreCase)) return i;
             }
             return -1;
 #else
@@ -292,7 +300,7 @@ public static partial class StringBuilderExtensions
             for (int i = max; i >= 0; i--)
             {
                 var temp = source.ToString(i, other.Length);
-                if (comparer.Equals(temp, target)) return i;
+                if (comparer.SequenceEquals(temp, target)) return i;
             }
             return -1;
 #else
@@ -331,7 +339,7 @@ public static partial class StringBuilderExtensions
             for (int i = max; i >= 0; i--)
             {
                 var temp = source.ToString(i, other.Length);
-                if (temp.Equals(target, comparison)) return i;
+                if (temp.SequenceEquals(target, comparison)) return i;
             }
             return -1;
 #else
@@ -382,7 +390,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i <= max; i++)
             {
                 var temp = source.ToString(i, other.Length);
-                if (temp.Equals(target, ignoreCase))
+                if (temp.SequenceEquals(target, ignoreCase))
                 {
                     nums.Add(i);
                     i += other.Length - 1;
@@ -430,7 +438,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i <= max; i++)
             {
                 var temp = source.ToString(i, other.Length);
-                if (comparer.Equals(temp, target))
+                if (comparer.SequenceEquals(temp, target))
                 {
                     nums.Add(i);
                     i += other.Length - 1;
@@ -476,7 +484,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i <= max; i++)
             {
                 var temp = source.ToString(i, other.Length);
-                if (temp.Equals(target, comparison))
+                if (temp.SequenceEquals(target, comparison))
                 {
                     nums.Add(i);
                     i += other.Length - 1;
