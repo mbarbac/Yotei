@@ -122,8 +122,11 @@ public static partial class CharExtensions
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int Compare(char x, char y)
         {
-            string xs = new([x]);
-            string ys = new([y]);
+            //string xs = new([x]);
+            //string ys = new([y]);
+
+            var xs = x < 128 ? AsciiStrings[x] : x.ToString();
+            var ys = y < 128 ? AsciiStrings[y] : y.ToString();
             return string.Compare(xs, ys, IgnoreCase);
         }
     }
@@ -138,8 +141,11 @@ public static partial class CharExtensions
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int Compare(char x, char y)
         {
-            string xs = new([x]);
-            string ys = new([y]);
+            //string xs = new([x]);
+            //string ys = new([y]);
+
+            var xs = x < 128 ? AsciiStrings[x] : x.ToString();
+            var ys = y < 128 ? AsciiStrings[y] : y.ToString();
             return Comparer.Compare(xs, ys);
         }
     }

@@ -111,12 +111,15 @@ public static partial class CharExtensions
     readonly struct EqualityByIgnoreCase(bool ignoreCase) : IEqualityComparer<char>
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(char x, char y) => ignoreCase
-            ? char.ToLower(x) == char.ToLower(y)
-            : x == y;
+        public bool Equals(char x, char y)
+        {
+            return ignoreCase
+                ? char.ToLowerInvariant(x) == char.ToLowerInvariant(y)
+                : x == y;
+        }
 
         public int GetHashCode(char obj) => ignoreCase
-            ? char.ToLower(obj).GetHashCode()
+            ? char.ToLowerInvariant(obj).GetHashCode()
             : obj.GetHashCode();
     }
 

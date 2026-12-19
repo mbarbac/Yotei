@@ -45,7 +45,9 @@ public static partial class StringExtensions
         /// <summary>
         /// A non-authoritative collection of blank-alike string characters.
         /// </summary>
-        public static ReadOnlySpan<char> BLANKS => _BLANKS;// ------------------------------------------------
+        public static ReadOnlySpan<char> BLANKS => _BLANKS;
+        
+        // ------------------------------------------------
 
         /// <summary>
         /// Returns a new string with all the diacritic marks removed.
