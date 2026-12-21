@@ -28,6 +28,8 @@ public partial class Test_StringBuilderExtensions
         Assert.Equal("xxx", result.ToString());
     }
 
+    // ----------------------------------------------------
+
     [Fact]
     public static void Test_Enumerate()
     {
