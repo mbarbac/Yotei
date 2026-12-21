@@ -57,7 +57,7 @@ public static partial class StringBuilderExtensions
             var xsource = source.ToString();
             return xsource.Equals(values, comparison);
         }
-        
+
         // ------------------------------------------------
 
         /// <summary>
@@ -209,7 +209,7 @@ public static partial class StringBuilderExtensions
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.IndexOf(values, char.CharEquality(comparer));
-        }        
+        }
 
         /// <summary>
         /// Returns the index of the first ocurrence of the given sequence of values.
@@ -716,7 +716,7 @@ public static partial class StringBuilderExtensions
             for (int i = 0; i < source.Length; i++)
                 foreach (var value in values)
                     if (comparer.Equals(source[i], value)) return i;
-            
+
             return -1;
         }
 
@@ -1213,5 +1213,514 @@ public static partial class StringBuilderExtensions
         /// </summary>
         /// <returns></returns>
         public StringBuilder Trim() => source.TrimAny(string.BLANKS);
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(
+            ReadOnlySpan<char> values) => source.IndexOfAnyExcept(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.IndexOfAnyExcept(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            for (int i = 0; i < source.Length; i++)
+            {
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(source[i], value))
+                {
+                    match = true;
+                    break;
+                }
+                if (!match) return i;
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.IndexOfAnyExcept(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Returns the index of the first ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int IndexOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.IndexOfAnyExcept(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(
+            ReadOnlySpan<char> values) => source.LastIndexOfAnyExcept(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.LastIndexOfAnyExcept(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            for (int i = source.Length - 1; i >= 0; i--)
+            {
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(source[i], value))
+                {
+                    match = true;
+                    break;
+                }
+                if (!match) return i;
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.LastIndexOfAnyExcept(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Returns the index of the last ocurrence of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public int LastIndexOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.LastIndexOfAnyExcept(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns the indexes of all ocurrences of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(
+            ReadOnlySpan<char> values) => source.IndexesOfAnyExcept(values, ignoreCase: false);
+
+        /// <summary>
+        /// Returns the indexes of all ocurrences of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.IndexesOfAnyExcept(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Returns the indexes of all ocurrences of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+
+            List<int> nums = [];
+            for (int i = 0; i < source.Length; i++)
+            {
+                var match = false;
+
+                foreach (var value in values) if (comparer.Equals(source[i], value))
+                {
+                    match = true;
+                    break;
+                }
+                if (!match) nums.Add(i);
+            }
+
+            return nums;
+        }
+
+        /// <summary>
+        /// Returns the indexes of all ocurrences of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.IndexesOfAnyExcept(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Returns the indexes of all ocurrences of any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public List<int> IndexesOfAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.IndexesOfAnyExcept(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(
+            ReadOnlySpan<char> values) => source.ContainsAnyExcept(values, false);
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.ContainsAnyExcept(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparer) >= 0;
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.ContainsAnyExcept(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Determines if this instance contains any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool ContainsAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.ContainsAnyExcept(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(
+            ReadOnlySpan<char> values) => source.StartsWithAnyExcept(values, false);
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.StartsWithAnyExcept(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.IndexOfAnyExcept(values, comparer) == 0;
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.StartsWithAnyExcept(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Determines if this instance starts with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool StartsWithAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.StartsWithAnyExcept(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(
+            ReadOnlySpan<char> values) => source.EndsWithAnyExcept(values, false);
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.EndsWithAnyExcept(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+            => source.Length > 0
+            && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.EndsWithAnyExcept(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Determines if this instance ends with any value except the given ones.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public bool EndsWithAnyExcept(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.EndsWithAnyExcept(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(
+            ReadOnlySpan<char> values) => source.Remove(values, false);
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.Remove(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            var index = source.IndexOf(values, comparer);
+            if (index >= 0) source.Remove(index, values.Length);
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.Remove(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder Remove(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.Remove(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(
+            ReadOnlySpan<char> values) => source.RemoveLast(values, false);
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.RemoveLast(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            var index = source.LastIndexOf(values, comparer);
+            if (index >= 0) source.Remove(index, values.Length);
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.RemoveLast(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Removes from this instance the last ocurrence of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveLast(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.RemoveLast(values, char.CharEquality(comparison));
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance all ocurrences of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(
+            ReadOnlySpan<char> values) => source.RemoveAll(values, false);
+
+        /// <summary>
+        /// Removes from this instance all ocurrences of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="ignoreCase"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(ReadOnlySpan<char> values, bool ignoreCase)
+            => source.RemoveAll(values, char.CharEquality(ignoreCase));
+
+        /// <summary>
+        /// Removes from this instance all ocurrences of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(ReadOnlySpan<char> values, IEqualityComparer<char> comparer)
+        {
+            while (source.Length > 0)
+            {
+                var index = source.IndexOf(values, comparer);
+                if (index >= 0) source.Remove(index, values.Length);
+                else break;
+            }
+            return source;
+        }
+
+        /// <summary>
+        /// Removes from this instance all ocurrences of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparer"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(ReadOnlySpan<char> values, IEqualityComparer<string> comparer)
+        {
+            ArgumentNullException.ThrowIfNull(comparer);
+            return source.RemoveAll(values, char.CharEquality(comparer));
+        }
+
+        /// <summary>
+        /// Removes from this instance all ocurrences of the given sequence of values.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="comparison"></param>
+        /// <returns></returns>
+        public StringBuilder RemoveAll(ReadOnlySpan<char> values, StringComparison comparison)
+            => source.RemoveAll(values, char.CharEquality(comparison));
     }
 }

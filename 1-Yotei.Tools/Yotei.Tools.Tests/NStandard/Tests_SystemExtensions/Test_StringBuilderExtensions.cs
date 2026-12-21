@@ -335,6 +335,22 @@ public partial class Test_StringBuilderExtensions
 public partial class Test_StringExtensions
 {
     [Fact]
+    public static void Test_Add_Value()
+    {
+        var value = 'x';
+        var source = new StringBuilder(); Assert.Equal("x", source.Append(value).ToString());
+        source = new("ab"); Assert.Equal("abx", source.Append(value).ToString());
+    }
+
+    [Fact]
+    public static void Test_Insert_Value()
+    {
+        var value = 'x';
+        var source = new StringBuilder(); Assert.Equal("x", source.Insert(0, value).ToString());
+        source = new("ab"); Assert.Equal("abx", source.Insert(2, value).ToString());
+    }
+
+    [Fact]
     public static void Test_Remove_Value()
     {
         var value = 'X';        

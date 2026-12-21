@@ -531,20 +531,173 @@ public partial class Test_StringExtensions
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringBuilderEx: [Fact] public static void Test_IndexOfAnyExcept_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_LastIndexOfAnyExcept_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_IndexesOfAnyExcept_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_ContainsAnyExcept_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_StartsWithAnyExcept_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_EndsWithAnyExcept_Span() { }
+    [Fact]
+    public static void Test_IndexOfAnyExcept_Span()
+    {
+        var source = new StringBuilder();
+        var values = "".AsSpan();
+        Assert.Equal(-1, source.IndexOfAnyExcept(values));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, ignoreCase: true));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, char.CharEquality()));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(-1, source.IndexOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+
+        source = new StringBuilder("xyab");
+        values = "XY";
+        Assert.Equal(0, source.IndexOfAnyExcept(values));
+        Assert.Equal(2, source.IndexOfAnyExcept(values, ignoreCase: true));
+        Assert.Equal(0, source.IndexOfAnyExcept(values, char.CharEquality()));
+        Assert.Equal(2, source.IndexOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(2, source.IndexOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_LastIndexOfAnyExcept_Span()
+    {
+        var source = new StringBuilder();
+        var values = "".AsSpan();
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, ignoreCase: true));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, char.CharEquality()));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(-1, source.LastIndexOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+
+        source = new StringBuilder("abxy");
+        values = "XY";
+        Assert.Equal(3, source.LastIndexOfAnyExcept(values));
+        Assert.Equal(1, source.LastIndexOfAnyExcept(values, ignoreCase: true));
+        Assert.Equal(3, source.LastIndexOfAnyExcept(values, char.CharEquality()));
+        Assert.Equal(1, source.LastIndexOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal(1, source.LastIndexOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_IndexesOfAnyExcept_Span()
+    {
+        var source = new StringBuilder();
+        var values = "".AsSpan();
+        Assert.SameSequence([], source.IndexesOfAnyExcept(values));
+        Assert.SameSequence([], source.IndexesOfAnyExcept(values, ignoreCase: true));
+        Assert.SameSequence([], source.IndexesOfAnyExcept(values, char.CharEquality()));
+        Assert.SameSequence([], source.IndexesOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([], source.IndexesOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+
+        source = new StringBuilder("xayb");
+        values = "XY";
+        Assert.SameSequence([0, 1, 2, 3], source.IndexesOfAnyExcept(values));
+        Assert.SameSequence([1, 3], source.IndexesOfAnyExcept(values, ignoreCase: true));
+        Assert.SameSequence([0, 1, 2, 3], source.IndexesOfAnyExcept(values, char.CharEquality()));
+        Assert.SameSequence([1, 3], source.IndexesOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.SameSequence([1, 3], source.IndexesOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_ContainsAnyExcept_Span()
+    {
+        var source = new StringBuilder();
+        var values = "".AsSpan();
+        Assert.False(source.ContainsAnyExcept(values));
+        Assert.False(source.ContainsAnyExcept(values, ignoreCase: true));
+        Assert.False(source.ContainsAnyExcept(values, char.CharEquality()));
+        Assert.False(source.ContainsAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.ContainsAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+
+        source = new StringBuilder("xyxy");
+        values = "XY";
+        Assert.True(source.ContainsAnyExcept(values));
+        Assert.False(source.ContainsAnyExcept(values, ignoreCase: true));
+        Assert.True(source.ContainsAnyExcept(values, char.CharEquality()));
+        Assert.False(source.ContainsAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.ContainsAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_StartsWithAnyExcept_Span()
+    {
+        var source = new StringBuilder();
+        var values = "".AsSpan();
+        Assert.False(source.StartsWithAnyExcept(values));
+        Assert.False(source.StartsWithAnyExcept(values, ignoreCase: true));
+        Assert.False(source.StartsWithAnyExcept(values, char.CharEquality()));
+        Assert.False(source.StartsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.StartsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+
+        source = new StringBuilder("yxab");
+        values = "XY";
+        Assert.True(source.StartsWithAnyExcept(values));
+        Assert.False(source.StartsWithAnyExcept(values, ignoreCase: true));
+        Assert.True(source.StartsWithAnyExcept(values, char.CharEquality()));
+        Assert.False(source.StartsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.StartsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_EndsWithAnyExcept_Span()
+    {
+        var source = new StringBuilder();
+        var values = "".AsSpan();
+        Assert.False(source.EndsWithAnyExcept(values));
+        Assert.False(source.EndsWithAnyExcept(values, ignoreCase: true));
+        Assert.False(source.EndsWithAnyExcept(values, char.CharEquality()));
+        Assert.False(source.EndsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.EndsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+
+        source = new StringBuilder("abxy");
+        values = "XY";
+        Assert.True(source.EndsWithAnyExcept(values));
+        Assert.False(source.EndsWithAnyExcept(values, ignoreCase: true));
+        Assert.True(source.EndsWithAnyExcept(values, char.CharEquality()));
+        Assert.False(source.EndsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
+        Assert.False(source.EndsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
+    }
 }
 
 // ========================================================
 public partial class Test_StringExtensions
 {
-    // TODO StringBuilderEx: [Fact] public static void Test_AddRange_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_InsertRange_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_Remove_Range_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_RemoveLast_Range_Span() { }
-    // TODO StringBuilderEx: [Fact] public static void Test_RemoveAll_Range_Span() { }
+    [Fact] public static void Test_AddRange_Span()
+    {
+        var values = "x".AsSpan();
+        var source = new StringBuilder(); Assert.Equal("x", source.Append(values).ToString());
+        source = new("ab"); Assert.Equal("abx", source.Append(values).ToString());
+    }
+
+    [Fact] public static void Test_InsertRange_Span()
+    {
+        var values = "x".AsSpan();
+        var source = new StringBuilder(); Assert.Equal("x", source.Insert(0, values).ToString());
+        source = new("ab"); Assert.Equal("abx", source.Insert(2, values).ToString());
+    }
+
+    [Fact] public static void Test_Remove_Range_Span()
+    {
+        var value = "XY".AsSpan();
+        var source = new StringBuilder("axybxyc"); Assert.Equal("axybxyc", source.Remove(value).ToString());
+        source = new("axybxyc"); Assert.Equal("abxyc", source.Remove(value, ignoreCase: true).ToString());
+        source = new("axybxyc"); Assert.Equal("axybxyc", source.Remove(value, char.CharEquality()).ToString());
+        source = new("axybxyc"); Assert.Equal("abxyc", source.Remove(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("axybxyc"); Assert.Equal("abxyc", source.Remove(value, StringComparison.OrdinalIgnoreCase).ToString());
+    }
+
+    [Fact] public static void Test_RemoveLast_Range_Span()
+    {
+        var value = "XY".AsSpan();
+        var source = new StringBuilder("axybxyc"); Assert.Equal("axybxyc", source.RemoveLast(value).ToString());
+        source = new("axybxyc"); Assert.Equal("axybc", source.RemoveLast(value, ignoreCase: true).ToString());
+        source = new("axybxyc"); Assert.Equal("axybxyc", source.RemoveLast(value, char.CharEquality()).ToString());
+        source = new("axybxyc"); Assert.Equal("axybc", source.RemoveLast(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("axybxyc"); Assert.Equal("axybc", source.RemoveLast(value, StringComparison.OrdinalIgnoreCase).ToString());
+    }
+
+    [Fact] public static void Test_RemoveAll_Range_Span()
+    {
+        var value = "XY".AsSpan();
+        var source = new StringBuilder("axybxyc"); Assert.Equal("axybxyc", source.RemoveAll(value).ToString());
+        source = new("axybxyc"); Assert.Equal("abc", source.RemoveAll(value, ignoreCase: true).ToString());
+        source = new("axybxyc"); Assert.Equal("axybxyc", source.RemoveAll(value, char.CharEquality()).ToString());
+        source = new("axybxyc"); Assert.Equal("abc", source.RemoveAll(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("axybxyc"); Assert.Equal("abc", source.RemoveAll(value, StringComparison.OrdinalIgnoreCase).ToString());
+    }
 }
