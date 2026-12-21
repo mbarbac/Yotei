@@ -11,7 +11,7 @@ public partial class Test_StringBuilderExtensions
     public static void Test_IsEmpty()
     {
         var source = new StringBuilder(); Assert.True(source.IsEmpty);
-        source = new StringBuilder("abc"); Assert.False(source.IsEmpty);
+        source = new("abc"); Assert.False(source.IsEmpty);
     }
 
     [Fact]
@@ -22,7 +22,7 @@ public partial class Test_StringBuilderExtensions
         Assert.NotSame(source, result);
         Assert.True(result.IsEmpty);
 
-        source = new StringBuilder("xxx");
+        source = new("xxx");
         result = source.Clone();
         Assert.NotSame(source, result);
         Assert.Equal("xxx", result.ToString());
@@ -36,7 +36,7 @@ public partial class Test_StringBuilderExtensions
         foreach (var c in source) num++; Assert.Equal(0, num);
         Assert.False(source.AsEnumerable().Any());
 
-        source = new StringBuilder("abc");
+        source = new("abc");
         num = 0;
         foreach (var c in source) num++; Assert.Equal(3, num);
     }
@@ -47,7 +47,7 @@ public partial class Test_StringBuilderExtensions
         var source = new StringBuilder();
         Assert.False(source.AsEnumerable().Any());
 
-        source = new StringBuilder("abc");
+        source = new("abc");
         Assert.True(source.AsEnumerable().Any());
     }
 
@@ -64,16 +64,16 @@ public partial class Test_StringBuilderExtensions
         Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
         Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("ABC");
-        other = new StringBuilder("ABC");
+        source = new("ABC");
+        other = new("ABC");
         Assert.True(source.Equals(other));
         Assert.True(source.Equals(other, ignoreCase: true));
         Assert.True(source.Equals(other, char.CharEquality()));
         Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
         Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("abc");
-        other = new StringBuilder("ABC");
+        source = new("abc");
+        other = new("ABC");
         Assert.False(source.Equals(other));
         Assert.True(source.Equals(other, ignoreCase: true));
         Assert.False(source.Equals(other, char.CharEquality()));
@@ -97,16 +97,16 @@ public partial class Test_StringBuilderExtensions
         Assert.IsZero(source.Compare(other, StringComparer.OrdinalIgnoreCase));
         Assert.IsZero(source.Compare(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("ABC");
-        other = new StringBuilder("ABC");
+        source = new("ABC");
+        other = new("ABC");
         Assert.IsZero(source.Compare(other));
         Assert.IsZero(source.Compare(other, ignoreCase: true));
         Assert.IsZero(source.Compare(other, char.CharComparer()));
         Assert.IsZero(source.Compare(other, StringComparer.OrdinalIgnoreCase));
         Assert.IsZero(source.Compare(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("abc");
-        other = new StringBuilder("ABC");
+        source = new("abc");
+        other = new("ABC");
         Assert.IsNegative(source.Compare(other));
         Assert.IsZero(source.Compare(other, ignoreCase: true));
         Assert.IsPositive(source.Compare(other, char.CharComparer()));
@@ -117,16 +117,16 @@ public partial class Test_StringBuilderExtensions
         Assert.IsPositive(source.Compare(other, StringComparer.Ordinal));
         Assert.IsPositive(source.Compare(other, StringComparison.Ordinal));
 
-        source = new StringBuilder("AB");
-        other = new StringBuilder("ABC");
+        source = new("AB");
+        other = new("ABC");
         Assert.IsNegative(source.Compare(other));
         Assert.IsNegative(source.Compare(other, ignoreCase: true));
         Assert.IsNegative(source.Compare(other, char.CharComparer()));
         Assert.IsNegative(source.Compare(other, StringComparer.OrdinalIgnoreCase));
         Assert.IsNegative(source.Compare(other, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("ABCD");
-        other = new StringBuilder("ABC");
+        source = new("ABCD");
+        other = new("ABC");
         Assert.IsPositive(source.Compare(other));
         Assert.IsPositive(source.Compare(other, ignoreCase: true));
         Assert.IsPositive(source.Compare(other, char.CharComparer()));
@@ -147,7 +147,7 @@ public partial class Test_StringBuilderExtensions
         Assert.Equal(-1, source.IndexOf(value, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.IndexOf(value, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("axbxc");
+        source = new("axbxc");
         value = 'X';
         Assert.Equal(-1, source.IndexOf(value));
         Assert.Equal(1, source.IndexOf(value, ignoreCase: true));
@@ -167,7 +167,7 @@ public partial class Test_StringBuilderExtensions
         Assert.Equal(-1, source.LastIndexOf(value, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.LastIndexOf(value, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("axbxc");
+        source = new("axbxc");
         value = 'X';
         Assert.Equal(-1, source.LastIndexOf(value));
         Assert.Equal(3, source.LastIndexOf(value, ignoreCase: true));
@@ -187,7 +187,7 @@ public partial class Test_StringBuilderExtensions
         Assert.SameSequence([], source.IndexesOf(value, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([], source.IndexesOf(value, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("axbxc");
+        source = new("axbxc");
         value = 'X';
         Assert.SameSequence([], source.IndexesOf(value));
         Assert.SameSequence([1, 3], source.IndexesOf(value, ignoreCase: true));
@@ -207,7 +207,7 @@ public partial class Test_StringBuilderExtensions
         Assert.False(source.Contains(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.Contains(value, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("axbxc");
+        source = new("axbxc");
         value = 'X';
         Assert.False(source.Contains(value));
         Assert.True(source.Contains(value, ignoreCase: true));
@@ -227,7 +227,7 @@ public partial class Test_StringBuilderExtensions
         Assert.False(source.StartsWith(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.StartsWith(value, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("xab");
+        source = new("xab");
         value = 'X';
         Assert.False(source.StartsWith(value));
         Assert.True(source.StartsWith(value, ignoreCase: true));
@@ -247,7 +247,7 @@ public partial class Test_StringBuilderExtensions
         Assert.False(source.EndsWith(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("abx");
+        source = new("abx");
         value = 'X';
         Assert.False(source.EndsWith(value));
         Assert.True(source.EndsWith(value, ignoreCase: true));
@@ -269,17 +269,17 @@ public partial class Test_StringBuilderExtensions
         Assert.Equal("", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
         Assert.Equal("", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, ignoreCase: true).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, char.CharEquality()).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimStart(value).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimStart(value, ignoreCase: true).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimStart(value, char.CharEquality()).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder("xxabc"); Assert.Equal("xxabc", source.TrimStart(value).ToString());
-        source = new StringBuilder("xxabc"); Assert.Equal("abc", source.TrimStart(value, ignoreCase: true).ToString());
-        source = new StringBuilder("xxabc"); Assert.Equal("xxabc", source.TrimStart(value, char.CharEquality()).ToString());
-        source = new StringBuilder("xxabc"); Assert.Equal("abc", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = new StringBuilder("xxabc"); Assert.Equal("abc", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+        source = new("xxabc"); Assert.Equal("xxabc", source.TrimStart(value).ToString());
+        source = new("xxabc"); Assert.Equal("abc", source.TrimStart(value, ignoreCase: true).ToString());
+        source = new("xxabc"); Assert.Equal("xxabc", source.TrimStart(value, char.CharEquality()).ToString());
+        source = new("xxabc"); Assert.Equal("abc", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("xxabc"); Assert.Equal("abc", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
 
     [Fact]
@@ -293,17 +293,17 @@ public partial class Test_StringBuilderExtensions
         Assert.Equal("", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
         Assert.Equal("", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, ignoreCase: true).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, char.CharEquality()).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimEnd(value).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimEnd(value, ignoreCase: true).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimEnd(value, char.CharEquality()).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder("abcxx"); Assert.Equal("abcxx", source.TrimEnd(value).ToString());
-        source = new StringBuilder("abcxx"); Assert.Equal("abc", source.TrimEnd(value, ignoreCase: true).ToString());
-        source = new StringBuilder("abcxx"); Assert.Equal("abcxx", source.TrimEnd(value, char.CharEquality()).ToString());
-        source = new StringBuilder("abcxx"); Assert.Equal("abc", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = new StringBuilder("abcxx"); Assert.Equal("abc", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+        source = new("abcxx"); Assert.Equal("abcxx", source.TrimEnd(value).ToString());
+        source = new("abcxx"); Assert.Equal("abc", source.TrimEnd(value, ignoreCase: true).ToString());
+        source = new("abcxx"); Assert.Equal("abcxx", source.TrimEnd(value, char.CharEquality()).ToString());
+        source = new("abcxx"); Assert.Equal("abc", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("abcxx"); Assert.Equal("abc", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
 
     [Fact]
@@ -317,17 +317,17 @@ public partial class Test_StringBuilderExtensions
         Assert.Equal("", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
         Assert.Equal("", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, ignoreCase: true).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, char.CharEquality()).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = new StringBuilder("ab"); Assert.Equal("ab", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+        source = new("ab"); Assert.Equal("ab", source.Trim(value).ToString());
+        source = new("ab"); Assert.Equal("ab", source.Trim(value, ignoreCase: true).ToString());
+        source = new("ab"); Assert.Equal("ab", source.Trim(value, char.CharEquality()).ToString());
+        source = new("ab"); Assert.Equal("ab", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("ab"); Assert.Equal("ab", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
 
-        source = new StringBuilder("xxabcxx"); Assert.Equal("xxabcxx", source.Trim(value).ToString());
-        source = new StringBuilder("xxabcxx"); Assert.Equal("abc", source.Trim(value, ignoreCase: true).ToString());
-        source = new StringBuilder("xxabcxx"); Assert.Equal("xxabcxx", source.Trim(value, char.CharEquality()).ToString());
-        source = new StringBuilder("xxabcxx"); Assert.Equal("abc", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = new StringBuilder("xxabcxx"); Assert.Equal("abc", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+        source = new("xxabcxx"); Assert.Equal("xxabcxx", source.Trim(value).ToString());
+        source = new("xxabcxx"); Assert.Equal("abc", source.Trim(value, ignoreCase: true).ToString());
+        source = new("xxabcxx"); Assert.Equal("xxabcxx", source.Trim(value, char.CharEquality()).ToString());
+        source = new("xxabcxx"); Assert.Equal("abc", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("xxabcxx"); Assert.Equal("abc", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
 }
 
@@ -337,40 +337,34 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_Remove_Value()
     {
-        static StringBuilder GetSource() => new("axbxc");
-        var value = 'X';
-        
-        var source = GetSource(); Assert.Equal("axbxc", source.Remove(value).ToString());
-        source = GetSource(); Assert.Equal("abxc", source.Remove(value, ignoreCase: true).ToString());
-        source = GetSource(); Assert.Equal("axbxc", source.Remove(value, char.CharEquality()).ToString());
-        source = GetSource(); Assert.Equal("abxc", source.Remove(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = GetSource(); Assert.Equal("abxc", source.Remove(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var value = 'X';        
+        var source = new StringBuilder("axbxc"); Assert.Equal("axbxc", source.Remove(value).ToString());
+        source = new("axbxc"); Assert.Equal("abxc", source.Remove(value, ignoreCase: true).ToString());
+        source = new("axbxc"); Assert.Equal("axbxc", source.Remove(value, char.CharEquality()).ToString());
+        source = new("axbxc"); Assert.Equal("abxc", source.Remove(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("axbxc"); Assert.Equal("abxc", source.Remove(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
 
     [Fact]
     public static void Test_RemoveLast_Value()
     {
-        static StringBuilder GetSource() => new("axbxc");
         var value = 'X';
-
-        var source = GetSource(); Assert.Equal("axbxc", source.RemoveLast(value).ToString());
-        source = GetSource(); Assert.Equal("axbc", source.RemoveLast(value, ignoreCase: true).ToString());
-        source = GetSource(); Assert.Equal("axbxc", source.RemoveLast(value, char.CharEquality()).ToString());
-        source = GetSource(); Assert.Equal("axbc", source.RemoveLast(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = GetSource(); Assert.Equal("axbc", source.RemoveLast(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var source = new StringBuilder("axbxc"); Assert.Equal("axbxc", source.RemoveLast(value).ToString());
+        source = new("axbxc"); Assert.Equal("axbc", source.RemoveLast(value, ignoreCase: true).ToString());
+        source = new("axbxc"); Assert.Equal("axbxc", source.RemoveLast(value, char.CharEquality()).ToString());
+        source = new("axbxc"); Assert.Equal("axbc", source.RemoveLast(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("axbxc"); Assert.Equal("axbc", source.RemoveLast(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
 
     [Fact]
     public static void Test_RemoveAll_Value()
     {
-        static StringBuilder GetSource() => new("axbxc");
         var value = 'X';
-
-        var source = GetSource(); Assert.Equal("axbxc", source.RemoveAll(value).ToString());
-        source = GetSource(); Assert.Equal("abc", source.RemoveAll(value, ignoreCase: true).ToString());
-        source = GetSource(); Assert.Equal("axbxc", source.RemoveAll(value, char.CharEquality()).ToString());
-        source = GetSource(); Assert.Equal("abc", source.RemoveAll(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = GetSource(); Assert.Equal("abc", source.RemoveAll(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var source = new StringBuilder("axbxc"); Assert.Equal("axbxc", source.RemoveAll(value).ToString());
+        source = new("axbxc"); Assert.Equal("abc", source.RemoveAll(value, ignoreCase: true).ToString());
+        source = new("axbxc"); Assert.Equal("axbxc", source.RemoveAll(value, char.CharEquality()).ToString());
+        source = new("axbxc"); Assert.Equal("abc", source.RemoveAll(value, StringComparer.OrdinalIgnoreCase).ToString());
+        source = new("axbxc"); Assert.Equal("abc", source.RemoveAll(value, StringComparison.OrdinalIgnoreCase).ToString());
     }
 
     // ----------------------------------------------------
