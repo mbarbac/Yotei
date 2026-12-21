@@ -9,37 +9,11 @@ public static partial class StringExtensions
 {
     extension(string source)
     {
-        /*
-         /// <summary>
-        /// Determines if this instance is an empty one.
-        /// </summary>
-        public bool IsEmpty => source.Length == 0;
-
         /// <summary>
-        /// Returns a new instance that is a clone of the original one.
+        /// Returns a new string builder based upon the contents of this one.
         /// </summary>
         /// <returns></returns>
-        public StringBuilder Clone() => new(source.ToString());
-
-        // ------------------------------------------------
-
-        /// <summary>
-        /// <inheritdoc cref="IEnumerable{T}.GetEnumerator"/>
-        /// </summary>
-        /// <returns></returns>
-        public IEnumerator<char> GetEnumerator()
-        {
-            for (int i = 0; i < source.Length; i++) yield return source[i];
-        }
-
-        /// <summary>
-        /// Casts this instance to an enumerable one.
-        /// </summary>
-        /// <returns></returns>
-        public IEnumerable<char> AsEnumerable()
-        {
-            for (int i = 0; i < source.Length; i++) yield return source[i];
-        }
+        public StringBuilder ToBuilder() => new(source);
 
         // ------------------------------------------------
 
@@ -49,7 +23,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool Equals(StringBuilder other, bool ignoreCase)
+        public bool Equals(string other, bool ignoreCase)
         {
             if (ReferenceEquals(source, other)) return true;
 
@@ -63,15 +37,12 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool Equals(StringBuilder other, IEqualityComparer<char> comparer)
+        public bool Equals(string other, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
             if (ReferenceEquals(source, other)) return true;
-
-            var xsource = source.AsEnumerable();
-            var xother = other.AsEnumerable();
-            return xsource.SequenceEqual(xother, comparer);
+            return source.SequenceEqual(other.AsEnumerable(), comparer);
         }
 
         /// <summary>
@@ -80,7 +51,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool Equals(StringBuilder other, IEqualityComparer<string> comparer)
+        public bool Equals(string other, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
@@ -90,22 +61,7 @@ public static partial class StringExtensions
             return source.Equals(other, xcomparer);
         }
 
-        /// <summary>
-        /// Determines if this instance contains the same value as the other given one.
-        /// </summary>
-        /// <param name="other"></param>
-        /// <param name="comparison"></param>
-        /// <returns></returns>
-        public bool Equals(StringBuilder other, StringComparison comparison)
-        {
-            // Using 'StringComparison' is the idiomatic way of comparing strings...
-
-            if (ReferenceEquals(source, other)) return true;
-
-            var xsource = source.ToString();
-            var xother = other.ToString();
-            return xsource.Equals(xother, comparison);
-        }
+        /*
 
         // ------------------------------------------------
 
@@ -119,7 +75,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int Compare(StringBuilder other) => source.Compare(other, ignoreCase: false);
+        public int Compare(string other) => source.Compare(other, ignoreCase: false);
 
         /// <summary>
         /// Returns an integer that determines the relative sort order of this instance with
@@ -131,7 +87,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int Compare(StringBuilder other, bool ignoreCase)
+        public int Compare(string other, bool ignoreCase)
         {
             if (ReferenceEquals(source, other)) return 0;
 
@@ -149,7 +105,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int Compare(StringBuilder other, IComparer<char> comparer)
+        public int Compare(string other, IComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
@@ -181,7 +137,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int Compare(StringBuilder other, IComparer<string> comparer)
+        public int Compare(string other, IComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
 
@@ -201,7 +157,7 @@ public static partial class StringExtensions
         /// <param name="other"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int Compare(StringBuilder other, StringComparison comparison)
+        public int Compare(string other, StringComparison comparison)
         {
             if (ReferenceEquals(source, other)) return 0;
 

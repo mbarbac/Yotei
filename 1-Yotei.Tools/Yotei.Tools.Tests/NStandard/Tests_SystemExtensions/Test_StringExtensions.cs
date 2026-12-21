@@ -7,82 +7,35 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public partial class Test_StringExtensions
 {
-    /*
-     [Fact]
-    public static void Test_IsEmpty()
-    {
-        var source = ""; Assert.True(source.IsEmpty);
-        source = "abc"; Assert.False(source.IsEmpty);
-    }
-
-    [Fact]
-    public static void Test_Clone()
-    {
-        var source = "";
-        var result = source.Clone();
-        Assert.NotSame(source, result);
-        Assert.True(result.IsEmpty);
-
-        source = "xxx";
-        result = source.Clone();
-        Assert.NotSame(source, result);
-        Assert.Equal("xxx", result.ToString());
-    }
-
-    // ----------------------------------------------------
-
-    [Fact]
-    public static void Test_Enumerate()
-    {
-        var source = "";
-        var num = 0;
-        foreach (var c in source) num++; Assert.Equal(0, num);
-        Assert.False(source.AsEnumerable().Any());
-
-        source = "abc";
-        num = 0;
-        foreach (var c in source) num++; Assert.Equal(3, num);
-    }
-
-    [Fact]
-    public static void Test_AsEnumerable()
-    {
-        var source = "";
-        Assert.False(source.AsEnumerable().Any());
-
-        source = "abc";
-        Assert.True(source.AsEnumerable().Any());
-    }
-
-    // ----------------------------------------------------
-
+    [SuppressMessage("", "xUnit2010")]
     [Fact]
     public static void Test_Equals()
     {
         var source = "";
-        var other = new StringBuilder();
+        var other = "";
         Assert.True(source.Equals(other));
         Assert.True(source.Equals(other, ignoreCase: true));
         Assert.True(source.Equals(other, char.CharEquality()));
         Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
         Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
 
-        source = "ABC";
-        other = "ABC";
-        Assert.True(source.Equals(other));
-        Assert.True(source.Equals(other, ignoreCase: true));
-        Assert.True(source.Equals(other, char.CharEquality()));
-        Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
-        Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
+        //source = "ABC";
+        //other = "ABC";
+        //Assert.True(source.Equals(other));
+        //Assert.True(source.Equals(other, ignoreCase: true));
+        //Assert.True(source.Equals(other, char.CharEquality()));
+        //Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
+        //Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
 
-        source = "abc";
-        other = "ABC";
-        Assert.False(source.Equals(other));
-        Assert.True(source.Equals(other, ignoreCase: true));
-        Assert.False(source.Equals(other, char.CharEquality()));
-        Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
-        Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
+        //source = "abc";
+        //other = "ABC";
+        //Assert.False(source.Equals(other));
+        //Assert.True(source.Equals(other, ignoreCase: true));
+        //Assert.False(source.Equals(other, char.CharEquality()));
+        //Assert.True(source.Equals(other, StringComparer.OrdinalIgnoreCase));
+        //Assert.True(source.Equals(other, StringComparison.OrdinalIgnoreCase));
     }
+    /*
 
     [Fact]
     public static void Test_Compare()

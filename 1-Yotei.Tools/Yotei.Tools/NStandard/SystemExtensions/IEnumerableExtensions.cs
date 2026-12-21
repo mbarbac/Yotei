@@ -13,9 +13,9 @@ public static class IEnumerableExtensions
         /// <summary>
         /// Determines if the collection is an empty one.
         /// <para>
-        /// In the general case, this property may drive side effects as it tries to enumerate the
-        /// collection to obtain its first element. Special cases, such as strings, are intercepted
-        /// to improve performance.
+        /// In the general case, this property may drive side effects as it tries to enumerate
+        /// the collection to obtain its first element. Special cases are intercepted to improve
+        /// performance.
         /// </para>
         /// </summary>
         public bool IsEmpty
@@ -25,6 +25,10 @@ public static class IEnumerableExtensions
             {
                 string item => item.Length == 0,
                 StringBuilder item => item.Length == 0,
+                ICollection<T> item => item.Count == 0,
+                ICollection item => item.Count == 0,
+                IReadOnlyCollection<T> item => item.Count == 0,
+
                 _ => !source.Any()
             };
         }
