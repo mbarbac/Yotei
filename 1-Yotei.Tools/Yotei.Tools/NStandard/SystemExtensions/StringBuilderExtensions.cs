@@ -1,10 +1,6 @@
 ﻿#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20;
 #else
-using System.Runtime.Serialization;
-using System.Xml;
-using System.Xml.Schema;
-
 namespace Yotei.Tools;
 #endif
 
