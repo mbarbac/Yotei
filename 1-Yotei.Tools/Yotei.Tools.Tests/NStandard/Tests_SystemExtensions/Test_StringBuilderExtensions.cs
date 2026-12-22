@@ -334,7 +334,7 @@ public partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public partial class Test_StringExtensions
+public partial class Test_StringBuilderExtensions
 {
     [Fact]
     public static void Test_Add_Value()

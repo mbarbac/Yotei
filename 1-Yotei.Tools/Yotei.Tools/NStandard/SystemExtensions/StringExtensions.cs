@@ -42,6 +42,10 @@ public static partial class StringExtensions
             ArgumentNullException.ThrowIfNull(comparer);
 
             if (ReferenceEquals(source, other)) return true;
+            if (source is null && other is null) return true;
+            if (source is null) return false;
+            if (other is null) return false;
+
             return source.SequenceEqual(other.AsEnumerable(), comparer);
         }
 
@@ -60,122 +64,60 @@ public static partial class StringExtensions
             var xcomparer = char.CharEquality(comparer);
             return source.Equals(other, xcomparer);
         }
+    }
 
-        /*
-
+    extension(string)
+    {
         // ------------------------------------------------
 
         /// <summary>
-        /// Returns an integer that determines the relative sort order of this instance with
+        /// Returns an integer that determines the relative sort order of the source instance with
         /// respect to the other given one:
         /// <br/>- Less than zero: this instance preceeds the other one.
         /// <br/>- Zero: this instance appears at the same sort order as the other one.
         /// <br/>- Greater than zero: this instance follows the other one.
         /// </summary>
-        /// <param name="other"></param>
-        /// <param name="ignoreCase"></param>
-        /// <returns></returns>
-        public int Compare(string other) => source.Compare(other, ignoreCase: false);
-
-        /// <summary>
-        /// Returns an integer that determines the relative sort order of this instance with
-        /// respect to the other given one:
-        /// <br/>- Less than zero: this instance preceeds the other one.
-        /// <br/>- Zero: this instance appears at the same sort order as the other one.
-        /// <br/>- Greater than zero: this instance follows the other one.
-        /// </summary>
-        /// <param name="other"></param>
-        /// <param name="ignoreCase"></param>
-        /// <returns></returns>
-        public int Compare(string other, bool ignoreCase)
-        {
-            if (ReferenceEquals(source, other)) return 0;
-
-            var xcomparer = char.CharComparer(ignoreCase);
-            return source.Compare(other, xcomparer);
-        }
-
-        /// <summary>
-        /// Returns an integer that determines the relative sort order of this instance with
-        /// respect to the other given one:
-        /// <br/>- Less than zero: this instance preceeds the other one.
-        /// <br/>- Zero: this instance appears at the same sort order as the other one.
-        /// <br/>- Greater than zero: this instance follows the other one.
-        /// </summary>
+        /// <param name="source"></param>
         /// <param name="other"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int Compare(string other, IComparer<char> comparer)
+        public static int Compare(string source, string other, IComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-
+            
+            if (source is null && other is null) return 0;
+            if (source is null) return -1;
+            if (other is null) return +1;
+            
             if (ReferenceEquals(source, other)) return 0;
+            if (source.Length < other.Length) return -1;
+            if (source.Length > other.Length) return +1;
 
-            using var xsource = source.AsEnumerable().GetEnumerator();
-            using var xother = other.AsEnumerable().GetEnumerator();
-
-            while (xsource.MoveNext())
+            for (int i = 0; i < source.Length; i++)
             {
-                if (!xother.MoveNext()) return +1;
-
-                var xvalue = xsource.Current;
-                var yvalue = xother.Current;
+                var xvalue = source[i];
+                var yvalue = other[i];
                 var result = comparer.Compare(xvalue, yvalue);
                 if (result != 0) return result;
             }
-            if (xother.MoveNext()) return -1;
             return 0;
         }
 
         /// <summary>
-        /// Returns an integer that determines the relative sort order of this instance with
-        /// respect to the other given one:
-        /// <br/>- Less than zero: this instance preceeds the other one.
-        /// <br/>- Zero: this instance appears at the same sort order as the other one.
-        /// <br/>- Greater than zero: this instance follows the other one.
+        /// Compares two strings using the specified comparer.
         /// </summary>
-        /// <param name="other"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int Compare(string other, IComparer<string> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
+        /// <param name="source">The string to compare.</param>
+        /// <param name="other">The string to compare against.</param>
+        /// <param name="comparer">The comparer used to compare the strings.</param>
+        /// <returns>A negative value if source is less than other, zero if they are equal, or a positive value if source is
+        /// greater than other.</returns>
+        public static int Compare(string source, string other, IComparer<string> comparer)
+            => string.Compare(source, other, char.CharComparer(comparer.ThrowWhenNull()));
+    }
 
-            if (ReferenceEquals(source, other)) return 0;
-
-            var xcomparer = char.CharComparer(comparer);
-            return source.Compare(other, xcomparer);
-        }
-
-        /// <summary>
-        /// Returns an integer that determines the relative sort order of this instance with
-        /// respect to the other given one:
-        /// <br/>- Less than zero: this instance preceeds the other one.
-        /// <br/>- Zero: this instance appears at the same sort order as the other one.
-        /// <br/>- Greater than zero: this instance follows the other one.
-        /// </summary>
-        /// <param name="other"></param>
-        /// <param name="comparison"></param>
-        /// <returns></returns>
-        public int Compare(string other, StringComparison comparison)
-        {
-            if (ReferenceEquals(source, other)) return 0;
-
-            // Using 'StringComparison' is the idiomatic way of comparing strings...
-
-            var xsource = source.ToString();
-            var xother = other.ToString();
-            return xsource.CompareTo(xother, comparison);
-        }
-
+    extension(string source)
+    {
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public int IndexOf(char value) => source.IndexOf(value, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the first ocurrence of the given value.
@@ -192,32 +134,11 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int IndexOf(char value, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.IndexOf(x => comparer.Equals(x, value));
-        }
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
         public int IndexOf(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.IndexOf(value, char.CharEquality(comparer));
         }
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparison"></param>
-        /// <returns></returns>
-        public int IndexOf(char value, StringComparison comparison)
-            => source.IndexOf(value, char.CharEquality(comparison));
 
         /// <summary>
         /// Returns the index of the first element that matches the given predicate.
@@ -238,29 +159,10 @@ public static partial class StringExtensions
         /// Returns the index of the last ocurrence of the given value.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public int LastIndexOf(char value) => source.LastIndexOf(value, ignoreCase: false);
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of the given value.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public int LastIndexOf(char value, bool ignoreCase)
             => source.LastIndexOf(value, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int LastIndexOf(char value, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.LastIndexOf(x => comparer.Equals(x, value));
-        }
 
         /// <summary>
         /// Returns the index of the last ocurrence of the given value.
@@ -284,7 +186,7 @@ public static partial class StringExtensions
             => source.LastIndexOf(value, char.CharEquality(comparison));
 
         /// <summary>
-        /// Returns the index of the first element that matches the given predicate.
+        /// Returns the index of the last element that matches the given predicate.
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
@@ -295,15 +197,8 @@ public static partial class StringExtensions
             for (int i = source.Length - 1; i >= 0; i--) if (predicate(source[i])) return i;
             return -1;
         }
-
+        
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the indexes of the ocurrences of the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public List<int> IndexesOf(char value) => source.IndexesOf(value, ignoreCase: false);
 
         /// <summary>
         /// Returns the indexes of the ocurrences of the given value.
@@ -313,18 +208,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public List<int> IndexesOf(char value, bool ignoreCase)
             => source.IndexesOf(value, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the indexes of the ocurrences of the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public List<int> IndexesOf(char value, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.IndexesOf(x => comparer.Equals(x, value));
-        }
 
         /// <summary>
         /// Returns the indexes of the ocurrences of the given value.
@@ -360,15 +243,8 @@ public static partial class StringExtensions
             for (int i = 0; i < source.Length; i++) if (predicate(source[i])) nums.Add(i);
             return nums;
         }
-        
-        // ------------------------------------------------
 
-        /// <summary>
-        /// Determines if this instance contains the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public bool Contains(char value) => source.Contains(value, false);
+        // ------------------------------------------------
 
         /// <summary>
         /// Determines if this instance contains the given value.
@@ -385,32 +261,11 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool Contains(char value, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.Contains(x => comparer.Equals(x, value));
-        }
-
-        /// <summary>
-        /// Determines if this instance contains the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
         public bool Contains(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.Contains(value, char.CharEquality(comparer));
         }
-
-        /// <summary>
-        /// Determines if this instance contains the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparison"></param>
-        /// <returns></returns>
-        public bool Contains(char value, StringComparison comparison)
-            => source.Contains(value, char.CharEquality(comparison));
 
         /// <summary>
         /// Determines if this instance contains a value that matches the given predicate.
@@ -427,29 +282,10 @@ public static partial class StringExtensions
         /// Determines if this instance starts with the given value.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool StartsWith(char value) => source.StartsWith(value, false);
-
-        /// <summary>
-        /// Determines if this instance starts with the given value.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool StartsWith(char value, bool ignoreCase)
             => source.StartsWith(value, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance starts with the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool StartsWith(char value, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.StartsWith(x => comparer.Equals(x, value));
-        }
 
         /// <summary>
         /// Determines if this instance starts with the given value.
@@ -487,29 +323,10 @@ public static partial class StringExtensions
         /// Determines if this instance ends with the given value.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool EndsWith(char value) => source.EndsWith(value, false);
-
-        /// <summary>
-        /// Determines if this instance ends with the given value.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool EndsWith(char value, bool ignoreCase)
             => source.EndsWith(value, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance ends with the given value.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool EndsWith(char value, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.EndsWith(x => comparer.Equals(x, value));
-        }
 
         /// <summary>
         /// Determines if this instance ends with the given value.
@@ -547,16 +364,9 @@ public static partial class StringExtensions
         /// Removes from this instance all leading ocurrences of the given value.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public StringBuilder TrimStart(char value) => source.TrimStart(value, false);
-
-        /// <summary>
-        /// Removes from this instance all leading ocurrences of the given value.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(char value, bool ignoreCase)
+        public string TrimStart(char value, bool ignoreCase)
             => source.TrimStart(value, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -565,7 +375,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(char value, IEqualityComparer<char> comparer)
+        public string TrimStart(char value, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.TrimStart(x => comparer.Equals(x, value));
@@ -577,7 +387,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(char value, IEqualityComparer<string> comparer)
+        public string TrimStart(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.TrimStart(value, char.CharEquality(comparer));
@@ -589,7 +399,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(char value, StringComparison comparison)
+        public string TrimStart(char value, StringComparison comparison)
             => source.TrimStart(value, char.CharEquality(comparison));
 
         /// <summary>
@@ -598,16 +408,10 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(Predicate<char> predicate)
+        public string TrimStart(Predicate<char> predicate)
         {
             ArgumentNullException.ThrowIfNull(predicate);
-
-            while (source.Length > 0)
-            {
-                if (predicate(source[0])) source.Remove(0, 1);
-                else break;
-            }
-            return source;
+            return source.ToBuilder().TrimStart(predicate).ToString();
         }
 
         // ------------------------------------------------
@@ -616,16 +420,9 @@ public static partial class StringExtensions
         /// Removes from this instance all trailing ocurrences of the given value.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public StringBuilder TrimEnd(char value) => source.TrimEnd(value, false);
-
-        /// <summary>
-        /// Removes from this instance all trailing ocurrences of the given value.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(char value, bool ignoreCase)
+        public string TrimEnd(char value, bool ignoreCase)
             => source.TrimEnd(value, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -634,7 +431,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(char value, IEqualityComparer<char> comparer)
+        public string TrimEnd(char value, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.TrimEnd(x => comparer.Equals(x, value));
@@ -646,7 +443,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(char value, IEqualityComparer<string> comparer)
+        public string TrimEnd(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.TrimEnd(value, char.CharEquality(comparer));
@@ -658,7 +455,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(char value, StringComparison comparison)
+        public string TrimEnd(char value, StringComparison comparison)
             => source.TrimEnd(value, char.CharEquality(comparison));
 
         /// <summary>
@@ -667,16 +464,10 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(Predicate<char> predicate)
+        public string TrimEnd(Predicate<char> predicate)
         {
             ArgumentNullException.ThrowIfNull(predicate);
-
-            while (source.Length > 0)
-            {
-                if (predicate(source[^1])) source.Length--;
-                else break;
-            }
-            return source;
+            return source.ToBuilder().TrimEnd(predicate).ToString();
         }
 
         // ------------------------------------------------
@@ -685,16 +476,9 @@ public static partial class StringExtensions
         /// Removes from this instance all leading and trailing ocurrences of the given value.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public StringBuilder Trim(char value) => source.Trim(value, false);
-
-        /// <summary>
-        /// Removes from this instance all leading and trailing ocurrences of the given value.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder Trim(char value, bool ignoreCase)
+        public string Trim(char value, bool ignoreCase)
             => source.Trim(value, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -703,7 +487,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Trim(char value, IEqualityComparer<char> comparer)
+        public string Trim(char value, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.Trim(x => comparer.Equals(x, value));
@@ -715,7 +499,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Trim(char value, IEqualityComparer<string> comparer)
+        public string Trim(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.Trim(value, char.CharEquality(comparer));
@@ -727,7 +511,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder Trim(char value, StringComparison comparison)
+        public string Trim(char value, StringComparison comparison)
             => source.Trim(value, char.CharEquality(comparison));
 
         /// <summary>
@@ -736,20 +520,292 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public StringBuilder Trim(Predicate<char> predicate)
+        public string Trim(Predicate<char> predicate)
         {
             ArgumentNullException.ThrowIfNull(predicate);
-            return source.TrimStart(predicate).TrimEnd(predicate);
+            return source.ToBuilder().Trim(predicate).ToString();
         }
 
         // ------------------------------------------------
 
         /// <summary>
-        /// Removes from this instance the first ocurrence of the given value.
+        /// Returns a new string with the specified value appended.
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder Remove(char value) => source.Remove(value, ignoreCase: false);
+        public string Add(byte value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(sbyte value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(bool value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(char value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended the given number of times.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="count"></param>
+        /// <returns></returns>
+        public string Add(char value, int count) => source.ToBuilder().Append(value, count).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(char[] value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(short value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(ushort value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(int value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(uint value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(long value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(ulong value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(decimal value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(float value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(double value) => source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(string value) => value is null || value.Length == 0 
+            ? source
+            : source.ToBuilder().Append(value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="index"></param>
+        /// <param name="count"></param>
+        /// <returns></returns>
+        public string Add(string value, int index, int count)
+            => value is null || value.Length == 0
+            ? source
+            : source.ToBuilder().Append(value, index, count).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value appended.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(object value) => source.ToBuilder().Append(value).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, byte value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, sbyte value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, bool value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, char value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, char[] value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, short value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, ushort value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, int value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, uint value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, long value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, ulong value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, decimal value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, float value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, double value) => source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(int index, string value) => value is null || value.Length == 0
+            ? source
+            : source.ToBuilder().Insert(index, value).ToString();
+
+        /// <summary>
+        /// Returns a new string with the specified value inserted at the given index.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(
+            int index, object value) => source.ToBuilder().Insert(index, value).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
+        /// Removes from this instance the first ocurrence of the given value.
+        /// <para>
+        /// The name of this method should have been just 'Remove' but the overload resolution
+        /// rules make the compiler to choose the 'Remove(int)' overload, since 'char' implicitly
+        /// converts to 'int'. Hence the name.
+        /// </para>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string RemoveFirst(char value) => source.Remove(value, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance the first ocurrence of the given value.
@@ -757,7 +813,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder Remove(char value, bool ignoreCase)
+        public string Remove(char value, bool ignoreCase)
             => source.Remove(value, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -766,7 +822,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Remove(char value, IEqualityComparer<char> comparer)
+        public string Remove(char value, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.Remove(x => comparer.Equals(x, value));
@@ -778,7 +834,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Remove(char value, IEqualityComparer<string> comparer)
+        public string Remove(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.Remove(value, char.CharEquality(comparer));
@@ -790,7 +846,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder Remove(char value, StringComparison comparison)
+        public string Remove(char value, StringComparison comparison)
             => source.Remove(value, char.CharEquality(comparison));
 
         /// <summary>
@@ -799,12 +855,12 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public StringBuilder Remove(Predicate<char> predicate)
+        public string Remove(Predicate<char> predicate)
         {
             ArgumentNullException.ThrowIfNull(predicate);
 
             var index = source.IndexOf(predicate);
-            if (index >= 0) source.Remove(index, 1);
+            if (index >= 0) source = source.Remove(index, 1);
             return source;
         }
 
@@ -815,7 +871,7 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(char value) => source.RemoveLast(value, ignoreCase: false);
+        public string RemoveLast(char value) => source.RemoveLast(value, ignoreCase: false);
 
         /// <summary>
         /// RemoveLasts from this instance the last ocurrence of the given value.
@@ -823,7 +879,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(char value, bool ignoreCase)
+        public string RemoveLast(char value, bool ignoreCase)
             => source.RemoveLast(value, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -832,7 +888,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(char value, IEqualityComparer<char> comparer)
+        public string RemoveLast(char value, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.RemoveLast(x => comparer.Equals(x, value));
@@ -844,7 +900,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(char value, IEqualityComparer<string> comparer)
+        public string RemoveLast(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.RemoveLast(value, char.CharEquality(comparer));
@@ -856,7 +912,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(char value, StringComparison comparison)
+        public string RemoveLast(char value, StringComparison comparison)
             => source.RemoveLast(value, char.CharEquality(comparison));
 
         /// <summary>
@@ -865,12 +921,12 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(Predicate<char> predicate)
+        public string RemoveLast(Predicate<char> predicate)
         {
             ArgumentNullException.ThrowIfNull(predicate);
 
             var index = source.LastIndexOf(predicate);
-            if (index >= 0) source.Remove(index, 1);
+            if (index >= 0) source = source.Remove(index, 1);
             return source;
         }
 
@@ -881,7 +937,7 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(char value) => source.RemoveAll(value, ignoreCase: false);
+        public string RemoveAll(char value) => source.RemoveAll(value, ignoreCase: false);
 
         /// <summary>
         /// RemoveAlls from this instance all ocurrenes of the given value.
@@ -889,7 +945,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(char value, bool ignoreCase)
+        public string RemoveAll(char value, bool ignoreCase)
             => source.RemoveAll(value, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -898,7 +954,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(char value, IEqualityComparer<char> comparer)
+        public string RemoveAll(char value, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.RemoveAll(x => comparer.Equals(x, value));
@@ -910,7 +966,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(char value, IEqualityComparer<string> comparer)
+        public string RemoveAll(char value, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.RemoveAll(value, char.CharEquality(comparer));
@@ -922,7 +978,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(char value, StringComparison comparison)
+        public string RemoveAll(char value, StringComparison comparison)
             => source.RemoveAll(value, char.CharEquality(comparison));
 
         /// <summary>
@@ -930,18 +986,10 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(Predicate<char> predicate)
+        public string RemoveAll(Predicate<char> predicate)
         {
             ArgumentNullException.ThrowIfNull(predicate);
-
-            while (source.Length > 0)
-            {
-                var index = source.IndexOf(predicate);
-                if (index >= 0) source.Remove(index, 1);
-                else break;
-            }
-            return source;
+            return source.ToBuilder().RemoveAll(predicate).ToString();
         }
-         */
     }
 }

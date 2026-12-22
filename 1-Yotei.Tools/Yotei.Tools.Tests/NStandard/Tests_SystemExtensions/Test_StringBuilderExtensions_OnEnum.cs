@@ -313,7 +313,7 @@ public partial class Test_StringBuilderExtensions
 }
 
 // ========================================================
-public partial class Test_StringExtensions
+public partial class Test_StringBuilderExtensions
 {
 
     [Fact]
@@ -493,7 +493,7 @@ public partial class Test_StringExtensions
 }
 
 // ========================================================
-public partial class Test_StringExtensions
+public partial class Test_StringBuilderExtensions
 {
     [Fact]
     public static void Test_IndexOfAnyExcept_Enum()
@@ -619,7 +619,7 @@ public partial class Test_StringExtensions
 }
 
 // ========================================================
-public partial class Test_StringExtensions
+public partial class Test_StringBuilderExtensions
 {
     [Fact]
     public static void Test_AddRange_Enum()

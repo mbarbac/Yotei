@@ -327,7 +327,7 @@ public static partial class StringBuilderExtensions
             => source.LastIndexOf(value, char.CharEquality(comparison));
 
         /// <summary>
-        /// Returns the index of the first element that matches the given predicate.
+        /// Returns the index of the last element that matches the given predicate.
         /// </summary>
         /// <param name="predicate"></param>
         /// <returns></returns>
