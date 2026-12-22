@@ -1,4 +1,5 @@
 ﻿#if NETSTANDARD2_0
+using System.Buffers;
 namespace Yotei.Tools.NStd20;
 #else
 namespace Yotei.Tools;
@@ -9,23 +10,14 @@ public static partial class StringExtensions
 {
     extension(string source)
     {
-        /*
-         /// <summary>
-        /// Determines if this instance contains the same values as the given sequence.
-        /// </summary>
-        /// <param name="values"></param>
-        /// <returns></returns>
-        public bool SequenceEqual(
-            IEnumerable<char> values) => source.SequenceEqual(values, ignoreCase: false);
-
         /// <summary>
         /// Determines if this instance contains the same values as the given sequence.
         /// </summary>
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public bool SequenceEqual(IEnumerable<char> values, bool ignoreCase)
-            => source.SequenceEqual(values, char.CharEquality(ignoreCase));
+        public bool Equals(IEnumerable<char> values, bool ignoreCase)
+            => source.Equals(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Determines if this instance contains the same values as the given sequence.
@@ -33,13 +25,10 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool SequenceEqual(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public bool Equals(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var xsource = source.AsEnumerable();
-            return xsource.SequenceEqual(values, comparer);
+            return source.SequenceEqual(values, comparer);
         }
 
         /// <summary>
@@ -48,10 +37,10 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public bool SequenceEqual(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public bool Equals(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.SequenceEqual(values, char.CharEquality(comparer));
+            return source.Equals(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -60,8 +49,10 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public bool SequenceEqual(IEnumerable<char> values, StringComparison comparison)
-            => source.SequenceEqual(values, char.CharEquality(comparison));
+        public bool Equals(IEnumerable<char> values, StringComparison comparison)
+        {
+            return source.Equals(values, char.CharEquality(comparison));
+        }
 
         // ------------------------------------------------
 
@@ -75,7 +66,7 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int SequenceCompareTo(IEnumerable<char> values) => source.SequenceCompareTo(values, ignoreCase: false);
+        public int Compare(IEnumerable<char> values) => source.Compare(values, ignoreCase: false);
 
         /// <summary>
         /// Returns an integer that determines the relative sort order of this instance with
@@ -87,10 +78,10 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public int SequenceCompareTo(IEnumerable<char> values, bool ignoreCase)
+        public int Compare(IEnumerable<char> values, bool ignoreCase)
         {
             var xcomparer = char.CharComparer(ignoreCase);
-            return source.SequenceCompareTo(values, xcomparer);
+            return source.Compare(values, xcomparer);
         }
 
         /// <summary>
@@ -103,7 +94,7 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int SequenceCompareTo(IEnumerable<char> values, IComparer<char> comparer)
+        public int Compare(IEnumerable<char> values, IComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
@@ -134,12 +125,10 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public int SequenceCompareTo(IEnumerable<char> values, IComparer<string> comparer)
+        public int Compare(IEnumerable<char> values, IComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var xcomparer = char.CharComparer(comparer);
-            return source.SequenceCompareTo(values, xcomparer);
+            return source.Compare(values, char.CharComparer(comparer));
         }
 
         /// <summary>
@@ -152,17 +141,12 @@ public static partial class StringExtensions
         /// <param name="values"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public int SequenceCompareTo(IEnumerable<char> values, StringComparison comparison)
-            => source.SequenceCompareTo(values, char.CharComparer(comparison));
+        public int Compare(IEnumerable<char> values, StringComparison comparison)
+        {
+            return source.Compare(values, char.CharComparer(comparison));
+        }
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public int IndexOf(IEnumerable<char> values) => source.IndexOf(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the first ocurrence of the given sequence of values.
@@ -172,22 +156,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public int IndexOf(IEnumerable<char> values, bool ignoreCase)
             => source.IndexOf(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int IndexOf(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(values);
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.IndexOf(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
-        }
 
         /// <summary>
         /// Returns the index of the first ocurrence of the given sequence of values.
@@ -208,17 +176,11 @@ public static partial class StringExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public int IndexOf(IEnumerable<char> values, StringComparison comparison)
-            => source.IndexOf(values, char.CharEquality(comparison));
+        {
+            return source.IndexOf(values, char.CharEquality(comparison));
+        }
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public int LastIndexOf(
-            IEnumerable<char> values) => source.LastIndexOf(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the last ocurrence of the given sequence of values.
@@ -227,21 +189,9 @@ public static partial class StringExtensions
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public int LastIndexOf(IEnumerable<char> values, bool ignoreCase)
-            => source.LastIndexOf(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int LastIndexOf(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
-            ArgumentNullException.ThrowIfNull(comparer);
-
             var span = values.ToSpan(out var array);
-            try { return source.LastIndexOf(span, comparer); }
+            try { return source.LastIndexOf(span, ignoreCase); }
             finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
@@ -253,8 +203,9 @@ public static partial class StringExtensions
         /// <returns></returns>
         public int LastIndexOf(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
-            ArgumentNullException.ThrowIfNull(comparer);
-            return source.LastIndexOf(values, char.CharEquality(comparer));
+            var span = values.ToSpan(out var array);
+            try { return source.LastIndexOf(span, comparer); }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
         }
 
         /// <summary>
@@ -264,17 +215,35 @@ public static partial class StringExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public int LastIndexOf(IEnumerable<char> values, StringComparison comparison)
-            => source.LastIndexOf(values, char.CharEquality(comparison));
+        {
+            // For whatever reasons the standard method returns invalid values in modern C#,
+            // although the correct ones in NetStandard 2.0...
+
+            var comparer = char.CharEquality(comparison);
+            var span = values.ToSpan(out var array);
+            try
+            {
+                if (source.Length == 0 && span.Length == 0) return 0;
+                if (source.Length == 0) return -1;
+                if (span.Length == 0) return -1;
+                if (span.Length > source.Length) return -1;
+
+                for (int i = source.Length - 1; i >= 0; i--)
+                {
+                    var match = 0;
+                    for (int j = 0; j < span.Length; j++)
+                    {
+                        if ((i + j) >= source.Length) break;
+                        if (comparer.Equals(source[i + j], span[j])) match++;
+                    }
+                    if (match == span.Length) return i;
+                }
+                return -1;
+            }
+            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+        }
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the indexes of the ocurrenes of the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public List<int> IndexesOf(
-            IEnumerable<char> values) => source.IndexesOf(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the indexes of the ocurrenes of the given sequence of values.
@@ -284,22 +253,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public List<int> IndexesOf(IEnumerable<char> values, bool ignoreCase)
             => source.IndexesOf(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the indexes of the ocurrenes of the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public List<int> IndexesOf(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(values);
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.IndexesOf(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
-        }
 
         /// <summary>
         /// Returns the indexes of the ocurrenes of the given sequence of values.
@@ -328,27 +281,10 @@ public static partial class StringExtensions
         /// Determines if this instance contains the given sequence of values.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool Contains(IEnumerable<char> values) => source.Contains(values, false);
-
-        /// <summary>
-        /// Determines if this instance contains the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool Contains(IEnumerable<char> values, bool ignoreCase)
             => source.Contains(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance contains the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool Contains(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.IndexOf(values, comparer) >= 0;
 
         /// <summary>
         /// Determines if this instance contains the given sequence of values.
@@ -369,16 +305,11 @@ public static partial class StringExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public bool Contains(IEnumerable<char> values, StringComparison comparison)
-            => source.Contains(values, char.CharEquality(comparison));
+        {
+            return source.Contains(values, char.CharEquality(comparison));
+        }
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Determines if this instance starts with the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public bool StartsWith(IEnumerable<char> values) => source.StartsWith(values, false);
 
         /// <summary>
         /// Determines if this instance starts with the given sequence of values.
@@ -388,16 +319,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public bool StartsWith(IEnumerable<char> values, bool ignoreCase)
             => source.StartsWith(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance starts with the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool StartsWith(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.IndexOf(values, comparer) == 0;
 
         /// <summary>
         /// Determines if this instance starts with the given sequence of values.
@@ -418,16 +339,11 @@ public static partial class StringExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public bool StartsWith(IEnumerable<char> values, StringComparison comparison)
-            => source.StartsWith(values, char.CharEquality(comparison));
+        {
+            return source.StartsWith(values, char.CharEquality(comparison));
+        }
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Determines if this instance ends with the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public bool EndsWith(IEnumerable<char> values) => source.EndsWith(values, false);
 
         /// <summary>
         /// Determines if this instance ends with the given sequence of values.
@@ -437,22 +353,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public bool EndsWith(IEnumerable<char> values, bool ignoreCase)
             => source.EndsWith(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance ends with the given sequence of values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool EndsWith(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(values);
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.EndsWith(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
-        }
 
         /// <summary>
         /// Determines if this instance ends with the given sequence of values.
@@ -473,7 +373,9 @@ public static partial class StringExtensions
         /// <param name="comparison"></param>
         /// <returns></returns>
         public bool EndsWith(IEnumerable<char> values, StringComparison comparison)
-            => source.EndsWith(values, char.CharEquality(comparison));
+        {
+            return source.EndsWith(values, char.CharEquality(comparison));
+        }
 
         // ------------------------------------------------
 
@@ -482,8 +384,8 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(
-            IEnumerable<char> values) => source.TrimStart(values, false);
+        public string TrimRangeStart(
+            IEnumerable<char> values) => source.TrimRangeStart(values, false);
 
         /// <summary>
         /// Removes from this instance all leading ocurrences of the given sequence of values.
@@ -491,8 +393,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(IEnumerable<char> values, bool ignoreCase)
-            => source.TrimStart(values, char.CharEquality(ignoreCase));
+        public string TrimRangeStart(IEnumerable<char> values, bool ignoreCase)
+            => source.TrimRangeStart(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Removes from this instance all leading ocurrences of the given sequence of values.
@@ -500,14 +402,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string TrimRangeStart(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.TrimStart(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+            return source.ToBuilder().TrimStart(values, comparer).ToString();
         }
 
         /// <summary>
@@ -516,10 +414,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string TrimRangeStart(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.TrimStart(values, char.CharEquality(comparer));
+            return source.TrimRangeStart(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -528,8 +426,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimStart(IEnumerable<char> values, StringComparison comparison)
-            => source.TrimStart(values, char.CharEquality(comparison));
+        public string TrimRangeStart(IEnumerable<char> values, StringComparison comparison)
+            => source.TrimRangeStart(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
 
@@ -538,8 +436,8 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(
-            IEnumerable<char> values) => source.TrimEnd(values, false);
+        public string TrimRangeEnd(
+            IEnumerable<char> values) => source.TrimRangeEnd(values, false);
 
         /// <summary>
         /// Removes from this instance all trailing ocurrences of the given sequence of values.
@@ -547,8 +445,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(IEnumerable<char> values, bool ignoreCase)
-            => source.TrimEnd(values, char.CharEquality(ignoreCase));
+        public string TrimRangeEnd(IEnumerable<char> values, bool ignoreCase)
+            => source.TrimRangeEnd(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Removes from this instance all trailing ocurrences of the given sequence of values.
@@ -556,14 +454,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string TrimRangeEnd(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.TrimEnd(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+            return source.ToBuilder().TrimEnd(values, comparer).ToString();
         }
 
         /// <summary>
@@ -572,10 +466,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string TrimRangeEnd(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.TrimEnd(values, char.CharEquality(comparer));
+            return source.TrimRangeEnd(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -584,8 +478,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimEnd(IEnumerable<char> values, StringComparison comparison)
-            => source.TrimEnd(values, char.CharEquality(comparison));
+        public string TrimRangeEnd(IEnumerable<char> values, StringComparison comparison)
+            => source.TrimRangeEnd(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
 
@@ -595,8 +489,8 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder Trim(
-            IEnumerable<char> values) => source.Trim(values, false);
+        public string TrimRange(
+            IEnumerable<char> values) => source.TrimRange(values, false);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of the given sequence
@@ -605,8 +499,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder Trim(IEnumerable<char> values, bool ignoreCase)
-            => source.Trim(values, char.CharEquality(ignoreCase));
+        public string TrimRange(IEnumerable<char> values, bool ignoreCase)
+            => source.TrimRange(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of the given sequence
@@ -615,9 +509,9 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Trim(
+        public string TrimRange(
             IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.TrimStart(values, comparer).TrimEnd(values, comparer);
+            => source.TrimRangeStart(values, comparer).TrimRangeEnd(values, comparer);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of the given sequence
@@ -626,10 +520,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Trim(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string TrimRange(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.Trim(values, char.CharEquality(comparer));
+            return source.TrimRange(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -639,18 +533,12 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder Trim(IEnumerable<char> values, StringComparison comparison)
-            => source.Trim(values, char.CharEquality(comparison));
+        public string TrimRange(IEnumerable<char> values, StringComparison comparison)
+            => source.TrimRange(values, char.CharEquality(comparison));
+
+        /*
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public int IndexOfAny(
-            IEnumerable<char> values) => source.IndexOfAny(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the first ocurrence of any of the given values.
@@ -660,23 +548,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public int IndexOfAny(IEnumerable<char> values, bool ignoreCase)
             => source.IndexOfAny(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int IndexOfAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            for (int i = 0; i < source.Length; i++)
-                foreach (var value in values)
-                    if (comparer.Equals(source[i], value)) return i;
-
-            return -1;
-        }
 
         /// <summary>
         /// Returns the index of the first ocurrence of any of the given values.
@@ -705,35 +576,10 @@ public static partial class StringExtensions
         /// Returns the index of the last ocurrence of any of the given values.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public int LastIndexOfAny(
-            IEnumerable<char> values) => source.LastIndexOfAny(values, ignoreCase: false);
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public int LastIndexOfAny(IEnumerable<char> values, bool ignoreCase)
             => source.LastIndexOfAny(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int LastIndexOfAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            for (int i = source.Length - 1; i >= 0; i--)
-                foreach (var value in values)
-                    if (comparer.Equals(source[i], value)) return i;
-
-            return -1;
-        }
 
         /// <summary>
         /// Returns the index of the last ocurrence of any of the given values.
@@ -762,37 +608,10 @@ public static partial class StringExtensions
         /// Returns the indexes of the ocurrences of any of the given values.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public List<int> IndexesOfAny(
-            IEnumerable<char> values) => source.IndexesOfAny(values, ignoreCase: false);
-
-        /// <summary>
-        /// Returns the indexes of the ocurrences of any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public List<int> IndexesOfAny(IEnumerable<char> values, bool ignoreCase)
             => source.IndexesOfAny(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the indexes of the ocurrences of any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public List<int> IndexesOfAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            List<int> nums = [];
-
-            for (int i = 0; i < source.Length; i++)
-                foreach (var value in values)
-                    if (comparer.Equals(source[i], value)) nums.Add(i);
-
-            return nums;
-        }
 
         /// <summary>
         /// Returns the indexes of the ocurrences of any of the given values.
@@ -821,27 +640,10 @@ public static partial class StringExtensions
         /// Determines if this instance contains any of the given values.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool ContainsAny(IEnumerable<char> values) => source.ContainsAny(values, false);
-
-        /// <summary>
-        /// Determines if this instance contains any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool ContainsAny(IEnumerable<char> values, bool ignoreCase)
             => source.ContainsAny(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance contains any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool ContainsAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.IndexOfAny(values, comparer) >= 0;
 
         /// <summary>
         /// Determines if this instance contains any of the given values.
@@ -870,27 +672,10 @@ public static partial class StringExtensions
         /// Determines if this instance starts with any of the given values.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool StartsWithAny(IEnumerable<char> values) => source.StartsWithAny(values, false);
-
-        /// <summary>
-        /// Determines if this instance starts with any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool StartsWithAny(IEnumerable<char> values, bool ignoreCase)
             => source.StartsWithAny(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance starts with any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool StartsWithAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.IndexOfAny(values, comparer) == 0;
 
         /// <summary>
         /// Determines if this instance starts with any of the given values.
@@ -919,27 +704,10 @@ public static partial class StringExtensions
         /// Determines if this instance ends with any of the given values.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool EndsWithAny(IEnumerable<char> values) => source.EndsWithAny(values, false);
-
-        /// <summary>
-        /// Determines if this instance ends with any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool EndsWithAny(IEnumerable<char> values, bool ignoreCase)
             => source.EndsWithAny(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance ends with any of the given values.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool EndsWithAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.LastIndexOfAny(values, comparer) == source.Length - 1;
 
         /// <summary>
         /// Determines if this instance ends with any of the given values.
@@ -969,8 +737,8 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder TrimStartAny(
-            IEnumerable<char> values) => source.TrimStartAny(values, false);
+        public string TrimStart(IEnumerable<char> values)
+            => source.TrimStart(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all leading ocurrences of any of the given values.
@@ -978,8 +746,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimStartAny(IEnumerable<char> values, bool ignoreCase)
-            => source.TrimStartAny(values, char.CharEquality(ignoreCase));
+        public string TrimStart(IEnumerable<char> values, bool ignoreCase)
+            => source.TrimStart(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Removes from this instance all leading ocurrences of any of the given values.
@@ -987,25 +755,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStartAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string TrimStart(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-
-            while (source.Length > 0)
-            {
-                var match = false;
-                foreach (var value in values)
-                {
-                    if (source.Length == 0) break;
-                    if (comparer.Equals(value, source[0]))
-                    {
-                        source.Remove(0, 1);
-                        match = true;
-                    }
-                }
-                if (!match) break;
-            }
-            return source;
+            return source.ToBuilder().TrimStartAny(values, comparer).ToString();
         }
 
         /// <summary>
@@ -1014,10 +767,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimStartAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string TrimStart(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.TrimStartAny(values, char.CharEquality(comparer));
+            return source.TrimStart(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -1026,8 +779,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimStartAny(IEnumerable<char> values, StringComparison comparison)
-            => source.TrimStartAny(values, char.CharEquality(comparison));
+        public string TrimStart(IEnumerable<char> values, StringComparison comparison)
+            => source.TrimStart(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
 
@@ -1036,8 +789,8 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder TrimEndAny(
-            IEnumerable<char> values) => source.TrimEndAny(values, false);
+        public string TrimEnd(IEnumerable<char> values)
+            => source.TrimEnd(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all trailing ocurrences of any of the given values.
@@ -1045,8 +798,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimEndAny(IEnumerable<char> values, bool ignoreCase)
-            => source.TrimEndAny(values, char.CharEquality(ignoreCase));
+        public string TrimEnd(IEnumerable<char> values, bool ignoreCase)
+            => source.TrimEnd(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Removes from this instance all trailing ocurrences of any of the given values.
@@ -1054,25 +807,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEndAny(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string TrimEnd(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-
-            while (source.Length > 0)
-            {
-                var match = false;
-                foreach (var value in values)
-                {
-                    if (source.Length == 0) break;
-                    if (comparer.Equals(value, source[^1]))
-                    {
-                        source.Length--;
-                        match = true;
-                    }
-                }
-                if (!match) break;
-            }
-            return source;
+            return source.ToBuilder().TrimEndAny(values, comparer).ToString();
         }
 
         /// <summary>
@@ -1081,10 +819,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimEndAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string TrimEnd(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.TrimEndAny(values, char.CharEquality(comparer));
+            return source.TrimEnd(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -1093,8 +831,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimEndAny(IEnumerable<char> values, StringComparison comparison)
-            => source.TrimEndAny(values, char.CharEquality(comparison));
+        public string TrimEnd(IEnumerable<char> values, StringComparison comparison)
+            => source.TrimEnd(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
 
@@ -1104,8 +842,7 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder TrimAny(
-            IEnumerable<char> values) => source.TrimAny(values, false);
+        public string Trim(IEnumerable<char> values) => source.Trim(values, ignoreCase: false);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of any of the given
@@ -1114,8 +851,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder TrimAny(IEnumerable<char> values, bool ignoreCase)
-            => source.TrimAny(values, char.CharEquality(ignoreCase));
+        public string Trim(IEnumerable<char> values, bool ignoreCase)
+            => source.Trim(values, char.CharEquality(ignoreCase));
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of any of the given
@@ -1124,9 +861,9 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimAny(
+        public string Trim(
             IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.TrimStartAny(values, comparer).TrimEndAny(values, comparer);
+            => source.TrimStart(values, comparer).TrimEnd(values, comparer);
 
         /// <summary>
         /// Removes from this instance all leading and trailing ocurrences of any of the given
@@ -1135,10 +872,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder TrimAny(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string Trim(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
-            return source.TrimAny(values, char.CharEquality(comparer));
+            return source.Trim(values, char.CharEquality(comparer));
         }
 
         /// <summary>
@@ -1148,18 +885,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder TrimAny(IEnumerable<char> values, StringComparison comparison)
-            => source.TrimAny(values, char.CharEquality(comparison));
+        public string Trim(IEnumerable<char> values, StringComparison comparison)
+            => source.Trim(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public int IndexOfAnyExcept(
-            IEnumerable<char> values) => source.IndexOfAnyExcept(values, ignoreCase: false);
 
         /// <summary>
         /// Returns the index of the first ocurrence of any value except the given ones.
@@ -1169,31 +898,6 @@ public static partial class StringExtensions
         /// <returns></returns>
         public int IndexOfAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.IndexOfAnyExcept(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the first ocurrence of any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int IndexOfAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            for (int i = 0; i < source.Length; i++)
-            {
-                var match = false;
-
-                foreach (var value in values) if (comparer.Equals(source[i], value))
-                {
-                    match = true;
-                    break;
-                }
-                if (!match) return i;
-            }
-
-            return -1;
-        }
 
         /// <summary>
         /// Returns the index of the first ocurrence of any value except the given ones.
@@ -1222,43 +926,10 @@ public static partial class StringExtensions
         /// Returns the index of the last ocurrence of any value except the given ones.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public int LastIndexOfAnyExcept(
-            IEnumerable<char> values) => source.LastIndexOfAnyExcept(values, ignoreCase: false);
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public int LastIndexOfAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.LastIndexOfAnyExcept(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the index of the last ocurrence of any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public int LastIndexOfAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            for (int i = source.Length - 1; i >= 0; i--)
-            {
-                var match = false;
-
-                foreach (var value in values) if (comparer.Equals(source[i], value))
-                {
-                    match = true;
-                    break;
-                }
-                if (!match) return i;
-            }
-
-            return -1;
-        }
 
         /// <summary>
         /// Returns the index of the last ocurrence of any value except the given ones.
@@ -1287,44 +958,10 @@ public static partial class StringExtensions
         /// Returns the indexes of all ocurrences of any value except the given ones.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(
-            IEnumerable<char> values) => source.IndexesOfAnyExcept(values, ignoreCase: false);
-
-        /// <summary>
-        /// Returns the indexes of all ocurrences of any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public List<int> IndexesOfAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.IndexesOfAnyExcept(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Returns the indexes of all ocurrences of any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public List<int> IndexesOfAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
-        {
-            ArgumentNullException.ThrowIfNull(comparer);
-
-            List<int> nums = [];
-            for (int i = 0; i < source.Length; i++)
-            {
-                var match = false;
-
-                foreach (var value in values) if (comparer.Equals(source[i], value))
-                {
-                    match = true;
-                    break;
-                }
-                if (!match) nums.Add(i);
-            }
-
-            return nums;
-        }
 
         /// <summary>
         /// Returns the indexes of all ocurrences of any value except the given ones.
@@ -1353,28 +990,10 @@ public static partial class StringExtensions
         /// Determines if this instance contains any value except the given ones.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool ContainsAnyExcept(
-            IEnumerable<char> values) => source.ContainsAnyExcept(values, false);
-
-        /// <summary>
-        /// Determines if this instance contains any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool ContainsAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.ContainsAnyExcept(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance contains any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool ContainsAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.IndexOfAnyExcept(values, comparer) >= 0;
 
         /// <summary>
         /// Determines if this instance contains any value except the given ones.
@@ -1403,28 +1022,10 @@ public static partial class StringExtensions
         /// Determines if this instance starts with any value except the given ones.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool StartsWithAnyExcept(
-            IEnumerable<char> values) => source.StartsWithAnyExcept(values, false);
-
-        /// <summary>
-        /// Determines if this instance starts with any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool StartsWithAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.StartsWithAnyExcept(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance starts with any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool StartsWithAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.IndexOfAnyExcept(values, comparer) == 0;
 
         /// <summary>
         /// Determines if this instance starts with any value except the given ones.
@@ -1453,28 +1054,10 @@ public static partial class StringExtensions
         /// Determines if this instance ends with any value except the given ones.
         /// </summary>
         /// <param name="value"></param>
-        /// <returns></returns>
-        public bool EndsWithAnyExcept(
-            IEnumerable<char> values) => source.EndsWithAnyExcept(values, false);
-
-        /// <summary>
-        /// Determines if this instance ends with any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
         public bool EndsWithAnyExcept(IEnumerable<char> values, bool ignoreCase)
             => source.EndsWithAnyExcept(values, char.CharEquality(ignoreCase));
-
-        /// <summary>
-        /// Determines if this instance ends with any value except the given ones.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="comparer"></param>
-        /// <returns></returns>
-        public bool EndsWithAnyExcept(IEnumerable<char> values, IEqualityComparer<char> comparer)
-            => source.Length > 0
-            && source.LastIndexOfAnyExcept(values, comparer) == source.Length - 1;
 
         /// <summary>
         /// Determines if this instance ends with any value except the given ones.
@@ -1500,11 +1083,31 @@ public static partial class StringExtensions
         // ------------------------------------------------
 
         /// <summary>
+        /// Returns a new string where the given sequence of characters have been added to it.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Add(IEnumerable<char> value)
+            => source.ToBuilder().Append(value.ToString()).ToString();
+
+        /// <summary>
+        /// Returns a new string where the given sequence of characters have been inserted into
+        /// it at the given index.
+        /// </summary>
+        /// <param name="index"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public string Insert(int index, IEnumerable<char> value)
+            => source.ToBuilder().Insert(index, value.ToString()).ToString();
+
+        // ------------------------------------------------
+
+        /// <summary>
         /// Removes from this instance the first ocurrence of the given sequence of values.
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder Remove(
+        public string Remove(
             IEnumerable<char> values) => source.Remove(values, false);
 
         /// <summary>
@@ -1513,7 +1116,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder Remove(IEnumerable<char> values, bool ignoreCase)
+        public string Remove(IEnumerable<char> values, bool ignoreCase)
             => source.Remove(values, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -1522,14 +1125,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Remove(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string Remove(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.Remove(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+            return source.ToBuilder().Remove(values, comparer).ToString();
         }
 
         /// <summary>
@@ -1538,7 +1137,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder Remove(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string Remove(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.Remove(values, char.CharEquality(comparer));
@@ -1550,7 +1149,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder Remove(IEnumerable<char> values, StringComparison comparison)
+        public string Remove(IEnumerable<char> values, StringComparison comparison)
             => source.Remove(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
@@ -1560,7 +1159,7 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(
+        public string RemoveLast(
             IEnumerable<char> values) => source.RemoveLast(values, false);
 
         /// <summary>
@@ -1569,7 +1168,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(IEnumerable<char> values, bool ignoreCase)
+        public string RemoveLast(IEnumerable<char> values, bool ignoreCase)
             => source.RemoveLast(values, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -1578,14 +1177,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string RemoveLast(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.RemoveLast(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+            return source.ToBuilder().RemoveLast(values, comparer).ToString();
         }
 
         /// <summary>
@@ -1594,7 +1189,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string RemoveLast(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.RemoveLast(values, char.CharEquality(comparer));
@@ -1606,7 +1201,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder RemoveLast(IEnumerable<char> values, StringComparison comparison)
+        public string RemoveLast(IEnumerable<char> values, StringComparison comparison)
             => source.RemoveLast(values, char.CharEquality(comparison));
 
         // ------------------------------------------------
@@ -1616,7 +1211,7 @@ public static partial class StringExtensions
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(
+        public string RemoveAll(
             IEnumerable<char> values) => source.RemoveAll(values, false);
 
         /// <summary>
@@ -1625,7 +1220,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(IEnumerable<char> values, bool ignoreCase)
+        public string RemoveAll(IEnumerable<char> values, bool ignoreCase)
             => source.RemoveAll(values, char.CharEquality(ignoreCase));
 
         /// <summary>
@@ -1634,14 +1229,10 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(IEnumerable<char> values, IEqualityComparer<char> comparer)
+        public string RemoveAll(IEnumerable<char> values, IEqualityComparer<char> comparer)
         {
-            ArgumentNullException.ThrowIfNull(values);
             ArgumentNullException.ThrowIfNull(comparer);
-
-            var span = values.ToSpan(out var array);
-            try { return source.RemoveAll(span, comparer); }
-            finally { if (array != null) ArrayPool<char>.Shared.Return(array, true); }
+            return source.ToBuilder().RemoveAll(values, comparer).ToString();
         }
 
         /// <summary>
@@ -1650,7 +1241,7 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparer"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(IEnumerable<char> values, IEqualityComparer<string> comparer)
+        public string RemoveAll(IEnumerable<char> values, IEqualityComparer<string> comparer)
         {
             ArgumentNullException.ThrowIfNull(comparer);
             return source.RemoveAll(values, char.CharEquality(comparer));
@@ -1662,8 +1253,8 @@ public static partial class StringExtensions
         /// <param name="value"></param>
         /// <param name="comparison"></param>
         /// <returns></returns>
-        public StringBuilder RemoveAll(IEnumerable<char> values, StringComparison comparison)
+        public string RemoveAll(IEnumerable<char> values, StringComparison comparison)
             => source.RemoveAll(values, char.CharEquality(comparison));
-         */
+        */
     }
 }

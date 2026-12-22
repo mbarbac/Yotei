@@ -7,8 +7,7 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public partial class Test_StringExtensions
 {
-    /*
-     [Fact]
+    [Fact]
     public static void Test_SequenceEqual_Range_Span()
     {
         var source = "";
@@ -19,7 +18,7 @@ public partial class Test_StringExtensions
         Assert.True(source.Equals(values, StringComparer.OrdinalIgnoreCase));
         Assert.True(source.Equals(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "ABC");
+        source = "ABC";
         values = "ABC".AsSpan();
         Assert.True(source.Equals(values));
         Assert.True(source.Equals(values, ignoreCase: true));
@@ -27,7 +26,7 @@ public partial class Test_StringExtensions
         Assert.True(source.Equals(values, StringComparer.OrdinalIgnoreCase));
         Assert.True(source.Equals(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "abc");
+        source = "abc";
         values = "ABC".AsSpan();
         Assert.False(source.Equals(values));
         Assert.True(source.Equals(values, ignoreCase: true));
@@ -39,25 +38,25 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_SequenceCompareTo_Range_Span()
     {
-    var source = "";
-    var values = "".AsSpan();
-    Assert.IsZero(source.Compare(values));
+        var source = "";
+        var values = "".AsSpan();
+        Assert.IsZero(source.Compare(values));
         Assert.IsZero(source.Compare(values, ignoreCase: true));
         Assert.IsZero(source.Compare(values, char.CharComparer()));
         Assert.IsZero(source.Compare(values, StringComparer.OrdinalIgnoreCase));
         Assert.IsZero(source.Compare(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new ("ABC");
+        source = "ABC";
         values = "ABC".AsSpan();
-    Assert.IsZero(source.Compare(values));
+        Assert.IsZero(source.Compare(values));
         Assert.IsZero(source.Compare(values, ignoreCase: true));
         Assert.IsZero(source.Compare(values, char.CharComparer()));
         Assert.IsZero(source.Compare(values, StringComparer.OrdinalIgnoreCase));
         Assert.IsZero(source.Compare(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new ("abc");
+        source = "abc";
         values = "ABC".AsSpan();
-    Assert.IsNegative(source.Compare(values));
+        Assert.IsNegative(source.Compare(values));
         Assert.IsZero(source.Compare(values, ignoreCase: true));
         Assert.IsPositive(source.Compare(values, char.CharComparer()));
         Assert.IsZero(source.Compare(values, StringComparer.OrdinalIgnoreCase));
@@ -67,17 +66,17 @@ public partial class Test_StringExtensions
         Assert.IsPositive(source.Compare(values, StringComparer.Ordinal));
         Assert.IsPositive(source.Compare(values, StringComparison.Ordinal));
 
-        source = new ("AB");
+        source = "AB";
         values = "ABC".AsSpan();
-    Assert.IsNegative(source.Compare(values));
+        Assert.IsNegative(source.Compare(values));
         Assert.IsNegative(source.Compare(values, ignoreCase: true));
         Assert.IsNegative(source.Compare(values, char.CharComparer()));
         Assert.IsNegative(source.Compare(values, StringComparer.OrdinalIgnoreCase));
         Assert.IsNegative(source.Compare(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new ("ABCD");
+        source = "ABCD";
         values = "ABC".AsSpan();
-    Assert.IsPositive(source.Compare(values));
+        Assert.IsPositive(source.Compare(values));
         Assert.IsPositive(source.Compare(values, ignoreCase: true));
         Assert.IsPositive(source.Compare(values, char.CharComparer()));
         Assert.IsPositive(source.Compare(values, StringComparer.OrdinalIgnoreCase));
@@ -89,7 +88,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_IndexOf_Range_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var values = "XY".AsSpan();
         Assert.Equal(-1, source.IndexOf(values));
         Assert.Equal(-1, source.IndexOf(values, ignoreCase: true));
@@ -97,14 +96,14 @@ public partial class Test_StringExtensions
         Assert.Equal(-1, source.IndexOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.IndexOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "x");
+        source = "x";
         Assert.Equal(-1, source.IndexOf(values));
         Assert.Equal(-1, source.IndexOf(values, ignoreCase: true));
         Assert.Equal(-1, source.IndexOf(values, char.CharEquality()));
         Assert.Equal(-1, source.IndexOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.IndexOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "axybxyc");
+        source = "axybxyc";
         Assert.Equal(-1, source.IndexOf(values));
         Assert.Equal(1, source.IndexOf(values, ignoreCase: true));
         Assert.Equal(-1, source.IndexOf(values, char.CharEquality()));
@@ -115,7 +114,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_LastIndexOf_Range_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var values = "XY".AsSpan();
         Assert.Equal(-1, source.LastIndexOf(values));
         Assert.Equal(-1, source.LastIndexOf(values, ignoreCase: true));
@@ -123,14 +122,14 @@ public partial class Test_StringExtensions
         Assert.Equal(-1, source.LastIndexOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.LastIndexOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "x");
+        source = "x";
         Assert.Equal(-1, source.LastIndexOf(values));
         Assert.Equal(-1, source.LastIndexOf(values, ignoreCase: true));
         Assert.Equal(-1, source.LastIndexOf(values, char.CharEquality()));
         Assert.Equal(-1, source.LastIndexOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.LastIndexOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "axybxyc");
+        source = "axybxyc";
         Assert.Equal(-1, source.LastIndexOf(values));
         Assert.Equal(4, source.LastIndexOf(values, ignoreCase: true));
         Assert.Equal(-1, source.LastIndexOf(values, char.CharEquality()));
@@ -141,7 +140,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_IndexesOf_Range_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var values = "XY".AsSpan();
         Assert.SameSequence([], source.IndexesOf(values));
         Assert.SameSequence([], source.IndexesOf(values, ignoreCase: true));
@@ -149,14 +148,14 @@ public partial class Test_StringExtensions
         Assert.SameSequence([], source.IndexesOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([], source.IndexesOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "x");
+        source = "x";
         Assert.SameSequence([], source.IndexesOf(values));
         Assert.SameSequence([], source.IndexesOf(values, ignoreCase: true));
         Assert.SameSequence([], source.IndexesOf(values, char.CharEquality()));
         Assert.SameSequence([], source.IndexesOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([], source.IndexesOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "xxxx");
+        source = "xxxx";
         values = "XX".AsSpan();
         Assert.SameSequence([], source.IndexesOf(values));
         Assert.SameSequence([0, 2], source.IndexesOf(values, ignoreCase: true));
@@ -164,7 +163,7 @@ public partial class Test_StringExtensions
         Assert.SameSequence([0, 2], source.IndexesOf(values, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([0, 2], source.IndexesOf(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "axybxyc");
+        source = "axybxyc";
         values = "XY".AsSpan();
         Assert.SameSequence([], source.IndexesOf(values));
         Assert.SameSequence([1, 4], source.IndexesOf(values, ignoreCase: true));
@@ -178,7 +177,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_Contains_Range_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var value = "XY".AsSpan();
         Assert.False(source.Contains(value));
         Assert.False(source.Contains(value, ignoreCase: true));
@@ -186,7 +185,7 @@ public partial class Test_StringExtensions
         Assert.False(source.Contains(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.Contains(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "axybxyc");
+        source = "axybxyc";
         Assert.False(source.Contains(value));
         Assert.True(source.Contains(value, ignoreCase: true));
         Assert.False(source.Contains(value, char.CharEquality()));
@@ -197,7 +196,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_StartsWith_Range_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var value = "XY".AsSpan();
         Assert.False(source.StartsWith(value));
         Assert.False(source.StartsWith(value, ignoreCase: true));
@@ -205,7 +204,7 @@ public partial class Test_StringExtensions
         Assert.False(source.StartsWith(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.StartsWith(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "xyab");
+        source = "xyab";
         Assert.False(source.StartsWith(value));
         Assert.True(source.StartsWith(value, ignoreCase: true));
         Assert.False(source.StartsWith(value, char.CharEquality()));
@@ -216,7 +215,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_EndsWith_Range_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var value = "XY".AsSpan();
         Assert.False(source.EndsWith(value));
         Assert.False(source.EndsWith(value, ignoreCase: true));
@@ -224,14 +223,14 @@ public partial class Test_StringExtensions
         Assert.False(source.EndsWith(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "abx");
+        source = "abx";
         Assert.False(source.EndsWith(value));
         Assert.False(source.EndsWith(value, ignoreCase: true));
         Assert.False(source.EndsWith(value, char.CharEquality()));
         Assert.False(source.EndsWith(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWith(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "abxy");
+        source = "abxy";
         Assert.False(source.EndsWith(value));
         Assert.True(source.EndsWith(value, ignoreCase: true));
         Assert.False(source.EndsWith(value, char.CharEquality()));
@@ -245,80 +244,73 @@ public partial class Test_StringExtensions
     public static void Test_TrimRangeStart_Span()
     {
         var source = "";
-        var value = "XY".AsSpan();
-        Assert.Equal("", source.TrimStart(value).ToString());
-        Assert.Equal("", source.TrimStart(value, ignoreCase: true).ToString());
-        Assert.Equal("", source.TrimStart(value, char.CharEquality()).ToString());
-        Assert.Equal("", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
-        Assert.Equal("", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var values = "".AsSpan();
+        Assert.Equal("", source.TrimRangeStart(values));
+        Assert.Equal("", source.TrimRangeStart(values, ignoreCase: true));
+        Assert.Equal("", source.TrimRangeStart(values, char.CharEquality()));
+        Assert.Equal("", source.TrimRangeStart(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("", source.TrimRangeStart(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "ab"); Assert.Equal("ab", source.TrimStart(value).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimStart(value, ignoreCase: true).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimStart(value, char.CharEquality()).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+        values = "xy".AsSpan();
+        source = "xyab"; Assert.Equal("ab", source.TrimRangeStart(values));
 
-        source = "xyxyabc"); Assert.Equal("xyxyabc", source.TrimStart(value).ToString());
-        source = "xyxyabc"); Assert.Equal("abc", source.TrimStart(value, ignoreCase: true).ToString());
-        source = "xyxyabc"); Assert.Equal("xyxyabc", source.TrimStart(value, char.CharEquality()).ToString());
-        source = "xyxyabc"); Assert.Equal("abc", source.TrimStart(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "xyxyabc"); Assert.Equal("abc", source.TrimStart(value, StringComparison.OrdinalIgnoreCase).ToString());
+        values = "XY".AsSpan();
+        source = "xyab"; Assert.Equal("xyab", source.TrimRangeStart(values));
+        source = "xyab"; Assert.Equal("ab", source.TrimRangeStart(values, ignoreCase: true));
+        source = "xyab"; Assert.Equal("xyab", source.TrimRangeStart(values, char.CharEquality()));
+        source = "xyab"; Assert.Equal("ab", source.TrimRangeStart(values, StringComparer.OrdinalIgnoreCase));
+        source = "xyab"; Assert.Equal("ab", source.TrimRangeStart(values, StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
     public static void Test_TrimRangeEnd_Span()
     {
         var source = "";
-        var value = "XY".AsSpan();
-        Assert.Equal("", source.TrimEnd(value).ToString());
-        Assert.Equal("", source.TrimEnd(value, ignoreCase: true).ToString());
-        Assert.Equal("", source.TrimEnd(value, char.CharEquality()).ToString());
-        Assert.Equal("", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
-        Assert.Equal("", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var values = "".AsSpan();
+        Assert.Equal("", source.TrimRangeEnd(values));
+        Assert.Equal("", source.TrimRangeEnd(values, ignoreCase: true));
+        Assert.Equal("", source.TrimRangeEnd(values, char.CharEquality()));
+        Assert.Equal("", source.TrimRangeEnd(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("", source.TrimRangeEnd(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "ab"); Assert.Equal("ab", source.TrimEnd(value).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimEnd(value, ignoreCase: true).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimEnd(value, char.CharEquality()).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "ab"); Assert.Equal("ab", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+        values = "xy".AsSpan();
+        source = "abxy"; Assert.Equal("ab", source.TrimRangeEnd(values));
 
-        source = "abcxyxy"); Assert.Equal("abc", source.TrimEnd(value, ignoreCase: true).ToString());
-        source = "abcxyxy"); Assert.Equal("abcxyxy", source.TrimEnd(value, char.CharEquality()).ToString());
-        source = "abcxyxy"); Assert.Equal("abc", source.TrimEnd(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "abcxyxy"); Assert.Equal("abc", source.TrimEnd(value, StringComparison.OrdinalIgnoreCase).ToString());
+        values = "XY".AsSpan();
+        source = "abxy"; Assert.Equal("abxy", source.TrimRangeEnd(values));
+        source = "abxy"; Assert.Equal("ab", source.TrimRangeEnd(values, ignoreCase: true));
+        source = "abxy"; Assert.Equal("abxy", source.TrimRangeEnd(values, char.CharEquality()));
+        source = "abxy"; Assert.Equal("ab", source.TrimRangeEnd(values, StringComparer.OrdinalIgnoreCase));
+        source = "abxy"; Assert.Equal("ab", source.TrimRangeEnd(values, StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
     public static void Test_TrimRange_Span()
     {
         var source = "";
-        var value = "XY".AsSpan();
-        Assert.Equal("", source.Trim(value).ToString());
-        Assert.Equal("", source.Trim(value, ignoreCase: true).ToString());
-        Assert.Equal("", source.Trim(value, char.CharEquality()).ToString());
-        Assert.Equal("", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
-        Assert.Equal("", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var values = "".AsSpan();
+        Assert.Equal("", source.TrimRange(values));
+        Assert.Equal("", source.TrimRange(values, ignoreCase: true));
+        Assert.Equal("", source.TrimRange(values, char.CharEquality()));
+        Assert.Equal("", source.TrimRange(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("", source.TrimRange(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "ab"); Assert.Equal("ab", source.Trim(value).ToString());
-        source = "ab"); Assert.Equal("ab", source.Trim(value, ignoreCase: true).ToString());
-        source = "ab"); Assert.Equal("ab", source.Trim(value, char.CharEquality()).ToString());
-        source = "ab"); Assert.Equal("ab", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "ab"); Assert.Equal("ab", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+        values = "xy";
+        source = "xyabxy"; Assert.Equal("ab", source.TrimRange(values));
 
-        source = "xyxyabcxyxy"); Assert.Equal("xyxyabcxyxy", source.Trim(value).ToString());
-        source = "xyxyabcxyxy"); Assert.Equal("abc", source.Trim(value, ignoreCase: true).ToString());
-        source = "xyxyabcxyxy"); Assert.Equal("xyxyabcxyxy", source.Trim(value, char.CharEquality()).ToString());
-        source = "xyxyabcxyxy"); Assert.Equal("abc", source.Trim(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "xyxyabcxyxy"); Assert.Equal("abc", source.Trim(value, StringComparison.OrdinalIgnoreCase).ToString());
+        values = "XY".AsSpan();
+        source = "xyabxy"; Assert.Equal("xyabxy", source.TrimRange(values));
+        source = "xyabxy"; Assert.Equal("ab", source.TrimRange(values, ignoreCase: true));
+        source = "xyabxy"; Assert.Equal("xyabxy", source.TrimRange(values, char.CharEquality()));
+        source = "xyabxy"; Assert.Equal("ab", source.TrimRange(values, StringComparer.OrdinalIgnoreCase));
+        source = "xyabxy"; Assert.Equal("ab", source.TrimRange(values, StringComparison.OrdinalIgnoreCase));
     }
-     */
 }
 
 // ========================================================
 public partial class Test_StringExtensions
 {
-    /*
-     [Fact]
+    [Fact]
     public static void Test_IndexOfAny_Span()
     {
         var source = "";
@@ -329,7 +321,7 @@ public partial class Test_StringExtensions
         Assert.Equal(-1, source.IndexOfAny(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.IndexOfAny(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "axbyc");
+        source = "axbyc";
         Assert.Equal(-1, source.IndexOfAny(values));
         Assert.Equal(1, source.IndexOfAny(values, ignoreCase: true));
         Assert.Equal(-1, source.IndexOfAny(values, char.CharEquality()));
@@ -348,7 +340,7 @@ public partial class Test_StringExtensions
         Assert.Equal(-1, source.LastIndexOfAny(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.LastIndexOfAny(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "axbyc");
+        source = "axbyc";
         Assert.Equal(-1, source.LastIndexOfAny(values));
         Assert.Equal(3, source.LastIndexOfAny(values, ignoreCase: true));
         Assert.Equal(-1, source.LastIndexOfAny(values, char.CharEquality()));
@@ -367,7 +359,7 @@ public partial class Test_StringExtensions
         Assert.SameSequence([], source.IndexesOfAny(values, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([], source.IndexesOfAny(values, StringComparison.OrdinalIgnoreCase));
 
-        source = "axbyc");
+        source = "axbyc";
         Assert.SameSequence([], source.IndexesOfAny(values));
         Assert.SameSequence([1, 3], source.IndexesOfAny(values, ignoreCase: true));
         Assert.SameSequence([], source.IndexesOfAny(values, char.CharEquality()));
@@ -380,7 +372,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_ContainsAny_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var value = "XY".AsSpan();
         Assert.False(source.ContainsAny(value));
         Assert.False(source.ContainsAny(value, ignoreCase: true));
@@ -388,7 +380,7 @@ public partial class Test_StringExtensions
         Assert.False(source.ContainsAny(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.ContainsAny(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "axbyc");
+        source = "axbyc";
         Assert.False(source.ContainsAny(value));
         Assert.True(source.ContainsAny(value, ignoreCase: true));
         Assert.False(source.ContainsAny(value, char.CharEquality()));
@@ -399,7 +391,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_StartsWithAny_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var value = "XY".AsSpan();
         Assert.False(source.StartsWithAny(value));
         Assert.False(source.StartsWithAny(value, ignoreCase: true));
@@ -407,7 +399,7 @@ public partial class Test_StringExtensions
         Assert.False(source.StartsWithAny(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.StartsWithAny(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "yxab");
+        source = "yxab";
         Assert.False(source.StartsWithAny(value));
         Assert.True(source.StartsWithAny(value, ignoreCase: true));
         Assert.False(source.StartsWithAny(value, char.CharEquality()));
@@ -418,7 +410,7 @@ public partial class Test_StringExtensions
     [Fact]
     public static void Test_EndsWithAny_Span()
     {
-        var source = new StringBuilder("abc");
+        var source = "abc";
         var value = "XY".AsSpan();
         Assert.False(source.EndsWithAny(value));
         Assert.False(source.EndsWithAny(value, ignoreCase: true));
@@ -426,7 +418,7 @@ public partial class Test_StringExtensions
         Assert.False(source.EndsWithAny(value, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWithAny(value, StringComparison.OrdinalIgnoreCase));
 
-        source = "abyx");
+        source = "abyx";
         Assert.False(source.EndsWithAny(value));
         Assert.True(source.EndsWithAny(value, ignoreCase: true));
         Assert.False(source.EndsWithAny(value, char.CharEquality()));
@@ -437,101 +429,40 @@ public partial class Test_StringExtensions
     // ----------------------------------------------------
 
     [Fact]
-    public static void Test_TrimStartAny_Span()
-    {
-        var source = "";
-        var values = "".AsSpan();
-        Assert.Equal("", source.TrimStartAny(values).ToString());
-        Assert.Equal("", source.TrimStartAny(values, ignoreCase: true).ToString());
-        Assert.Equal("", source.TrimStartAny(values, char.CharEquality()).ToString());
-        Assert.Equal("", source.TrimStartAny(values, StringComparer.OrdinalIgnoreCase).ToString());
-        Assert.Equal("", source.TrimStartAny(values, StringComparison.OrdinalIgnoreCase).ToString());
-
-        values = "XY";
-        source = "yxab"); Assert.Equal("yxab", source.TrimStartAny(values).ToString());
-        source = "yxab"); Assert.Equal("ab", source.TrimStartAny(values, ignoreCase: true).ToString());
-        source = "yxab"); Assert.Equal("yxab", source.TrimStartAny(values, char.CharEquality()).ToString());
-        source = "yxab"); Assert.Equal("ab", source.TrimStartAny(values, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "yxab"); Assert.Equal("ab", source.TrimStartAny(values, StringComparison.OrdinalIgnoreCase).ToString());
-    }
-
-    [Fact]
-    public static void Test_TrimEndAny_Span()
-    {
-        var source = "";
-        var values = "".AsSpan();
-        Assert.Equal("", source.TrimEndAny(values).ToString());
-        Assert.Equal("", source.TrimEndAny(values, ignoreCase: true).ToString());
-        Assert.Equal("", source.TrimEndAny(values, char.CharEquality()).ToString());
-        Assert.Equal("", source.TrimEndAny(values, StringComparer.OrdinalIgnoreCase).ToString());
-        Assert.Equal("", source.TrimEndAny(values, StringComparison.OrdinalIgnoreCase).ToString());
-
-        values = "XY";
-        source = "abyx"); Assert.Equal("abyx", source.TrimEndAny(values).ToString());
-        source = "abyx"); Assert.Equal("ab", source.TrimEndAny(values, ignoreCase: true).ToString());
-        source = "abyx"); Assert.Equal("abyx", source.TrimEndAny(values, char.CharEquality()).ToString());
-        source = "abyx"); Assert.Equal("ab", source.TrimEndAny(values, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "abyx"); Assert.Equal("ab", source.TrimEndAny(values, StringComparison.OrdinalIgnoreCase).ToString());
-    }
-
-    [Fact]
-    public static void Test_TrimAny_Span()
-    {
-        var source = "";
-        var values = "".AsSpan();
-        Assert.Equal("", source.TrimAny(values).ToString());
-        Assert.Equal("", source.TrimAny(values, ignoreCase: true).ToString());
-        Assert.Equal("", source.TrimAny(values, char.CharEquality()).ToString());
-        Assert.Equal("", source.TrimAny(values, StringComparer.OrdinalIgnoreCase).ToString());
-        Assert.Equal("", source.TrimAny(values, StringComparison.OrdinalIgnoreCase).ToString());
-
-        values = "XY";
-        source = "yxabyx"); Assert.Equal("yxabyx", source.TrimAny(values).ToString());
-        source = "yxabyx"); Assert.Equal("ab", source.TrimAny(values, ignoreCase: true).ToString());
-        source = "yxabyx"); Assert.Equal("yxabyx", source.TrimAny(values, char.CharEquality()).ToString());
-        source = "yxabyx"); Assert.Equal("ab", source.TrimAny(values, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "yxabyx"); Assert.Equal("ab", source.TrimAny(values, StringComparison.OrdinalIgnoreCase).ToString());
-    }
-
-    // ----------------------------------------------------
-
-    [Fact]
     public static void Test_TrimStart_Blanks()
     {
         var source = "";
-        Assert.Equal("", source.TrimStart().ToString());
+        Assert.Equal("", source.TrimStart());
 
-        source = new StringBuilder(" \n \t abc ");
-        Assert.Equal("abc ", source.TrimStart().ToString());
+        source = " \n \t abc ";
+        Assert.Equal("abc ", source.TrimStart());
     }
 
     [Fact]
     public static void Test_TrimEnd_Blanks()
     {
         var source = "";
-        Assert.Equal("", source.TrimEnd().ToString());
+        Assert.Equal("", source.TrimEnd());
 
-        source = new StringBuilder(" abc \n \t ");
-        Assert.Equal(" abc", source.TrimEnd().ToString());
+        source = " abc \n \t ";
+        Assert.Equal(" abc", source.TrimEnd());
     }
 
     [Fact]
     public static void Test_Trim_Blanks()
     {
         var source = "";
-        Assert.Equal("", source.Trim().ToString());
+        Assert.Equal("", source.Trim());
 
-        source = new StringBuilder(" \n \t abc \n \t ");
-        Assert.Equal("abc", source.Trim().ToString());
+        source = " \n \t abc \n \t ";
+        Assert.Equal("abc", source.Trim());
     }
-     */
 }
 
 // ========================================================
 public partial class Test_StringExtensions
 {
-    /*
-     [Fact]
+    [Fact]
     public static void Test_IndexOfAnyExcept_Span()
     {
         var source = "";
@@ -542,8 +473,8 @@ public partial class Test_StringExtensions
         Assert.Equal(-1, source.IndexOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.IndexOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("xyab");
-        values = "XY";
+        source = "xyab";
+        values = "XY".AsSpan();
         Assert.Equal(0, source.IndexOfAnyExcept(values));
         Assert.Equal(2, source.IndexOfAnyExcept(values, ignoreCase: true));
         Assert.Equal(0, source.IndexOfAnyExcept(values, char.CharEquality()));
@@ -562,8 +493,8 @@ public partial class Test_StringExtensions
         Assert.Equal(-1, source.LastIndexOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.Equal(-1, source.LastIndexOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("abxy");
-        values = "XY";
+        source = "abxy";
+        values = "XY".AsSpan();
         Assert.Equal(3, source.LastIndexOfAnyExcept(values));
         Assert.Equal(1, source.LastIndexOfAnyExcept(values, ignoreCase: true));
         Assert.Equal(3, source.LastIndexOfAnyExcept(values, char.CharEquality()));
@@ -582,8 +513,8 @@ public partial class Test_StringExtensions
         Assert.SameSequence([], source.IndexesOfAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.SameSequence([], source.IndexesOfAnyExcept(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("xayb");
-        values = "XY";
+        source = "xayb";
+        values = "XY".AsSpan();
         Assert.SameSequence([0, 1, 2, 3], source.IndexesOfAnyExcept(values));
         Assert.SameSequence([1, 3], source.IndexesOfAnyExcept(values, ignoreCase: true));
         Assert.SameSequence([0, 1, 2, 3], source.IndexesOfAnyExcept(values, char.CharEquality()));
@@ -604,8 +535,8 @@ public partial class Test_StringExtensions
         Assert.False(source.ContainsAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.ContainsAnyExcept(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("xyxy");
-        values = "XY";
+        source = "xyxy";
+        values = "XY".AsSpan();
         Assert.True(source.ContainsAnyExcept(values));
         Assert.False(source.ContainsAnyExcept(values, ignoreCase: true));
         Assert.True(source.ContainsAnyExcept(values, char.CharEquality()));
@@ -624,8 +555,8 @@ public partial class Test_StringExtensions
         Assert.False(source.StartsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.StartsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("yxab");
-        values = "XY";
+        source = "yxab";
+        values = "XY".AsSpan();
         Assert.True(source.StartsWithAnyExcept(values));
         Assert.False(source.StartsWithAnyExcept(values, ignoreCase: true));
         Assert.True(source.StartsWithAnyExcept(values, char.CharEquality()));
@@ -644,63 +575,133 @@ public partial class Test_StringExtensions
         Assert.False(source.EndsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
 
-        source = new StringBuilder("abxy");
-        values = "XY";
+        source = "abxy";
+        values = "XY".AsSpan();
         Assert.True(source.EndsWithAnyExcept(values));
         Assert.False(source.EndsWithAnyExcept(values, ignoreCase: true));
         Assert.True(source.EndsWithAnyExcept(values, char.CharEquality()));
         Assert.False(source.EndsWithAnyExcept(values, StringComparer.OrdinalIgnoreCase));
         Assert.False(source.EndsWithAnyExcept(values, StringComparison.OrdinalIgnoreCase));
     }
-     */
+
+    // ----------------------------------------------------
+
+    [Fact]
+    public static void Test_TrimStartAny_Span()
+    {
+        var source = "";
+        var values = "".AsSpan();
+        Assert.Equal("", source.TrimStart(values));
+        Assert.Equal("", source.TrimStart(values, ignoreCase: true));
+        Assert.Equal("", source.TrimStart(values, char.CharEquality()));
+        Assert.Equal("", source.TrimStart(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("", source.TrimStart(values, StringComparison.OrdinalIgnoreCase));
+
+        values = "xy".AsSpan();
+        source = "yxab"; Assert.Equal("ab", source.TrimStart(values));
+
+        values = "XY".AsSpan();
+        source = "yxab"; Assert.Equal("yxab", source.TrimStart(values));
+        source = "yxab"; Assert.Equal("ab", source.TrimStart(values, ignoreCase: true));
+        source = "yxab"; Assert.Equal("yxab", source.TrimStart(values, char.CharEquality()));
+        source = "yxab"; Assert.Equal("ab", source.TrimStart(values, StringComparer.OrdinalIgnoreCase));
+        source = "yxab"; Assert.Equal("ab", source.TrimStart(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_TrimEndAny_Span()
+    {
+        var source = "";
+        var values = "".AsSpan();
+        Assert.Equal("", source.TrimEnd(values));
+        Assert.Equal("", source.TrimEnd(values, ignoreCase: true));
+        Assert.Equal("", source.TrimEnd(values, char.CharEquality()));
+        Assert.Equal("", source.TrimEnd(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("", source.TrimEnd(values, StringComparison.OrdinalIgnoreCase));
+
+        values = "xy".AsSpan();
+        source = "abyx"; Assert.Equal("ab", source.TrimEnd(values));
+
+        values = "XY".AsSpan();
+        source = "abyx"; Assert.Equal("abyx", source.TrimEnd(values));
+        source = "abyx"; Assert.Equal("ab", source.TrimEnd(values, ignoreCase: true));
+        source = "abyx"; Assert.Equal("abyx", source.TrimEnd(values, char.CharEquality()));
+        source = "abyx"; Assert.Equal("ab", source.TrimEnd(values, StringComparer.OrdinalIgnoreCase));
+        source = "abyx"; Assert.Equal("ab", source.TrimEnd(values, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public static void Test_TrimAny_Span()
+    {
+        var source = "";
+        var values = "".AsSpan();
+        Assert.Equal("", source.Trim(values));
+        Assert.Equal("", source.Trim(values, ignoreCase: true));
+        Assert.Equal("", source.Trim(values, char.CharEquality()));
+        Assert.Equal("", source.Trim(values, StringComparer.OrdinalIgnoreCase));
+        Assert.Equal("", source.Trim(values, StringComparison.OrdinalIgnoreCase));
+
+        values = "xy";
+        source = "yxabyx"; Assert.Equal("ab", source.Trim(values));
+
+        values = "XY".AsSpan();
+        source = "yxabyx"; Assert.Equal("yxabyx", source.Trim(values));
+        source = "yxabyx"; Assert.Equal("ab", source.Trim(values, ignoreCase: true));
+        source = "yxabyx"; Assert.Equal("yxabyx", source.Trim(values, char.CharEquality()));
+        source = "yxabyx"; Assert.Equal("ab", source.Trim(values, StringComparer.OrdinalIgnoreCase));
+        source = "yxabyx"; Assert.Equal("ab", source.Trim(values, StringComparison.OrdinalIgnoreCase));
+    }
 }
 
 // ========================================================
 public partial class Test_StringExtensions
 {
-    /*
-     [Fact] public static void Test_AddRange_Span()
+    [Fact]
+    public static void Test_AddRange_Span()
     {
-        var values = "x".AsSpan();
-        var source = ""; Assert.Equal("x", source.Append(values).ToString());
-        source = "ab"); Assert.Equal("abx", source.Append(values).ToString());
+        var values = "xy".AsSpan();
+        var source = ""; Assert.Equal("xy", source.Add(values));
+        source = "ab"; Assert.Equal("abxy", source.Add(values));
     }
 
-    [Fact] public static void Test_InsertRange_Span()
+    [Fact]
+    public static void Test_InsertRange_Span()
     {
-        var values = "x".AsSpan();
-        var source = ""; Assert.Equal("x", source.Insert(0, values).ToString());
-        source = "ab"); Assert.Equal("abx", source.Insert(2, values).ToString());
+        var values = "xy".AsSpan();
+        var source = ""; Assert.Equal("xy", source.Insert(0, values));
+        source = "ab"; Assert.Equal("abxy", source.Insert(2, values));
     }
 
-    [Fact] public static void Test_Remove_Range_Span()
+    [Fact]
+    public static void Test_Remove_Range_Span()
     {
         var value = "XY".AsSpan();
-        var source = new StringBuilder("axybxyc"); Assert.Equal("axybxyc", source.Remove(value).ToString());
-        source = "axybxyc"); Assert.Equal("abxyc", source.Remove(value, ignoreCase: true).ToString());
-        source = "axybxyc"); Assert.Equal("axybxyc", source.Remove(value, char.CharEquality()).ToString());
-        source = "axybxyc"); Assert.Equal("abxyc", source.Remove(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "axybxyc"); Assert.Equal("abxyc", source.Remove(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var source = "axybxyc"; Assert.Equal("axybxyc", source.Remove(value));
+        source = "axybxyc"; Assert.Equal("abxyc", source.Remove(value, ignoreCase: true));
+        source = "axybxyc"; Assert.Equal("axybxyc", source.Remove(value, char.CharEquality()));
+        source = "axybxyc"; Assert.Equal("abxyc", source.Remove(value, StringComparer.OrdinalIgnoreCase));
+        source = "axybxyc"; Assert.Equal("abxyc", source.Remove(value, StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact] public static void Test_RemoveLast_Range_Span()
+    [Fact]
+    public static void Test_RemoveLast_Range_Span()
     {
         var value = "XY".AsSpan();
-        var source = new StringBuilder("axybxyc"); Assert.Equal("axybxyc", source.RemoveLast(value).ToString());
-        source = "axybxyc"); Assert.Equal("axybc", source.RemoveLast(value, ignoreCase: true).ToString());
-        source = "axybxyc"); Assert.Equal("axybxyc", source.RemoveLast(value, char.CharEquality()).ToString());
-        source = "axybxyc"); Assert.Equal("axybc", source.RemoveLast(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "axybxyc"); Assert.Equal("axybc", source.RemoveLast(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var source = "axybxyc"; Assert.Equal("axybxyc", source.RemoveLast(value));
+        source = "axybxyc"; Assert.Equal("axybc", source.RemoveLast(value, ignoreCase: true));
+        source = "axybxyc"; Assert.Equal("axybxyc", source.RemoveLast(value, char.CharEquality()));
+        source = "axybxyc"; Assert.Equal("axybc", source.RemoveLast(value, StringComparer.OrdinalIgnoreCase));
+        source = "axybxyc"; Assert.Equal("axybc", source.RemoveLast(value, StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact] public static void Test_RemoveAll_Range_Span()
+    [Fact]
+    public static void Test_RemoveAll_Range_Span()
     {
         var value = "XY".AsSpan();
-        var source = new StringBuilder("axybxyc"); Assert.Equal("axybxyc", source.RemoveAll(value).ToString());
-        source = "axybxyc"); Assert.Equal("abc", source.RemoveAll(value, ignoreCase: true).ToString());
-        source = "axybxyc"); Assert.Equal("axybxyc", source.RemoveAll(value, char.CharEquality()).ToString());
-        source = "axybxyc"); Assert.Equal("abc", source.RemoveAll(value, StringComparer.OrdinalIgnoreCase).ToString());
-        source = "axybxyc"); Assert.Equal("abc", source.RemoveAll(value, StringComparison.OrdinalIgnoreCase).ToString());
+        var source = "axybxyc"; Assert.Equal("axybxyc", source.RemoveAll(value));
+        source = "axybxyc"; Assert.Equal("abc", source.RemoveAll(value, ignoreCase: true));
+        source = "axybxyc"; Assert.Equal("axybxyc", source.RemoveAll(value, char.CharEquality()));
+        source = "axybxyc"; Assert.Equal("abc", source.RemoveAll(value, StringComparer.OrdinalIgnoreCase));
+        source = "axybxyc"; Assert.Equal("abc", source.RemoveAll(value, StringComparison.OrdinalIgnoreCase));
     }
-     */
 }
