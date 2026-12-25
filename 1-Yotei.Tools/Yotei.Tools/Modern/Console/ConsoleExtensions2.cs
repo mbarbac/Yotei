@@ -496,7 +496,7 @@ public static partial class ConsoleExtensions
             int oldsize = Console.CursorSize;
             int oldleft = Console.CursorLeft;
             bool insert = false;
-            bool oldinsert = false; SetInsertMode(oldinsert);
+            bool oldinsert = true; SetInsertMode(oldinsert);
 
             var sb = new StringBuilder(source ?? string.Empty);
             int pos = sb.Length;
@@ -727,7 +727,7 @@ public static partial class ConsoleExtensions
                 var windows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
                 if (windows)
                 {
-                    Console.CursorSize = value ? 100 : oldsize;
+                    Console.CursorSize = value ? oldsize : 100;
                     insert = value;
                 }
             }

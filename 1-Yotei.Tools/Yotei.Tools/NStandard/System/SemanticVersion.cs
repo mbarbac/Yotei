@@ -320,4 +320,14 @@ public record SemanticVersion : IComparable<SemanticVersion>, IEquatable<Semanti
             ? new(Major, Minor, Patch, temp)
             : this;
     }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Returns a new version with its prerelease part cleared.
+    /// </summary>
+    /// <returns></returns>
+    public SemanticVersion ClearPreRelease() => PreRelease.IsEmpty
+        ? this
+        : new(Major, Minor, Patch);
 }
