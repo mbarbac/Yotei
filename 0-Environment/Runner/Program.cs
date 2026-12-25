@@ -94,34 +94,49 @@ internal class Program
     // ----------------------------------------------------
 
     /// <summary>
-    /// Decrease the given semantic version, from its patch, minor an major parts, and removing
-    /// and previous metadata. If a part is cero, then the previous one is set to the number
-    /// of nines '9' given by the number of digits requested.
+    /// Returns a collection with the project files found at the given root directory and its
+    /// subfolders, provided they are not part of the exclusion branch.
     /// </summary>
-    static internal SemanticVersion DecreaseVersion(
-        SemanticVersion version, 
-        uint minorDigits = 1,
-        uint patchDigits = 1)
+    /// <param name="root"></param>
+    /// <param name="exclude"></param>
+    /// <param name="ignoreCase"></param>
+    /// <returns></returns>
+    static internal List<ProjectFile> FindProjects(
+        string root,
+        string? exclude = null,
+        bool ignoreCase = true)
     {
-        var major = version.Major;
-        var minor = version.Minor;
-        var patch = version.Patch;
-        if (minorDigits <= 0) minorDigits = 1;
-        if (patchDigits <= 0) patchDigits = 1;
+        root = root.NotNullNotEmpty(trim: true);
+        exclude = exclude?.NotNullNotEmpty(trim: true);
 
-        if (patch > 0) { patch--; return new(major, minor, patch); }
+        var list = new List<ProjectFile>();
+        Populate(root);
+        return list;
 
-        patch = NewValue(patchDigits);
-        if (minor > 0) { minor--; return new(major, minor, patch); }
-
-        minor = NewValue(minorDigits);
-        if (major > 0) major--; return new(major, minor, patch);
-
-        static int NewValue(uint digits)
+        /// <summary>
+        /// Recursively populates the list of projects, from the given path.
+        /// </summary>
+        void Populate(string path)
         {
-            var result = 0;
-            for (int i = 0; i < digits; i++) result = result * 10 + 9;
-            return result;
+            if (path.Contains(".git", ignoreCase)) return;
+            if (path.Contains(".vs", ignoreCase)) return;
+            if (path.Contains("\\bin\\", ignoreCase)) return;
+            if (path.Contains("\\obj\\", ignoreCase)) return;
+            if (exclude is not null && path.StartsWith(exclude, ignoreCase)) return;
+
+            var dir = new DirectoryInfo(path);
+            if (!dir.Exists) return;
+
+            var files = dir.GetFiles("*.csproj");
+            foreach (var file in files)
+            {
+                var name = file.FullName;
+                var index = list.FindIndex(x => string.Compare(x.FullName, name, ignoreCase) == 0);
+                if (index < 0) list.Add(new(file.FullName));
+            }
+
+            var dirs = dir.GetDirectories();
+            foreach (var temp in dirs) Populate(temp.FullName);
         }
     }
 

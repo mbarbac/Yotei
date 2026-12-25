@@ -301,6 +301,20 @@ public partial class Test_StringExtensions
     }
 
     [Fact]
+    public static void Test_Remove_At()
+    {
+        var source = "abxc";
+        var result = source.Remove(2, 1); Assert.Equal("abc", result);
+    }
+
+    [Fact]
+    public static void Test_RemoveRange()
+    {
+        var source = "abxyzc";
+        var result = source.Remove(2, 3); Assert.Equal("abc", result);
+    }
+
+    [Fact]
     public static void Test_Remove_Value()
     {
         var value = 'X';
