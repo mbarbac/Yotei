@@ -62,7 +62,7 @@
 
 	<!-- RELEASE configuration -->
 	<ItemGroup Condition="'$(Configuration)'=='Release'">
-		<PackageReference Include="Yotei.Tools.NStd20" Version="0.7.1" />
+		<PackageReference Include="Yotei.Tools.NStd20" Version="0.7.2-v0001" />
 	</ItemGroup>
 
 	<!-- LOCAL configuration -->
