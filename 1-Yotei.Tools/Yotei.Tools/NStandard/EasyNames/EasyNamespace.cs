@@ -16,9 +16,9 @@ public enum EasyNamespace
     None,
 
     /// <summary>
-    /// Use the complete default chain.
+    /// Use the complete namespaces' chain.
     /// </summary>
-    Default,
+    Chain,
 
     /// <summary>
     /// Use the complete namespace chain, preceeded by the 'global::' prefix.

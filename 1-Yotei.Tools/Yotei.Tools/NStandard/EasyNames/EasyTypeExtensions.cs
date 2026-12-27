@@ -213,10 +213,13 @@ public static partial class EasyNameExtensions
         static void AddNullability(StringBuilder sb, Type source, EasyType options)
         {
             if (sb.Length == 0 || sb[^1] == '?') return;
-            if (options.NullableStyle == EasyNullable.None) return;
 
-            // No wrappers should reach this point...
-            if (source.IsNullableAnnotated()) { sb.Append('?'); return; }
+            if (options.NullableStyle == EasyNullable.UseAnnotations &&
+                source.IsNullableAnnotated())
+            {
+                sb.Append('?');
+                return;
+            }
         }
         AddNullability(sb, source, options);
 
@@ -230,27 +233,7 @@ public static partial class EasyNameExtensions
         /// </summary>
         static string WhenArray(Type source, EasyType options)
         {
-            var xoptions = options with
-            { UseVariance = false, UseAccessibility = false, UseModifiers = false, UseKind = false };
-
-            var arg = source.GetElementType();
-            var str = arg!.EasyName(xoptions);
-            if (string.IsNullOrEmpty(str)) return string.Empty;
-
-            var rank = source.GetArrayRank();
-            str = $"{str}[{new string(',', rank - 1)}]";
-
-            var sb = new StringBuilder();
-            AddVariance(sb, source, options);
-            AddAccessibility(sb, source, options);
-            AddModifiers(sb, source, options);
-            AddKind(sb, source, options);
-
-            if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
-            sb.Append(str);
-
-            AddNullability(sb, source, options);
-            return sb.ToString();
+            throw null;
         }
 
         // ------------------------------------------------
@@ -260,23 +243,7 @@ public static partial class EasyNameExtensions
         /// </summary>
         static string WhenPointer(Type source, EasyType options)
         {
-            var xoptions = options with
-            { UseVariance = false, UseAccessibility = false, UseModifiers = false, UseKind = false };
-
-            var arg = source.GetElementType();
-            var str = arg!.EasyName(xoptions);
-            if (string.IsNullOrEmpty(str)) return string.Empty;
-
-            var sb = new StringBuilder();
-            AddVariance(sb, source, options);
-            AddAccessibility(sb, source, options);
-            AddModifiers(sb, source, options);
-            AddKind(sb, source, options);
-
-            if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
-            sb.Append(str).Append('*');
-
-            return sb.ToString();
+            throw null;
         }
 
         // ------------------------------------------------
@@ -286,71 +253,7 @@ public static partial class EasyNameExtensions
         /// </summary>
         static string WhenWrapper(Type source, EasyType options)
         {
-            // Case: use nullable annotations...
-            if (options.NullableStyle == EasyNullable.UseAnnotations)
-            {
-                var xoptions = options.With(
-                    useVariance: false, useAccessibility: false, useModifiers: false, useKind: false);
-
-                var arg = source.GetGenericArguments()[0];
-                var str = arg.EasyName(xoptions);
-                if (str.Length == 0) return string.Empty;
-
-                var sb = new StringBuilder();
-                AddVariance(sb, source, options);
-                AddAccessibility(sb, source, options);
-                AddModifiers(sb, source, options);
-                AddKind(sb, source, options);
-
-                if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
-                sb.Append(str);
-                if (sb[^1] != '?') sb.Append('?');
-
-                return sb.ToString();
-            }
-
-            // Case: keep wrappers...
-            if (options.NullableStyle == EasyNullable.KeepWrappers)
-            {
-                var xoptions = options.With(
-                    useVariance: false, useAccessibility: false, useModifiers: false, useKind: false);
-
-                var arg = source.GetGenericArguments()[0];
-                var str = arg.EasyName(xoptions);
-                if (str.Length == 0) return string.Empty;
-
-                var sb = new StringBuilder();
-                AddVariance(sb, source, options);
-                AddAccessibility(sb, source, options);
-                AddModifiers(sb, source, options);
-                AddKind(sb, source, options);
-
-                if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
-                var name = GetNullableWrapperName(source, options);
-                sb.Append($"{name}<{str}>");
-
-                return sb.ToString();
-            }
-
-            // Case: no nullability used...
-            var temp = GetNullableWrapperName(source, options);
-            return temp;
-        }
-
-        /// <summary>
-        /// Quick & dirty way of obtaining the envelop's name.
-        /// </summary>
-        static string GetNullableWrapperName(Type source, EasyType options)
-        {
-            var expand = options.NamespaceStyle != EasyNamespace.None;
-            var global = options.NamespaceStyle == EasyNamespace.UseGlobal;
-
-            var name = source.IsCLRNullableWrapper()
-                ? (expand ? "System.Nullable" : "Nullable")
-                : (expand ? "Yotei.Tools.IsNullable" : "IsNullable");
-
-            if (global) name = $"global::{name}";
-            return name;
+            throw null;
         }
     }
 }

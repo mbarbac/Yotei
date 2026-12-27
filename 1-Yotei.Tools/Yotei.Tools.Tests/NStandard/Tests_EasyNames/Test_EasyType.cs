@@ -7,6 +7,12 @@ namespace Yotei.Tools.Tests;
 // ========================================================
 public class Test_EasyType
 {
+    public static string TESTS() => typeof(Test_EasyType).Name;
+    public static string NSPACE() => typeof(Test_EasyType).Namespace!;
+    public static string PREFIX() => $"{NSPACE()}.{TESTS()}";
+
+    // ----------------------------------------------------
+
     [Fact]
     public static void Test_With_Self_Referencing()
     {
@@ -38,6 +44,11 @@ public class Test_EasyType
         source = EasyType.Empty with { TypeArgumentsOptions = EasyType.Empty };
         result = source.With(usePlaceHolder: true);
         Assert.True(result.UsePlaceHolder);
-        Assert.Null(result.TypeArgumentsOptions);
+        Assert.True(result.TypeArgumentsOptions!.UsePlaceHolder);
+
+        source = EasyType.Default with { TypeArgumentsOptions = EasyType.Full };
+        result = source.With(usePlaceHolder: true);
+        Assert.True(result.UsePlaceHolder);
+        Assert.True(result.TypeArgumentsOptions!.UsePlaceHolder);
     }
 }

@@ -19,4 +19,5 @@ namespace Yotei.Tools;
 /// as if they were reference ones.
 /// </para>
 /// </summary>
+[AttributeUsage(AttributeTargets.All)]
 public sealed class IsNullableAttribute : Attribute { }

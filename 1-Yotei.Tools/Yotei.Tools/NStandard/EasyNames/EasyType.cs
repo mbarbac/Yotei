@@ -81,8 +81,8 @@ public record EasyType
 
     // ----------------------------------------------------
 
-    ulong Id = 0;
-    static ulong LastId = 0;
+    readonly long Id;
+    static long LastId = 0;
 
     /// <summary>
     /// <inheritdoc/>
@@ -97,11 +97,19 @@ public record EasyType
         if (UseAccessibility) sb.Append(", UseAccessibility");
         if (UseModifiers) sb.Append(", UseModifiers");
         if (UseKind) sb.Append(", UseKind");
-        if (NamespaceStyle != EasyNamespace.None) sb.Append($", Namespace:{NamespaceStyle}");
+        switch (NamespaceStyle)
+        {
+            case EasyNamespace.Chain: sb.Append(", UseNamespaces"); break;
+            case EasyNamespace.UseGlobal: sb.Append(", UseGlobalNamespaces"); break;
+        }
         if (UseHost) sb.Append(", UseHost");
         if (UseSpecialNames) sb.Append(", UseSpecialNames");
         if (RemoveAttributeSuffix) sb.Append(", RemoveAttributeSuffix");
-        if (NullableStyle != EasyNullable.None) sb.Append($", Nullable:{NullableStyle}");
+        switch (NullableStyle)
+        {
+            case EasyNullable.UseAnnotations: sb.Append(", UseNullability"); break;
+            case EasyNullable.KeepWrappers: sb.Append(", KeepNullableWrappers"); break;
+        }
         if (TypeArgumentsOptions != null) sb.Append($", ArgumentsOptions:{TypeArgumentsOptions.Id}");
         return sb.ToString();
     }
@@ -162,13 +170,18 @@ public record EasyType
                 UseAccessibility = true;
                 UseModifiers = true;
                 UseKind = true;
-                NamespaceStyle = EasyNamespace.UseGlobal;
+                NamespaceStyle = EasyNamespace.Chain;
                 UseHost = true;
                 NullableStyle = EasyNullable.KeepWrappers;
                 TypeArgumentsOptions = this;
                 break;
         }
     }
+
+    /// <summary>
+    /// Initializes a new empty instance.
+    /// </summary>
+    public EasyType() : this(BuildMode.Empty) { }
 
     // ----------------------------------------------------
 
@@ -206,14 +219,11 @@ public record EasyType
 
         // Setting generic arguments' options...
         var options = item.TypeArgumentsOptions;
-        if (options != null && !Equals(item, options))
+        if (options != null && !LimitedEquals(item, options))
         {
-            item = item with
-            {
-                TypeArgumentsOptions = options.With(
-                    usePlaceHolder, useVariance, useAccessibility, useModifiers, useKind,
-                    namespaceStyle, useHost, useSpecialNames, removeAttributeSuffix, nullableStyle)
-            };
+            item._TypeArgumentsOptions = options.With(
+                usePlaceHolder, useVariance, useAccessibility, useModifiers, useKind,
+                namespaceStyle, useHost, useSpecialNames, removeAttributeSuffix, nullableStyle);
         }
 
         // Finishing...
