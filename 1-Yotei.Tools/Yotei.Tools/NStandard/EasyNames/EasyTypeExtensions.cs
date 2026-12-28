@@ -1,6 +1,8 @@
 ﻿#if NETSTANDARD2_0
 namespace Yotei.Tools.NStd20;
 #else
+using System.Runtime.Intrinsics.X86;
+
 namespace Yotei.Tools;
 #endif
 
@@ -30,31 +32,142 @@ public static partial class EasyNameExtensions
         options.ThrowWhenNull();
 
         var types = source.GetGenericArguments();
-        return EasyName(source, types, options);
+        var data = new EasyTypeData(source, options, types);
+        var str = data.Execute();
+        return str;
     }
 
     // ----------------------------------------------------
 
-    /// <summary>
-    /// Invoked to obtain the type's easy name, once the generic closed/bounded generic arguments,
-    /// if any, have been captured (because otherwise they are lost through recursion).
-    /// </summary>
-    static string EasyName(this Type source, Type[] types, EasyType options)
+    record class EasyTypeData(Type source, EasyType options, Type[] types)
+    //, bool isgen, Type? host, string? xname)
     {
-        // Shortcuts...
-        if (options.UsePlaceHolder) return string.Empty;
-        if (source.IsArray) return WhenArray(source, options);
-        if (source.IsPointer) return WhenPointer(source, options);
-        if (source.IsNullableWrapper()) return WhenWrapper(source, options);
+        bool isgen; Type? host; string? xname;
 
-        // Working data...
-        var sb = new StringBuilder();
-        var isgen = source.IsGenericAlike();
-        var host = source.DeclaringType;
-        var xname = options.UseSpecialNames ? source.ToSpecialName() : null;
+        /// <summary>
+        /// Invoked to obtain the type's easy name once the generic closed/bounded generic type
+        /// arguments have been captured, because otherwise they are lost through recursion. Also
+        /// takes a set of additional working data.
+        /// </summary>
+        public string Execute()
+        {
+            // Shortcut for place holder...
+            if (options.UsePlaceHolder) return string.Empty;
 
-        // Add element's variance...
-        static void AddVariance(StringBuilder sb, Type source, EasyType options)
+            // Shortcut for arrays...
+            if (source.IsArray)
+            {
+                var arg = source.GetElementType(); if (arg is null) return string.Empty;
+                var str = new EasyTypeData(arg, options with
+                {
+                    UseVariance = false,
+                    UseAccessibility = false,
+                    UseModifiers = false,
+                    UseKind = false,
+                },
+                []).Execute();
+
+                var rank = source.GetArrayRank();
+                str = $"{str}[{new string(',', rank - 1)}]";
+
+                var sb = new StringBuilder();
+                AddVariance(sb);
+                AddAccessibility(sb);
+                AddModifiers(sb);
+                AddKind(sb);
+                AddNamespace(sb);
+
+                if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
+                sb.Append(str);
+                AddNullability(sb);
+                return sb.ToString();
+            }
+
+            // Shortcut for pointers...
+            if (source.IsArray)
+            {
+                var arg = source.GetElementType(); if (arg is null) return string.Empty;
+                var str = new EasyTypeData(arg, options with
+                {
+                    UseVariance = false,
+                    UseAccessibility = false,
+                    UseModifiers = false,
+                    UseKind = false,
+                },
+                []).Execute();
+
+                var sb = new StringBuilder();
+                AddVariance(sb);
+                AddAccessibility(sb);
+                AddModifiers(sb);
+                AddKind(sb);
+                AddNamespace(sb);
+
+                if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
+                sb.Append(str).Append('*');
+                return sb.ToString();
+            }
+
+            // Shortcut for pointers...
+            if (source.IsNullableWrapper())
+            {
+                var arg = source.GetGenericArguments()[0];
+                var str = new EasyTypeData(arg, options with
+                {
+                    UseVariance = false,
+                    UseAccessibility = false,
+                    UseModifiers = false,
+                    UseKind = false,
+                },
+                []).Execute();
+
+                var sb = new StringBuilder();
+                AddVariance(sb);
+                AddAccessibility(sb);
+                AddModifiers(sb);
+                AddKind(sb);
+                AddNamespace(sb);
+                AddHost(sb);
+                AddName(sb);
+
+                if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
+                sb.Append(str);
+                AddNullability(sb);
+                return sb.ToString();
+            }
+
+            // Finishing...
+            return OnExecute();
+        }
+
+        /// <summary>
+        /// Invoked after intercepting the relevant shortcuts.
+        /// </summary>
+        string OnExecute()
+        {
+            // Capturing...
+            var sb = new StringBuilder();
+            isgen = source.IsGenericAlike();
+            host = source.DeclaringType;
+            xname = options.UseSpecialNames ? source.ToSpecialName() : null;
+
+            // Processing...
+            AddVariance(sb);
+            AddAccessibility(sb);
+            AddModifiers(sb);
+            AddKind(sb);
+            AddNamespace(sb);
+            AddHost(sb);
+            AddName(sb);
+            AddTypeArguments(sb);
+            AddNullability(sb);
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Adds the element's variance.
+        /// </summary>
+        void AddVariance(StringBuilder sb)
         {
             if (!options.UseVariance) return;
             if (!source.IsGenericParameter) return;
@@ -65,10 +178,11 @@ public static partial class EasyNameExtensions
             if ((variance & GenericParameterAttributes.Covariant) != 0) sb.Append("out ");
             if ((variance & GenericParameterAttributes.Contravariant) != 0) sb.Append("in ");
         }
-        AddVariance(sb, source, options);
 
-        // Add element's accessibility modifiers...
-        static void AddAccessibility(StringBuilder sb, Type source, EasyType options)
+        /// <summary>
+        /// Adds the element's accessibility modifiers.
+        /// </summary>
+        void AddAccessibility(StringBuilder sb)
         {
             if (!options.UseAccessibility) return;
 
@@ -80,10 +194,11 @@ public static partial class EasyNameExtensions
             if (source.IsNestedFamANDAssem) { sb.Append("private protected "); return; }
             if (source.IsNestedAssembly) { sb.Append("internal "); return; }
         }
-        AddAccessibility(sb, source, options);
 
-        // Add element's standard modifiers...
-        static void AddModifiers(StringBuilder sb, Type source, EasyType options)
+        /// <summary>
+        /// Adds the element's standard modifiers.
+        /// </summary>
+        void AddModifiers(StringBuilder sb)
         {
             if (!options.UseModifiers) return;
 
@@ -92,10 +207,11 @@ public static partial class EasyNameExtensions
             if (source.IsAbstract && !source.IsInterface) { sb.Append("abstract "); return; }
             if (source.IsSealed && !source.IsValueType) { sb.Append("sealed "); return; }
         }
-        AddModifiers(sb, source, options);
 
-        // Add element's kind...
-        static void AddKind(StringBuilder sb, Type source, EasyType options)
+        /// <summary>
+        /// Adds the element's kind.
+        /// </summary>
+        void AddKind(StringBuilder sb)
         {
             if (!options.UseKind) return;
 
@@ -117,13 +233,11 @@ public static partial class EasyNameExtensions
                 return;
             }
         }
-        AddKind(sb, source, options);
 
-        // Add element's namespace...
-        static void AddNamespace(StringBuilder sb, Type source, EasyType options,
-            Type? host,
-            bool isgen,
-            string? xname)
+        /// <summary>
+        /// Adds the element's namespace.
+        /// </summary>
+        void AddNamespace(StringBuilder sb)
         {
             if (host != null ||
                 isgen ||
@@ -136,13 +250,11 @@ public static partial class EasyNameExtensions
             if (options.NamespaceStyle == EasyNamespace.UseGlobal) sb.Append("global::");
             sb.Append(str).Append('.');
         }
-        AddNamespace(sb, source, options, host, isgen, xname);
 
-        // Add element's host...
-        static void AddHost(StringBuilder sb, EasyType options, Type? host,
-            bool isgen,
-            string? xname,
-            Type[] types)
+        /// <summary>
+        /// Adds the element's host.
+        /// </summary>
+        void AddHost(StringBuilder sb)
         {
             if (host == null ||
                 isgen ||
@@ -155,13 +267,15 @@ public static partial class EasyNameExtensions
                 useModifiers: false,
                 useKind: false);
 
-            var str = host.EasyName(types, xoptions);
+            var temp = this with { source = host, options = xoptions };
+            var str = temp.Execute();
             if (str.Length > 0) sb.Append(str).Append('.');
         }
-        AddHost(sb, options, host, isgen, xname, types);
 
-        // Add element's name...
-        static void AddName(StringBuilder sb, Type source, EasyType options, string? xname)
+        /// <summary>
+        /// Adds the element's name.
+        /// </summary>
+        void AddName(StringBuilder sb)
         {
             if (xname != null) { sb.Append(xname); return; }
 
@@ -175,28 +289,24 @@ public static partial class EasyNameExtensions
 
             sb.Append(name);
         }
-        AddName(sb, source, options, xname);
 
-        // Add element's generic arguments...
-        static void AddGenerics(
-            StringBuilder sb, Type source, EasyType options,
-            Type? host,
-            string? xname,
-            Type[] types)
+        /// <summary>
+        /// Adds the element's generic type arguments.
+        /// </summary>
+        void AddTypeArguments(StringBuilder sb)
         {
             if (xname != null || options.TypeArgumentsOptions == null) return;
-
-            var xoptions = options.TypeArgumentsOptions.With(
-                useAccessibility: false,
-                useModifiers: false,
-                useKind: false);
 
             var args = source.GetGenericArguments();
             var used = host == null ? 0 : host.GetGenericArguments().Length;
             var need = args.Length - used;
-
             if (need > 0)
             {
+                var xoptions = options.TypeArgumentsOptions.With(
+                    useAccessibility: false,
+                    useModifiers: false,
+                    useKind: false);
+
                 sb.Append('<'); for (int i = 0; i < need; i++)
                 {
                     var arg = types[used + i];
@@ -207,53 +317,19 @@ public static partial class EasyNameExtensions
                 sb.Append('>');
             }
         }
-        AddGenerics(sb, source, options, host, xname, types);
 
-        // Add element's nullability...
-        static void AddNullability(StringBuilder sb, Type source, EasyType options)
+        /// <summary>
+        /// Adds the element's nullability.
+        /// </summary>
+        void AddNullability(StringBuilder sb)
         {
             if (sb.Length == 0 || sb[^1] == '?') return;
+            if (options.NullableStyle == EasyNullable.None) return;
 
-            if (options.NullableStyle == EasyNullable.UseAnnotations &&
-                source.IsNullableAnnotated())
-            {
-                sb.Append('?');
-                return;
-            }
-        }
-        AddNullability(sb, source, options);
+            if (source.IsNullableWrapper() &&
+                options.NullableStyle == EasyNullable.KeepWrappers) return;
 
-        // Finishing...
-        return sb.ToString();
-
-        // ------------------------------------------------
-
-        /// <summary>
-        /// Invoked when the source is an array.
-        /// </summary>
-        static string WhenArray(Type source, EasyType options)
-        {
-            throw null;
-        }
-
-        // ------------------------------------------------
-
-        /// <summary>
-        /// Invoked when the source is a pointer.
-        /// </summary>
-        static string WhenPointer(Type source, EasyType options)
-        {
-            throw null;
-        }
-
-        // ------------------------------------------------
-
-        /// <summary>
-        /// Invoked when the source is a wrapper.
-        /// </summary>
-        static string WhenWrapper(Type source, EasyType options)
-        {
-            throw null;
+            if (source.IsNullableAnnotated()) { sb.Append('?'); return; }
         }
     }
 }
