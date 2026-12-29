@@ -28,6 +28,9 @@ public static partial class EasyNameExtensions
     /// <returns></returns>
     public static string EasyName(this Type source, EasyType options)
     {
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(options);
+
         source.ThrowWhenNull();
         options.ThrowWhenNull();
 

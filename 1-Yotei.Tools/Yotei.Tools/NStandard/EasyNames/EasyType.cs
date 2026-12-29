@@ -7,7 +7,7 @@ namespace Yotei.Tools;
 // ========================================================
 /// <summary>
 /// Describes how to obtain the C#-alike easy name.
-/// <br/> Instance of this type are intended to be immutable ones.
+/// <br/> Instances of this type are intended to be immutable ones.
 /// </summary>
 public record EasyType
 {
@@ -132,6 +132,11 @@ public record EasyType
     public static EasyType Full { get; } = new(BuildMode.Full);
 
     /// <summary>
+    /// Initializes a new empty instance.
+    /// </summary>
+    public EasyType() : this(BuildMode.Empty) { }
+
+    /// <summary>
     /// Specifies the build mode.
     /// </summary>
     public enum BuildMode { Empty, Default, Full };
@@ -177,11 +182,6 @@ public record EasyType
                 break;
         }
     }
-
-    /// <summary>
-    /// Initializes a new empty instance.
-    /// </summary>
-    public EasyType() : this(BuildMode.Empty) { }
 
     // ----------------------------------------------------
 
