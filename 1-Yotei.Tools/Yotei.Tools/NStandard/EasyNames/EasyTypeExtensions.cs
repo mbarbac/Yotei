@@ -39,9 +39,9 @@ public static partial class EasyNameExtensions
 
     // ----------------------------------------------------
 
-    record class EasyTypeData(Type source, EasyType options, Type[] types)
-    //, bool isgen, Type? host, string? xname)
+    record class EasyTypeData(Type _source, EasyType _options, Type[] _types)
     {
+        Type source = _source; EasyType options = _options; Type[] types = _types;
         bool isgen; Type? host; string? xname;
 
         /// <summary>
@@ -66,6 +66,7 @@ public static partial class EasyNameExtensions
                     UseKind = false,
                 },
                 []).Execute();
+                if (string.IsNullOrEmpty(str)) return string.Empty;
 
                 var rank = source.GetArrayRank();
                 str = $"{str}[{new string(',', rank - 1)}]";
@@ -75,7 +76,6 @@ public static partial class EasyNameExtensions
                 AddAccessibility(sb);
                 AddModifiers(sb);
                 AddKind(sb);
-                AddNamespace(sb);
 
                 if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
                 sb.Append(str);
@@ -84,7 +84,7 @@ public static partial class EasyNameExtensions
             }
 
             // Shortcut for pointers...
-            if (source.IsArray)
+            if (source.IsPointer)
             {
                 var arg = source.GetElementType(); if (arg is null) return string.Empty;
                 var str = new EasyTypeData(arg, options with
@@ -95,50 +95,93 @@ public static partial class EasyNameExtensions
                     UseKind = false,
                 },
                 []).Execute();
+                if (string.IsNullOrEmpty(str)) return string.Empty;
 
+                source = arg;
                 var sb = new StringBuilder();
                 AddVariance(sb);
                 AddAccessibility(sb);
                 AddModifiers(sb);
                 AddKind(sb);
-                AddNamespace(sb);
 
                 if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
                 sb.Append(str).Append('*');
                 return sb.ToString();
             }
 
-            // Shortcut for pointers...
+            // Shortcut for nullable wrappers...
             if (source.IsNullableWrapper())
             {
-                var arg = source.GetGenericArguments()[0];
-                var str = new EasyTypeData(arg, options with
+                // Case: no nullability...
+                if (options.NullableStyle == EasyNullable.None)
                 {
-                    UseVariance = false,
-                    UseAccessibility = false,
-                    UseModifiers = false,
-                    UseKind = false,
-                },
-                []).Execute();
+                    var ns = typeof(EasyNameExtensions).Namespace;
+                    var expand = options.NamespaceStyle != EasyNamespace.None;
+                    var name = source.IsCLRNullableWrapper()
+                        ? (expand ? "System.Nullable" : "Nullable")
+                        : (expand ? $"{ns}.IsNullable" : "IsNullable");
 
-                var sb = new StringBuilder();
-                AddVariance(sb);
-                AddAccessibility(sb);
-                AddModifiers(sb);
-                AddKind(sb);
-                AddNamespace(sb);
-                AddHost(sb);
-                AddName(sb);
+                    if (options.NamespaceStyle == EasyNamespace.UseGlobal) name = $"global::{name}";
+                    return name;
+                }
 
-                if (sb.Length > 0 && sb[^1] != ' ') sb.Append(' ');
-                sb.Append(str);
-                AddNullability(sb);
-                return sb.ToString();
+                // Case: use annotations...
+                else if (options.NullableStyle == EasyNullable.UseAnnotations)
+                {
+                    var arg = source.GetGenericArguments()[0];
+                    var str = arg.EasyName(options);
+
+                    if (str[^1] != '?') str += '?';
+                    return str;
+                }
+
+                // Case: keep wrappers...
+                else if (options.NullableStyle == EasyNullable.KeepWrappers)
+                {
+                    var arg = source.GetGenericArguments()[0];
+                    var str = arg.EasyName(options with
+                    {
+                        UseVariance = false,
+                        UseAccessibility = false,
+                        UseModifiers = false,
+                        UseKind = false
+                    });
+
+                    var sb = new StringBuilder();
+                    AddVariance(sb);
+                    AddAccessibility(sb);
+                    AddModifiers(sb);
+                    AddKind(sb);
+                    AddNamespace(sb);
+                    AddHost(sb);
+
+                    var name = source.IsCLRNullableWrapper() ? "Nullable" : "IsNullable";
+                    sb.Append($"{name}<{str}>");
+                    AddNullability(sb);
+                    return sb.ToString();
+                }
             }
 
             // Finishing...
             return OnExecute();
         }
+
+        /// <summary>
+        /// Quick & dirty way of obtaining the envelop's name.
+        /// </summary>
+        string GetNullableWrapperName(Type source, EasyType options)
+        {
+            var ns = typeof(EasyNameExtensions).Namespace;
+            var expand = options.NamespaceStyle != EasyNamespace.None;
+            var name = source.IsCLRNullableWrapper()
+                ? (expand ? "System.Nullable" : "Nullable")
+                : (expand ? $"{ns}.IsNullable" : "IsNullable");
+
+            if (options.NamespaceStyle == EasyNamespace.UseGlobal) name = $"global::{name}";
+            return name;
+        }
+
+        // ------------------------------------------------
 
         /// <summary>
         /// Invoked after intercepting the relevant shortcuts.
