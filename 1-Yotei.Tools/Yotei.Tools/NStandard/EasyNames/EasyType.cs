@@ -186,9 +186,9 @@ public record EasyType
     // ----------------------------------------------------
 
     /// <summary>
-    /// Returns a new instance where the values of any not-null argument set to it, and into
+    /// FOR INTERNAL USAGE ONLY.
+    /// <br/> Returns a new instance where the values of any not-null argument set to it, and into
     /// its generic options, provided that this element is not a null-one.
-    /// <br/> FOR INTERNAL USAGE ONLY.
     /// </summary>
     /// <returns></returns>
     internal EasyType With(
