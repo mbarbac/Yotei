@@ -8,7 +8,7 @@ namespace Yotei.Tools;
 public static partial class EasyNameExtensions
 {
     /// <summary>
-    /// /// Obtains the C#-alike easy name representation of this element, using default options.
+    /// Obtains the C#-alike easy name representation of this element, using default options.
     /// </summary>
     /// <param name="source"></param>
     /// <returns></returns>
@@ -53,9 +53,12 @@ public static partial class EasyNameExtensions
                         !arg.IsArray &&
                         !arg.IsPointer)
                         break;
+                    
+                    if (xoptions.NullableStyle != EasyNullable.None && (
+                        arg.IsNullableWrapper() ||
+                        arg.IsNullableAnnotated() ||
+                        source.IsNullableAnnotated())) { str += '?'; break; }
 
-                    if (arg.IsNullableAnnotated()) { str += '?'; break; }
-                    else if (source.IsNullableAnnotated()) { str += '?'; break; }
                     break;
                 }
                 if (pointer) str += '*'; // Restoring pointer...

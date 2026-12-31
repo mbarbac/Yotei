@@ -15,44 +15,39 @@ public static partial class EasyNameExtensions
     // ----------------------------------------------------
 
     /// <summary>
-    /// Returns the special name associated to the type, or <see langword="null"/> if any.
-    /// </summary>
-    /// <param name="source"></param>
-    /// <returns></returns>
-    public static string? ToSpecialName(this Type source) => source switch
-    {
-        Type t when t == typeof(void) => "void",
-        Type t when t == typeof(object) => "object",
-        Type t when t == typeof(string) => "string",
-        Type t when t == typeof(bool) => "bool",
-        Type t when t == typeof(char) => "char",
-        Type t when t == typeof(byte) => "byte",
-        Type t when t == typeof(sbyte) => "sbyte",
-        Type t when t == typeof(short) => "short",
-        Type t when t == typeof(ushort) => "ushort",
-        Type t when t == typeof(int) => "int",
-        Type t when t == typeof(uint) => "uint",
-        Type t when t == typeof(long) => "long",
-        Type t when t == typeof(ulong) => "ulong",
-        Type t when t == typeof(float) => "float",
-        Type t when t == typeof(double) => "double",
-        Type t when t == typeof(decimal) => "decimal",
-        _ => null
-    };
-
-    /// <summary>
     /// Returns the special name associated to the type, or to the underlying type is the source
     /// one is an array, a pointer, a by-ref one, or a nullable wrapper, or <see langword="null"/>
     /// if such is not a special one.
     /// </summary>
     /// <param name="source"></param>
     /// <returns></returns>
-    public static string? ToUnderlyingSpecialName(this Type source)
+    public static string? ToSpecialName(this Type source)
     {
-        if (source.IsByRef) return ToSpecialName(source.GetElementType() ?? source);
-        if (source.IsArray) return ToSpecialName(source.GetElementType() ?? source);
-        if (source.IsNullableWrapper()) return ToSpecialName(source.GetGenericArguments()[0]);
-        return ToSpecialName(source);
+        if (source.IsByRef) return ToCoreSpecialName(source.GetElementType() ?? source);
+        if (source.IsArray) return ToCoreSpecialName(source.GetElementType() ?? source);
+        if (source.IsNullableWrapper()) return ToCoreSpecialName(source.GetGenericArguments()[0]);
+        return ToCoreSpecialName(source);
+
+        static string? ToCoreSpecialName(Type source) => source switch
+        {
+            Type t when t == typeof(void) => "void",
+            Type t when t == typeof(object) => "object",
+            Type t when t == typeof(string) => "string",
+            Type t when t == typeof(bool) => "bool",
+            Type t when t == typeof(char) => "char",
+            Type t when t == typeof(byte) => "byte",
+            Type t when t == typeof(sbyte) => "sbyte",
+            Type t when t == typeof(short) => "short",
+            Type t when t == typeof(ushort) => "ushort",
+            Type t when t == typeof(int) => "int",
+            Type t when t == typeof(uint) => "uint",
+            Type t when t == typeof(long) => "long",
+            Type t when t == typeof(ulong) => "ulong",
+            Type t when t == typeof(float) => "float",
+            Type t when t == typeof(double) => "double",
+            Type t when t == typeof(decimal) => "decimal",
+            _ => null
+        };
     }
 
     // ----------------------------------------------------

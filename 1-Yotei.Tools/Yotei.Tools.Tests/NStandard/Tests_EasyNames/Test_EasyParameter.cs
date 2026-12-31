@@ -31,7 +31,8 @@ public class Test_EasyParameter
         options = EasyParameter.Default;
         name = source.EasyName(options); Assert.Equal("params int?[]?", name);
 
-        options.TypeOptions = options.TypeOptions! with { NamespaceStyle = EasyNamespace.Chain };
+        var tpoptions = EasyType.Default with { NamespaceStyle = EasyNamespace.Chain };
+        options = EasyParameter.Default with { TypeOptions = tpoptions };
         name = source.EasyName(options); Assert.Equal("params int?[]?", name);
 
         options = EasyParameter.Full;
@@ -64,7 +65,8 @@ public class Test_EasyParameter
         options = EasyParameter.Default;
         name = source.EasyName(options); Assert.Equal("params string[]?", name);
 
-        options.TypeOptions = options.TypeOptions! with { NamespaceStyle = EasyNamespace.Chain };
+        var tpoptions = EasyType.Default with { NamespaceStyle = EasyNamespace.Chain };
+        options = EasyParameter.Default with { TypeOptions = tpoptions };
         name = source.EasyName(options); Assert.Equal("params string[]?", name);
 
         options = EasyParameter.Full;
@@ -88,7 +90,8 @@ public class Test_EasyParameter
         options = EasyParameter.Default;
         name = source.EasyName(options); Assert.Equal("params string?[]?", name);
 
-        options.TypeOptions = options.TypeOptions! with { NamespaceStyle = EasyNamespace.Chain };
+        var tpoptions = EasyType.Default with { NamespaceStyle = EasyNamespace.Chain };
+        options = EasyParameter.Default with { TypeOptions = tpoptions };
         name = source.EasyName(options); Assert.Equal("params string?[]?", name);
 
         var ns = NSPACE().RemoveLast(".Tests");
@@ -113,7 +116,8 @@ public class Test_EasyParameter
         options = EasyParameter.Default;
         name = source.EasyName(options); Assert.Equal("params string[]?", name);
 
-        options.TypeOptions = options.TypeOptions! with { NamespaceStyle = EasyNamespace.Chain };
+        var tpoptions = EasyType.Default with { NamespaceStyle = EasyNamespace.Chain };
+        options = EasyParameter.Default with { TypeOptions = tpoptions };
         name = source.EasyName(options); Assert.Equal("params string[]?", name);
 
         options = EasyParameter.Full;
@@ -141,11 +145,100 @@ public class Test_EasyParameter
         options = EasyParameter.Default;
         name = source.EasyName(options); Assert.Equal("scoped Span<int>", name);
 
-        options.TypeOptions = options.TypeOptions! with { NamespaceStyle = EasyNamespace.Chain };
+        var tpoptions = EasyType.Default with { NamespaceStyle = EasyNamespace.Chain };
+        options = EasyParameter.Default with { TypeOptions = tpoptions };
         name = source.EasyName(options); Assert.Equal("scoped System.Span<int>", name);
 
         options = EasyParameter.Full;
         name = source.EasyName(options);
         Assert.Equal("scoped System.Span<System.Int32> items", name);
     }
+
+    // ----------------------------------------------------
+
+    interface IFace3 { void Method(byte one, out int? two, in string? three); }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_InOut()
+    {
+        EasyMethod options = EasyMethod.Empty;
+        string name;
+        var type = typeof(IFace3);
+        var source = type.GetMethod("Method")!;
+
+        //options = options with { ParameterOptions = EasyParameter.Empty };
+        //name = source.EasyName(options); Assert.Equal("Method(one, two, three)", name);
+
+        options = options with { ParameterOptions = EasyParameter.Default };
+        name = source.EasyName(options); Assert.Equal("Method(byte, out int?, in string?)", name);
+
+        options = options with { ParameterOptions = EasyParameter.Full };
+        name = source.EasyName(options);
+        Assert.Equal(
+            "Method(System.Byte one, out System.Nullable<System.Int32> two, in System.String? three)",
+            name);
+    }
+
+    // ----------------------------------------------------
+
+    interface IFace4 { void Method(ref int? one, ref string? two, ref readonly long? three); }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Ref()
+    {
+        EasyMethod options = EasyMethod.Empty;
+        string name;
+        var type = typeof(IFace4);
+        var source = type.GetMethod("Method")!;
+
+        options = options with { ParameterOptions = EasyParameter.Empty };
+        name = source.EasyName(options);
+        Assert.Equal("Method(one, two, three)", name);
+
+        options = options with { ParameterOptions = EasyParameter.Default };
+        name = source.EasyName(options);
+        Assert.Equal("Method(ref int?, ref string?, ref readonly long?)", name);
+
+        options = options with { ParameterOptions = EasyParameter.Full };
+        name = source.EasyName(options);
+        Assert.Equal(
+            "Method(ref System.Nullable<System.Int32> one, " +
+            "ref System.String? two, ref readonly System.Nullable<System.Int64> three)",
+            name);
+    }
+
+    // ----------------------------------------------------
+
+    //[Enforced]
+    [Fact]
+    public static void Test_This()
+    {
+        EasyMethod options = EasyMethod.Empty;
+        string name;
+        var type = typeof(STypeA);
+        var source = type.GetMethod("Method1")!;
+
+        options = options with { ParameterOptions = EasyParameter.Empty };
+        name = source.EasyName(options);
+        Assert.Equal("Method1(item)", name);
+
+        options = options with { ParameterOptions = EasyParameter.Default };
+        name = source.EasyName(options);
+        Assert.Equal("Method1(this DateTime)", name);
+
+        options = options with { ParameterOptions = EasyParameter.Full };
+        name = source.EasyName(options); Assert.Equal("Method1(this System.DateTime item)", name);
+    }
+}
+
+// ========================================================
+/// <summary>
+/// Used in <see cref="Test_EasyParameter.Test_This"/> and related.
+/// </summary>
+public static class STypeA
+{
+    public static void Method1(this DateTime item) { }
+    public static void Method2(DateTime item) { }
 }

@@ -15,24 +15,24 @@ public record EasyParameter
     /// If enabled, and if the parameter is the first one of an extension method, then use the 
     /// 'this' prefix.
     /// </summary>
-    public bool UseThis { get; set; }
+    public bool UseThis { get; init; }
 
     /// <summary>
     /// If enabled, then use the parameter modifiers (such as: params, scoped, ref, in, out...)
     /// if any.
     /// </summary>
-    public bool UseModifiers { get; set; }
+    public bool UseModifiers { get; init; }
 
     /// <summary>
     /// If not null, then the options to use to obtain the easy name of the parameter's type.
     /// If null, then the type is ignored.
     /// </summary>
-    public EasyType? TypeOptions { get; set; }
+    public EasyType? TypeOptions { get; init; }
 
     /// <summary>
     /// If enabled, then use the parameter's name. Otherwise, it is ignored.
     /// </summary>
-    public bool UseName { get; set; }
+    public bool UseName { get; init; }
 
     // ----------------------------------------------------
 
