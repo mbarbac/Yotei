@@ -129,15 +129,16 @@ public static partial class EasyNameExtensions
     // ----------------------------------------------------
 
     /// <summary>
-    /// Determines if the given custom attributes represent a nullable enabled one.
+    /// Determines if the given custom attribute represents a nullable enabled one.
     /// </summary>
     /// <param name="items"></param>
     /// <returns></returns>
-    internal static bool IsNullableAnnotated(this CustomAttributeData at)
+    internal static bool IsNullableEnabled(this CustomAttributeData at)
     {
         ArgumentNullException.ThrowIfNull(at);
 
-        if (at != null && at.ConstructorArguments.Count == 1)
+        if (at.AttributeType.FullName == NULLABLEATTRIBUTE &&
+            at.ConstructorArguments.Count == 1)
         {
             var arg = at.ConstructorArguments[0];
             if (arg.ArgumentType == typeof(byte[]))
@@ -151,7 +152,6 @@ public static partial class EasyNameExtensions
                 return (byte)arg.Value! == 2;
             }
         }
-
         return false;
     }
 
@@ -162,8 +162,31 @@ public static partial class EasyNameExtensions
     /// <returns></returns>
     internal static bool IsAnyNullableAnnotated(this IEnumerable<CustomAttributeData> items)
     {
-        var at = items.FirstOrDefault(x => x.AttributeType.FullName == NULLABLEATTRIBUTE);
-        return at != null && at.IsNullableAnnotated();
+        return items.Any(x => x.IsNullableEnabled());
+    }
+
+    /// <summary>
+    /// Walks up the declaring chain to determine the default context nullability info.
+    /// </summary>
+    /// <param name="source"></param>
+    /// <returns></returns>
+    internal static bool IsContextNullableEnabled(Type source)
+    {
+        while (source != null)
+        {
+            var context = source.CustomAttributes
+                .FirstOrDefault(x => x.AttributeType.FullName == NULLABLECONTEXTATTRIBUTE);
+
+            if (context != null &&
+                context.ConstructorArguments.Count == 1 &&
+                context.ConstructorArguments[0].ArgumentType == typeof(byte))
+            {
+                return (byte)context.ConstructorArguments[0].Value! == 2;
+            }
+
+            source = source.DeclaringType!;
+        }
+        return false;
     }
 
     // ----------------------------------------------------
@@ -193,38 +216,6 @@ public static partial class EasyNameExtensions
     // ----------------------------------------------------
 
     /// <summary>
-    /// Factorizes common code.
-    /// </summary>
-    static bool IsNullableAnnotatedHelper(
-        Type memberType,
-        MemberInfo host,
-        IEnumerable<CustomAttributeData> attributes)
-    {
-        // Member type may be a value type...
-        if (memberType.IsValueType) return Nullable.GetUnderlyingType(memberType) != null;
-
-        // Using member's custom attributes...
-        if (attributes.IsAnyNullableAnnotated()) return true;
-
-        // Checking [NullableContext] on enclosing types/methods...
-        for (var type = host; type != null; type = type.DeclaringType)
-        {
-            var ctx = type.CustomAttributes
-                .FirstOrDefault(x => x.AttributeType.FullName == NULLABLECONTEXTATTRIBUTE);
-
-            if (ctx != null &&
-                ctx.ConstructorArguments.Count == 1 &&
-                ctx.ConstructorArguments[0].ArgumentType == typeof(byte))
-            {
-                return (byte)ctx.ConstructorArguments[0].Value! == 2;
-            }
-        }
-
-        // Default...
-        return false;
-    }
-
-    /// <summary>
     /// Determines if the element is annotated as a nullable one.
     /// </summary>
     /// <param name="source"></param>
@@ -232,27 +223,31 @@ public static partial class EasyNameExtensions
     public static bool IsNullableAnnotated(this PropertyInfo source)
     {
 #if NET6_0_OR_GREATER
+        // Using the newer API if available...
         var nic = new NullabilityInfoContext();
         var info = nic.Create(source);
         if (info.ReadState == NullabilityState.Nullable ||
             info.WriteState == NullabilityState.Nullable)
             return true;
 #endif
+        // Member type may be a value type...
         var type = source.PropertyType;
-        var host = source.DeclaringType;
-        var atts = source.CustomAttributes;
-        if (IsNullableAnnotatedHelper(type, host!, atts)) return true;
+        if (type.IsValueType) return Nullable.GetUnderlyingType(type) != null;
 
-        if (source.GetCustomAttributes(typeof(NullableAttribute), false).Any(x =>
-            ((NullableAttribute)x).NullableFlags.Length > 0 &&
-            ((NullableAttribute)x).NullableFlags[0] == 2))
+        // [Nullable] custom attributes...
+        var atts = source.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+        atts = type.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+
+        // [IsNullable] custom attributes...
+        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0 ||
+            type.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
             return true;
 
-        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
-            return true;
-
+        // Default...
         return false;
     }
+
+    // ----------------------------------------------------
 
     /// <summary>
     /// Determines if the element is annotated as a nullable one.
@@ -262,29 +257,31 @@ public static partial class EasyNameExtensions
     public static bool IsNullableAnnotated(this FieldInfo source)
     {
 #if NET6_0_OR_GREATER
+        // Using the newer API if available...
         var nic = new NullabilityInfoContext();
         var info = nic.Create(source);
         if (info.ReadState == NullabilityState.Nullable ||
             info.WriteState == NullabilityState.Nullable)
             return true;
 #endif
+        // Member type may be a value type...
         var type = source.FieldType;
-        var host = source.DeclaringType;
-        var atts = source.CustomAttributes;
-        if (IsNullableAnnotatedHelper(type, host!, atts)) return true;
+        if (type.IsValueType) return Nullable.GetUnderlyingType(type) != null;
 
+        // [Nullable] custom attributes...
+        var atts = source.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+        atts = type.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
 
-
-        if (source.GetCustomAttributes(typeof(NullableAttribute), false).Any(x =>
-            ((NullableAttribute)x).NullableFlags.Length > 0 &&
-            ((NullableAttribute)x).NullableFlags[0] == 2))
+        // [IsNullable] custom attributes...
+        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0 ||
+            type.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
             return true;
 
-        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
-            return true;
-
+        // Default...
         return false;
     }
+
+    // ----------------------------------------------------
 
     /// <summary>
     /// Determines if the element is annotated as a nullable one.
@@ -294,25 +291,27 @@ public static partial class EasyNameExtensions
     public static bool IsNullableAnnotated(this ParameterInfo source)
     {
 #if NET6_0_OR_GREATER
+        // Using the newer API if available...
         var nic = new NullabilityInfoContext();
         var info = nic.Create(source);
         if (info.ReadState == NullabilityState.Nullable ||
             info.WriteState == NullabilityState.Nullable)
             return true;
 #endif
+        // Member type may be a value type...
         var type = source.ParameterType;
-        var host = source.Member;
-        var atts = source.CustomAttributes;
-        if (IsNullableAnnotatedHelper(type, host!, atts)) return true;
+        if (type.IsValueType) return Nullable.GetUnderlyingType(type) != null;
 
-        if (source.GetCustomAttributes(typeof(NullableAttribute), false).Any(x =>
-            ((NullableAttribute)x).NullableFlags.Length > 0 &&
-            ((NullableAttribute)x).NullableFlags[0] == 2))
+        // [Nullable] custom attributes...
+        var atts = source.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+        atts = type.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+
+        // [IsNullable] custom attributes...
+        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0 ||
+            type.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
             return true;
 
-        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
-            return true;
-
+        // Default...
         return false;
     }
 
@@ -326,20 +325,53 @@ public static partial class EasyNameExtensions
     public static bool IsNullableAnnotated(this EventInfo source)
     {
 #if NET6_0_OR_GREATER
+        // Using the newer API if available...
         var nic = new NullabilityInfoContext();
         var info = nic.Create(source);
         if (info.ReadState == NullabilityState.Nullable ||
             info.WriteState == NullabilityState.Nullable)
             return true;
 #endif
-        if (source.GetCustomAttributes(typeof(NullableAttribute), false) .Any(x =>
-            ((NullableAttribute)x).NullableFlags.Length > 0 &&
-            ((NullableAttribute)x).NullableFlags[0] == 2))
-            return true;
+        // [Nullable] custom attributes...
+        var atts = source.CustomAttributes;
+        if (atts.IsAnyNullableAnnotated()) return true;
 
+        // [IsNullable] custom attributes...
         if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
             return true;
 
+        // Default...
+        return false;
+    }
+
+    // ----------------------------------------------------
+
+    /// <summary>
+    /// Determines if the element is annotated as a nullable one.
+    /// </summary>
+    /// <param name="source"></param>
+    /// <returns></returns>
+    public static bool IsNullableAnnotated(this MethodBase source)
+    {
+        // Member type may be a value type...
+        var type = source switch
+        {
+            MethodInfo item => item.ReturnType,
+            ConstructorInfo item => item.DeclaringType,
+            _ => throw new UnExpectedException()
+        };
+        if (type!.IsValueType) return Nullable.GetUnderlyingType(type) != null;
+
+        // [Nullable] custom attributes...
+        var atts = source.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+        atts = type.CustomAttributes; if (atts.IsAnyNullableAnnotated()) return true;
+
+        // [IsNullable] custom attributes...
+        if (source.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0 ||
+            type.GetCustomAttributes(typeof(IsNullableAttribute), false).Length != 0)
+            return true;
+
+        // Default...
         return false;
     }
 }
