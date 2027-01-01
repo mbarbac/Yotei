@@ -736,7 +736,7 @@ public class Test_EasyType
         name = source.EasyName(options);
         Assert.Equal("public sealed class System.Nullable<System.Int32>[]", name);
     }
-    
+
     //[Enforced]
     [Fact]
     public static void Test_Array_ValueType_ArrayNullability_Wrapped()
@@ -940,5 +940,324 @@ public class Test_EasyType
         options = EasyType.Full;
         name = source.EasyName(options);
         Assert.Equal($"public sealed class {ns}.IsNullable<{ns}.IsNullable<T>[]>", name);
+    }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Array_GenericType_ArrayNullability_Decorated_AsReturnType()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType9c<>);
+        var method = type.GetMethod("Foo3")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("IsNullable[]", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("T?[]?", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("T?[]?", name);
+
+        var ns = NSPACE().RemoveLast(".Tests");
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal($"public sealed class {ns}.IsNullable<T>[]", name);
+    }
+
+    // ----------------------------------------------------
+
+    [SuppressMessage("", "IDE0079")]
+    [SuppressMessage("", "CA1822")]
+    unsafe class RType8a<T> { public int?* Foo1() => throw null!; }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Pointer_ValueType()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType8a<>);
+        var method = type.GetMethod("Foo1")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("Nullable*", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("int?*", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("int?*", name);
+
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal("public struct System.Nullable<System.Int32>*", name);
+    }
+
+    // ----------------------------------------------------
+
+
+    [SuppressMessage("", "IDE0079")]
+    [SuppressMessage("", "CA1822")]
+    unsafe class RType8b<T>
+    {
+        public string?* Foo1() => throw null!;
+        public IsNullable<string?>* Foo2() => throw null!;
+        [IsNullable] public string?* Foo3() => throw null!;
+    }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Pointer_ReferenceType_Nullability_Lost()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType8b<>);
+        var method = type.GetMethod("Foo1")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("String*", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("string*", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("string*", name);
+
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal("public sealed class System.String*", name);
+    }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Pointer_ReferenceType_Nullability_Wrapped()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType8b<>);
+        var method = type.GetMethod("Foo2")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("IsNullable*", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("string?*", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("string?*", name);
+
+        var ns = NSPACE().RemoveLast(".Tests");
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal($"public sealed class {ns}.IsNullable<System.String>*", name);
+    }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Pointer_ReferenceType_Nullability_Decorated_LostOnReturnType()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType8b<>);
+        var method = type.GetMethod("Foo3")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("String*", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("string*", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("string*", name);
+
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal("public sealed class System.String*", name);
+    }
+
+    // ----------------------------------------------------
+
+    unsafe class RType8c<T>
+    {
+        public T?* Foo1() => throw null!;
+        public IsNullable<T?>* Foo2() => throw null!;
+    }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Pointer_GenericType_Nullability()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType8c<>);
+        var method = type.GetMethod("Foo1")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("T*", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("T?*", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("T?*", name);
+
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal("public class T?*", name);
+    }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Pointer_GenericType_Nullability_Wrapped()
+    {
+        EasyType options;
+        string name;
+        var type = typeof(RType8c<>);
+        var method = type.GetMethod("Foo2")!;
+        var source = method.ReturnType;
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("IsNullable*", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("T?*", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal("T?*", name);
+
+        var ns = NSPACE().RemoveLast(".Tests");
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal($"public sealed class {ns}.IsNullable<T>*", name);
+    }
+
+    // ----------------------------------------------------
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Public()
+    {
+        var source = typeof(Test_EasyType);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"public class {PREFIX()}", name);
+    }
+
+    // ----------------------------------------------------
+
+    public class RType9a { }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Nested_Public()
+    {
+        var source = typeof(RType9a);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"public class {PREFIX()}.RType9a", name);
+    }
+
+    // ----------------------------------------------------
+
+    protected class RType9b { }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Nested_Protected()
+    {
+        var source = typeof(RType9b);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"protected class {PREFIX()}.RType9b", name);
+    }
+
+    // ----------------------------------------------------
+
+    protected internal class RType9c { }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Nested_Protected_Internal()
+    {
+        var source = typeof(RType9c);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"protected internal class {PREFIX()}.RType9c", name);
+    }
+
+    // ----------------------------------------------------
+
+    private protected class RType9d { }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Nested_Private_Protected()
+    {
+        var source = typeof(RType9d);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"private protected class {PREFIX()}.RType9d", name);
+    }
+
+    // ----------------------------------------------------
+
+    private class RType9e { }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Nested_Private()
+    {
+        var source = typeof(RType9e);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"private class {PREFIX()}.RType9e", name);
+    }
+
+    // ----------------------------------------------------
+
+    internal class RType9f { }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Nested_Internal()
+    {
+        var source = typeof(RType9f);
+        var options = EasyType.Full;
+        var name = source.EasyName(options);
+        Assert.Equal($"internal class {PREFIX()}.RType9f", name);
+    }
+
+    // ----------------------------------------------------
+
+    public enum EType1 { One, Two }
+
+    //[Enforced]
+    [Fact]
+    public static void Test_Enum()
+    {
+        EasyType options;
+        string name;
+        var source = typeof(EType1);
+
+        options = EasyType.Empty;
+        name = source.EasyName(options); Assert.Equal("EType1", name);
+
+        options = EasyType.Default;
+        name = source.EasyName(options); Assert.Equal("EType1", name);
+
+        options = options with { NamespaceStyle = EasyNamespace.Chain };
+        name = source.EasyName(options); Assert.Equal($"{PREFIX()}.EType1", name);
+
+        options = EasyType.Full;
+        name = source.EasyName(options);
+        Assert.Equal($"public enum {PREFIX()}.EType1", name);
     }
 }

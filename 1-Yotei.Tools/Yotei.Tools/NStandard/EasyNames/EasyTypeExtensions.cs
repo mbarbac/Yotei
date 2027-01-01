@@ -33,9 +33,9 @@ public static partial class EasyNameExtensions
         options.ThrowWhenNull();
 
         if (options.UsePlaceHolder) return string.Empty;
-        
+
         var types = source.GetGenericArguments();
-        var data = new EasyTypeData(source, options, types);        
+        var data = new EasyTypeData(source, options, types);
         if (source.IsArray) return data.WhenArray();
         if (source.IsPointer) return data.WhenPointer();
         if (source.IsNullableWrapper()) return data.WhenWrapper();
@@ -50,7 +50,7 @@ public static partial class EasyNameExtensions
     [SuppressMessage("", "IDE1006")]
     record class EasyTypeData(Type _source, EasyType _options, Type[] _types)
     {
-        Type source = _source; EasyType options = _options;  readonly Type[] types = _types;        
+        Type source = _source; EasyType options = _options; readonly Type[] types = _types;
         bool isgen; Type? host; string? xname;
 
         // ------------------------------------------------
@@ -61,16 +61,14 @@ public static partial class EasyNameExtensions
         public string WhenArray()
         {
             var arg = source.GetElementType(); if (arg is null) return string.Empty;
-            var data = new EasyTypeData(arg, options with
-            {
-                UseVariance = false,
-                UseAccessibility = false,
-                UseModifiers = false,
-                UseKind = false,
-            },
-            arg.GetGenericArguments());
-            var str = data.WhenDefault();
-            if (string.IsNullOrEmpty(str)) return string.Empty;
+            var xoptions = options.With(
+                useVariance: false,
+                useAccessibility: false,
+                useModifiers: false,
+                useKind: false);
+
+            var str = arg.EasyName(xoptions);
+            if (str.Length == 0) return string.Empty;
 
             var rank = source.GetArrayRank();
             str = $"{str}[{new string(',', rank - 1)}]";
@@ -95,16 +93,14 @@ public static partial class EasyNameExtensions
         public string WhenPointer()
         {
             var arg = source.GetElementType(); if (arg is null) return string.Empty;
-            var data = new EasyTypeData(arg, options with
-            {
-                UseVariance = false,
-                UseAccessibility = false,
-                UseModifiers = false,
-                UseKind = false,
-            },
-            arg.GetGenericArguments());
-            var str = data.WhenDefault();
-            if (string.IsNullOrEmpty(str)) return string.Empty;
+            var xoptions = options.With(
+                useVariance: false,
+                useAccessibility: false,
+                useModifiers: false,
+                useKind: false);
+
+            var str = arg.EasyName(xoptions);
+            if (str.Length == 0) return string.Empty;
 
             source = arg;
             var sb = new StringBuilder();
@@ -152,14 +148,17 @@ public static partial class EasyNameExtensions
             else // options.NullableStyle == EasyNullable.KeepWrappers
             {
                 var arg = source.GetGenericArguments()[0];
-                var str = arg.EasyName(options with
+                var xoptions = options with
                 {
                     UseVariance = false,
                     UseAccessibility = false,
                     UseModifiers = false,
                     UseKind = false
-                });
+                };
+                if (source.IsNullableWrapper() && arg.IsGenericAlike())
+                    xoptions = xoptions with { NullableStyle = EasyNullable.None };
 
+                var str = arg.EasyName(xoptions);
                 var sb = new StringBuilder();
                 AddVariance(sb);
                 AddAccessibility(sb);
@@ -306,6 +305,7 @@ public static partial class EasyNameExtensions
                 useModifiers: false,
                 useKind: false);
 
+            // We recursively call this method because we want to keep the 'types' array...
             var temp = this with { source = host, options = xoptions };
             var str = temp.WhenDefault();
             if (str.Length > 0) sb.Append(str).Append('.');

@@ -16,6 +16,7 @@ public static partial class ConsoleExtensions
         public static void PreventBufferOverflow(int num, int keep = 50)
         {
             if (!OperatingSystem.IsWindows()) return;
+            if (Console.IsOutputRedirected) return;
 
             var bheight = Console.BufferHeight;
             var bwidth = Console.BufferWidth;
